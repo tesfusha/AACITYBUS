@@ -1,11 +1,18 @@
-"""Mixes the sound of the street into street.js. python3 tools/build_street.py PATH_TO_MOODIST (github.com/remvze/moodist, public/sounds; CC0 and Pixabay Content License). Needs numpy and ffmpeg.
-52 seconds: people talking and passing, traffic, a far church bell and a very quiet tune of our own. The first and last half second are repeated outside the loop, so it has no seam."""
+"""Mixes the sound of the street into street.js. Needs numpy and ffmpeg.
+python3 tools/build_street.py MOODIST ADHAN [OUT.mp3]
+MOODIST: github.com/remvze/moodist, for public/sounds/urban (CC0 and Pixabay Content License). ADHAN: "Call to Prayer - Marrakech" by brightonmatt2, Freesound, CC0 (sounds/adhan-marrakech.mp3 in github.com/othmanben01/mawaqit-salat).
+104 seconds: the street far behind; first a church bell, later the call to prayer, never together and never cut inside a phrase; a hardly heard tune of our own. Half a second is repeated at each end, so the loop has no seam."""
 import base64, pathlib, subprocess, sys, numpy as np
-R, LONG, FADE, PAD = 32000, 52, 3, .5; src = pathlib.Path(sys.argv[1])/'public/sounds/urban'; OUT = pathlib.Path(__file__).parent.parent/'street.js'
-def load(name, start, chain):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start), '-t', str(LONG+FADE), '-i', str(src/name), '-af', chain, '-ac', '1', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    x = np.frombuffer(raw, np.float32).copy(); x = np.pad(x, (0, max(0, (LONG+FADE)*R-len(x))))[:(LONG+FADE)*R]
-    f = np.sin(np.linspace(0, np.pi/2, FADE*R)); o = x[:LONG*R].copy(); o[:FADE*R] = o[:FADE*R]*f + x[LONG*R:]*f[::-1]; return o
+R, LONG, HALF, FADE, PAD = 24000, 104, 52, 3, .5; src = pathlib.Path(sys.argv[1])/'public/sounds/urban'; OUT = pathlib.Path(__file__).parent.parent/'street.js'
+def read(f, chain, start=0, sec=None):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(start)] + (['-t', str(sec)] if sec else []) + ['-i', str(f), '-af', chain, '-ac', '1', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(float)
+def load(name, start, chain, sec=LONG):      # a piece whose end runs into its own beginning
+    x = read(src/name, chain, start, sec+FADE); x = np.pad(x, (0, max(0, (sec+FADE)*R-len(x))))[:(sec+FADE)*R]
+    f = np.sin(np.linspace(0, np.pi/2, FADE*R)); o = x[:sec*R].copy(); o[:FADE*R] = o[:FADE*R]*f + x[sec*R:]*f[::-1]; return o
+def far(x, sec, wet):                         # the air between: a fading echo
+    n = int(sec*R); h = np.random.default_rng(3).standard_normal(n)*np.exp(-np.arange(n)/R*5/sec); h /= np.sqrt((h**2).sum()); m = 1 << (len(x)+n).bit_length()
+    return np.pad(x, (0, n))*(1-wet) + np.fft.irfft(np.fft.rfft(x, m)*np.fft.rfft(h, m), m)[:len(x)+n]*wet
 def level(x, db): return x/np.sqrt((x**2).mean())*10**(db/20)
 def ring(parts, t, sec):                      # sine partials with a quick start and a long fade, folded round the loop
     n = int(sec*1.2*R); k = np.arange(n)/R; y = sum(a*np.exp(-k*5.5/s)*np.sin(2*np.pi*f*k) for f, a, s in parts); y[:200] *= np.linspace(0, 1, 200); return int(t*R), y
@@ -13,23 +20,24 @@ def lay(events):
     o = np.zeros(LONG*R)
     for i, y in events: np.add.at(o, (i+np.arange(len(y))) % len(o), y)
     return o
-bell = lay([ring([(392*r, a, s) for r, a, s in ((.5, 1, 6), (1, .8, 4.6), (1.19, .55, 3.6), (1.5, .35, 3), (2, .5, 2.4), (2.52, .22, 1.7), (3.01, .16, 1.2))], t, 6) for t in (31, 33.6, 36.2, 38.8)])
-N = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]; hz = lambda i: 196*2**(N[i]/12); beat = LONG/96
+PART = ((.5, .4, 6), (1, 1, 4.6), (1.19, .55, 3.6), (1.5, .35, 3), (2, .5, 2.4), (2.52, .22, 1.7), (3.01, .16, 1.2))
+strokes = lay([ring([(392*r, a, s) for r, a, s in PART], 8+i*3.3, 6) for i in range(7)] + [ring([(523*r, a*.5, s*.8) for r, a, s in PART], 9.6+i*3.3, 5) for i in range(6)])
+N = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]; hz = lambda i: 196*2**(N[i]/12); beat = HALF/96
 TUNE = [4,-1,5,3,-1,2,3,-1,-1,2,-1,0,4,-1,5,7,-1,6,5,-1,-1,3,-1,-1,7,-1,6,5,-1,4,5,-1,-1,3,-1,2,3,-1,4,2,-1,1,0,-1,-1,-1,-1,-1]
 pluck = lambda f, t, a, s: ring([(f*r, a*k, s/np.sqrt(r)) for r, k in ((1, 1), (2, .42), (3, .2), (4, .08))], t, s); ev = []
-for h in (0, 1):
+for h in (0, 1, 2, 3):
     for i, x in enumerate(TUNE):
         t = (h*48+i)*beat
         if x >= 0: ev.append(pluck(hz(x)*2, t, .75, 1.9))
         if i % 12 == 0: ev.append(pluck(hz([0, 3, 2, 0][i//12])/2, t, .8, 3))
-crowd = load('crowd.mp3', 14, 'highpass=f=170,equalizer=f=1500:t=q:w=.8:g=5,lowpass=f=6500,acompressor=threshold=-34dB:ratio=3:attack=20:release=250')
-street = load('busy-street.mp3', 0, 'highpass=f=110,lowpass=f=7000,acompressor=threshold=-26dB:ratio=3:attack=10:release=250')
-mix = level(crowd, -21) + level(street, -24.5) + bell/abs(bell).max()*.045 + (lambda m: m/abs(m).max()*.024)(lay(ev))
-# a free recording of the call to prayer, very quiet and far: --adhan FILE.  Whole phrases, never cut short
-if '--adhan' in sys.argv:
-    f = sys.argv[sys.argv.index('--adhan')+1]; raw = subprocess.run(['ffmpeg', '-v', 'error', '-t', '24', '-i', f, '-af', 'highpass=f=220,lowpass=f=2600,aecho=.8:.6:180|320:.3|.18,afade=t=in:d=2,afade=t=out:st=20:d=4', '-ac', '1', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    a = np.frombuffer(raw, np.float32); mix[2*R:2*R+len(a)] += level(a, -33)
-mix = np.tanh(mix*1.25)/1.25; mix *= .8/abs(mix).max(); p = int(PAD*R); mix = np.concatenate([mix[-p:], mix, mix[:p]]).astype(np.float32)
-mp3 = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-b:a', '64k', '-f', 'mp3', '-'], input=mix.tobytes(), capture_output=True, check=True).stdout
-if len(sys.argv) > 2 and sys.argv[2][0] != '-': pathlib.Path(sys.argv[2]).write_bytes(mp3)
-OUT.write_text('/* The street of the home page: people, traffic, a bell, a tune. Made by tools/build_street.py */\nvar STREET="'+base64.b64encode(mp3).decode()+'";\n'); print('mp3 KB', len(mp3)//1024, 'js KB', OUT.stat().st_size//1024, 'rms', np.sqrt((mix**2).mean()))
+crowd = np.tile(load('crowd.mp3', 14, 'highpass=f=170,lowpass=f=5000,acompressor=threshold=-34dB:ratio=3:attack=20:release=250', HALF), 2)
+street = load('busy-street.mp3', 0, 'highpass=f=110,lowpass=f=6000,acompressor=threshold=-26dB:ratio=3:attack=10:release=250')
+def loud(x): e = x[np.abs(x) > np.abs(x).max()*.08]; return x/np.sqrt((e**2).mean())
+mix = level(crowd, -31) + level(street, -32); tune = lay(ev); mix += tune/abs(tune).max()*.02
+b_ = far(strokes, 2.6, .45)[:len(mix)]; mix += loud(b_)*10**(-23/20)
+a_ = read(sys.argv[2], 'highpass=f=240,lowpass=f=3400,afade=t=in:d=.4,afade=t=out:st=35.6:d=1.2', 11.3, 36.8); a_ = far(a_, 2.2, .35); at = 54*R; mix[at:at+len(a_)] += loud(a_)*10**(-23/20)
+print('street', np.sqrt((mix[42*R:52*R]**2).mean()), 'bell', np.sqrt((mix[8*R:30*R]**2).mean()), 'adhan', np.sqrt((mix[54*R:88*R]**2).mean()), 'peak', abs(mix).max())
+p = int(PAD*R); mix = np.concatenate([mix[-p:], mix, mix[:p]]).astype(np.float32)
+mp3 = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-b:a', '40k', '-f', 'mp3', '-'], input=mix.tobytes(), capture_output=True, check=True).stdout
+if len(sys.argv) > 3: pathlib.Path(sys.argv[3]).write_bytes(mp3)
+OUT.write_text('/* The street of the home page: the street, a church bell, the call to prayer (CC0, brightonmatt2). Made by tools/build_street.py */\nvar STREET="'+base64.b64encode(mp3).decode()+'";\n'); print('mp3 KB', len(mp3)//1024, 'js KB', OUT.stat().st_size//1024)

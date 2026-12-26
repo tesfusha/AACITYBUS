@@ -28,6 +28,6 @@ A newer map: `python3 tools/build_map.py 20261225` with a recent day, then raise
 - MapLibre GL JS: BSD licence, `map/LICENSE-maplibre.txt`.
 - Icons: Uicons by Flaticon, free with a visible credit (it is in the footer). `tools/build_icons.py` makes `icons.js`.
 
-`sound.js` plays the street on the home page after a tap on the speaker; `street.js` is the recording, made by `tools/build_street.py` from free recordings (CC0 and Pixabay Content License).
+`sound.js` plays the street on the home page after a tap on the speaker; `street.js` is the recording, made by `tools/build_street.py` from free recordings: Moodist (CC0 and Pixabay Content License) and "Call to Prayer - Marrakech" by brightonmatt2, Freesound (CC0).
 
 Anbessa and Sheger merged into City Bus in 2023. Sheger's old lines are left out (`OLD_SHEGER` in `tools/build_data.py` brings them back; then run `build_paths.py` too).
