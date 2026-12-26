@@ -292,6 +292,8 @@
     Sound.clock = () => { const x = $('.b1'), a = x && x.getAnimations ? x.getAnimations()[0] : null; return a && a.currentTime !== null ? a.currentTime : null; };
     b.onclick = async () => { if (Sound.playing) { Sound.off(); return face(); } const p = Sound.on(); face(); b.classList.add('busy'); try { await p; toast(t.okSnd); } catch (e) { Sound.off(); face(); } b.classList.remove('busy'); };
     face(); if (Sound.playing) Sound.show(true);
+    // ready before the tap, unless the phone is saving data
+    if (!(navigator.connection && navigator.connection.saveData)) (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => Sound.prepare().catch(() => {}), { timeout: 4000 });
   }
   document.addEventListener('visibilitychange', () => Sound.show(!document.hidden && !!$('.hero:not(.rest)')));
   function board() {
