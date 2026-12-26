@@ -6,9 +6,9 @@
   const T = {
     am: {
       brand: 'አዲስ አውቶቡስ', home: 'መነሻ', trip: 'ጉዞ', lines: 'መስመሮች', saved: 'የኔ', help: 'እገዛ',
-      hero: 'አዲስ አበባን በአውቶቡስ', lead: (l, s) => `${l} መስመሮችና ${s} ፌርማታዎች፣ በአንድ ቦታ። የት እንደምትሳፈር፣ የት እንደምትቀይርና የት እንደምትወርድ ታያለህ።`, find: 'አውቶቡሱን አሳየኝ', pick: 'መነሻህንና መድረሻህን ምረጥ።',
+      hero: 'አዲስ አበባን በአውቶቡስ', lead: (l, s) => `${l} መስመሮችና ${s} ፌርማታዎች፣ በአንድ ቦታ። የት እንደምትሳፈር፣ የት እንደምትቀይርና የት እንደምትወርድ ታያለህ።`, byTrip: 'ከየት ወዴት', byNum: 'በመስመር ቁጥር', numIn: 'የመስመር ቁጥር', numEg: 'ለምሳሌ 105', numHint: 'የአውቶቡሱ ፊት ላይ ያለውን ቁጥር ጻፍ።', numNone: q => `ቁጥር ${q} የለም። ከታች ያሉትን ተመልከት።`, numAll: 'ሁሉንም መስመሮች እይ', find: 'አውቶቡሱን አሳየኝ', pick: 'መነሻህንና መድረሻህን ምረጥ።',
       homeP: 'ቤት', workP: 'ሥራ', addHome: 'ቤትህን ጨምር', addWork: 'ሥራ ቦታህን ጨምር', hi: n => `ሰላም ${n}፣ ዛሬ ወዴት?`,
-      board: 'ከዚህ የሚነሱና የሚያልፉ መስመሮች', bNo: 'መስመር', bTo: 'መድረሻ', bVia: 'በዚህ በኩል', allAt: (n, p) => `በ${p} የሚያልፉትን ${n} መስመሮች ሁሉ እይ`,
+      rideH: 'ወደ የት እንሂድ?', kmN: n => n + ' ኪ.ሜ ያህል', atH: 'የት ነህ ያለኸው?', board: 'ከዚህ የሚነሱና የሚያልፉ መስመሮች', bNo: 'መስመር', bTo: 'መድረሻ', bVia: 'በዚህ በኩል', allAt: (n, p) => `በ${p} የሚያልፉትን ${n} መስመሮች ሁሉ እይ`,
       netH: 'መላው ከተማ፣ በአንድ ካርታ', netP: 'እያንዳንዱ መስመር ከፌርማታ ወደ ፌርማታ። ቦታ ንካና መስመሮቹን እይ።', nStops: 'ፌርማታዎች', nPlaces: 'ቦታዎች',
       tryH: 'እነዚህን ጉዞዎች ሞክር', ownH: 'በምን ትሄዳለህ?', ownA: 'ቀይና ቢጫ። ከተማዋን ለረጅም ዓመታት ያገለገለው አውቶቡስ።', ownS: 'ሰማያዊ። በዋና ዋና መንገዶችና ወደ አዳዲስ ሰፈሮች።', ownR: 'ሁለት መስመር፦ ከአያት ጦር ኃይሎች፣ ከቃሊቲ አትክልት ተራ።', see: n => `${n} መስመሮችን እይ`,
       askH: 'በራስህ አነጋገር ጠይቅ', askP: 'የመስመር ቁጥር፣ የቦታ ስም ወይም ሙሉ ጉዞ ጻፍ። መልሱ ከመስመሮቹ ዝርዝር ነው የሚመጣው።', askIn: 'ለምሳሌ፦ ከመገናኛ ወደ ፒያሳ', send: 'ጠይቅ', faqH: 'ብዙ ጊዜ የሚጠየቁ',
@@ -28,9 +28,9 @@
     },
     en: {
       brand: 'Addis Bus', home: 'Home', trip: 'Trip', lines: 'Lines', saved: 'Mine', help: 'Help',
-      hero: 'Addis Ababa, by bus', lead: (l, s) => `${l} lines and ${s} stops in one place. See where to get on, where to change and where to get off.`, find: 'Show me the bus', pick: 'Choose where you start and where you are going.',
+      hero: 'Addis Ababa, by bus', lead: (l, s) => `${l} lines and ${s} stops in one place. See where to get on, where to change and where to get off.`, byTrip: 'From and to', byNum: 'Line number', numIn: 'Line number', numEg: 'For example 105', numHint: 'Type the number on the front of the bus.', numNone: q => `There is no line ${q}. Close ones:`, numAll: 'See all lines', find: 'Show me the bus', pick: 'Choose where you start and where you are going.',
       homeP: 'Home', workP: 'Work', addHome: 'Add your home', addWork: 'Add your work', hi: n => `Hello ${n}, where to today?`,
-      board: 'Lines that start or pass here', bNo: 'Line', bTo: 'Going to', bVia: 'By way of', allAt: (n, p) => `See all ${n} lines at ${p}`,
+      rideH: 'Ways across the city', kmN: n => 'about ' + n + ' km', atH: 'Where are you now?', board: 'Lines that start or pass here', bNo: 'Line', bTo: 'Going to', bVia: 'By way of', allAt: (n, p) => `See all ${n} lines at ${p}`,
       netH: 'The whole city on one map', netP: 'Every line, drawn from stop to stop. Tap a place to see its lines.', nStops: 'stops', nPlaces: 'places',
       tryH: 'Try one of these trips', ownH: 'What will you ride?', ownA: 'Red and yellow. The bus that has carried the city for generations.', ownS: 'Blue. On the main roads and out to the new neighbourhoods.', ownR: 'Two lines: Ayat to Tor Hailoch, and Kality to Atikilt Tera.', see: n => `See ${n} lines`,
       askH: 'Ask in your own words', askP: 'Type a line number, a place or a whole trip. The answer comes from the list of lines.', askIn: 'For example: from Megenagna to Piassa', send: 'Ask', faqH: 'Common questions',
@@ -191,7 +191,7 @@
     let d = 0; const l = L[i];
     const draw = () => {
       const s = l[2][d];
-      $('#view').innerHTML = `<section class="line-top o-${l[1]}"><a class="link" href="#/lines">${t.back}</a>${star(i)}<div class="line-head">${plate(l)}<div><h1>${esc(ends(i)[0])} – ${esc(ends(i)[1])}</h1><p>${owner(l)}</p></div></div><div class="ride">${Scene.pic(l[1], esc(number(l)))}</div></section><div id="slot"></div><section class="pad">
+      $('#view').innerHTML = `<section class="line-top o-${l[1]}"><a class="link" href="#/lines">${t.back}</a>${star(i)}<div class="line-head">${plate(l)}<div><h1>${esc(ends(i)[0])} – ${esc(ends(i)[1])}</h1><p>${owner(l)}</p></div></div><div class="ride">${Scene.pic(l[1], esc(l[0]), l[0])}</div></section><div id="slot"></div><section class="pad">
         <div class="dirs">${l[2].map((x, k) => `<button type="button" aria-pressed="${k === d}">${esc(t.towards(spot(x[x.length - 1])))}</button>`).join('')}</div>
         <ol class="stops c-${l[1]}">${s.map(x => `<li><a href="#/place/${idOf(S[x][2])}">${esc(spot(x))}</a></li>`).join('')}</ol></section>`;
       $$('.dirs button').forEach((b, k) => { b.onclick = () => { d = k; draw(); }; });
@@ -215,29 +215,52 @@
   const HUBS = ['Megenagna', 'Mexico', 'Piassa', 'Merkato', 'Bole', 'Tor Hailoch', 'Kality'].map(named).filter(i => i >= 0);
   const TRY = [['Jemo 1', 'CMC'], ['Bole', 'Merkato'], ['Ayat', 'Mexico'], ['Bole Arabsa', 'Piassa'], ['Shiro Meda', 'Kality'], ['Alem Bank', 'Megenagna']].map(p => p.map(named)).filter(p => p[0] >= 0 && p[1] >= 0);
   const nOf = k => L.filter(l => l[1] === k).length, big = n => n.toLocaleString('en-US');
+  let planMode = 'trip';
+  function mode(m) { planMode = m; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('.bynum').hidden = m !== 'num'; $('.bytrip').hidden = m === 'num'; if (m === 'num') hits(); }
+  // exact number first, then those that begin with it; if none, the nearest numbers
+  function byNumber(q) {
+    q = q.toLowerCase().replace(/^(sh|ab)\s*(?=\d)/, '').replace(/[^a-z0-9-]/g, ''); if (!q) return { list: [], none: false };
+    const is = i => L[i][0].toLowerCase(), list = [...order.filter(i => is(i) === q), ...order.filter(i => is(i) !== q && is(i).startsWith(q))];
+    if (list.length) return { list, none: false };
+    const n = parseInt(q.replace(/\D/g, '')); return { list: isNaN(n) ? [] : order.filter(i => /^\d/.test(L[i][0])).sort((a, b) => Math.abs(parseInt(L[a][0]) - n) - Math.abs(parseInt(L[b][0]) - n)), none: true };
+  }
+  function hits() {
+    const q = $('#num').value.trim(), r = byNumber(q);
+    $('#hits').innerHTML = !q ? `<p class="small">${t.numHint}</p>` : (r.none ? `<p class="small">${esc(t.numNone(q))}</p>` : '') + `<div class="rows">${r.list.slice(0, 3).map(row).join('')}</div>` + (r.list.length > 3 || !r.list.length ? `<a class="link" href="#/lines" id="morenum">${t.numAll}</a>` : '');
+    if ($('#morenum')) $('#morenum').onclick = () => { lineText = r.none ? '' : q; who = ''; };
+  }
   let hub = 0;
+  const PIN = [[74, 40], [42, 52], [38, 22], [16, 44], [64, 70], [15, 74], [42, 88]];
+  const SHOW = ['A78', 'SD25', 'RE-W', 'A126', 'S10', 'A52', 'RS-N', 'S28', 'A56', 'SA24'].map(k => L.findIndex(l => l[1] + l[0] === k)).filter(i => i >= 0);
+  function deck(k) {
+    $$('[data-ride]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ride === k));
+    $('#deck').innerHTML = SHOW.filter(i => !k || L[i][1] === k).map(i => { const l = L[i], e = ends(i), d = X.dirs.find(x => x.line === i); return `<a class="ridecard r-${l[1]}" href="${lineUrl(i)}"><span class="tags"><b>${esc(number(l))}</b><span>${t.stopsN(l[2][0].length)}</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span><strong>${esc(e[0])}<br>${esc(e[1])}</strong><span class="stage">${Scene.angled(l[1], esc(l[1] === 'R' ? (lang === 'am' ? 'ባቡር' : l[0]) : l[0]), l[0])}</span><span class="foot"><span>${owner(l)}</span><span>${t.kmN(Math.round(d.at[d.at.length - 1]))}</span></span></a>`; }).join('');
+    $('#deck').scrollLeft = 0;
+  }
   const homeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>', workIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V4h6v3h6v13H3V7zM11 7h2V6h-2z"/></svg>';
   const saved = k => me[k] !== undefined && byId[me[k]] !== undefined ? byId[me[k]] : null;
   function homePage() {
     from = to = null; said = '';
     const h = new Date().getHours(), night = h >= 19 || h < 6, H = saved('home'), W = saved('work');
     $('#view').innerHTML = `<section class="hero${night ? ' night' : ''}">${Scene.city(lang === 'am' ? 'መገናኛ' : 'MEGENAGNA')}<div class="wrap"><div class="say"><h1>${me.name ? esc(t.hi(me.name)) : t.hero}</h1><p>${t.lead(L.length, big(S.length))}</p></div>
-      <form class="plan"><div class="fields">${field('from', null, ICON.here, t.here)}${field('to', null, ICON.swap, t.swap)}</div><div class="quick">${H === null ? `<a href="#/saved">${homeIcon}${t.addHome}</a>` : `<button type="button" data-to="${H}">${homeIcon}${t.homeP}</button>`}${W === null ? `<a href="#/saved">${workIcon}${t.addWork}</a>` : `<button type="button" data-to="${W}">${workIcon}${t.workP}</button>`}</div><button class="btn wide" type="submit">${t.find}</button><p class="said" role="status"></p></form></div></section>
-      <section class="boardband"><div class="wrap"><div class="tabs" role="group" aria-label="${t.board}">${HUBS.map((i, k) => `<button type="button" data-hub="${k}">${esc(name(i))}</button>`).join('')}</div><h2>${t.board}</h2><div id="board"></div></div></section>
+      <div class="plan"><div class="seg" role="group"><button type="button" data-mode="trip">${t.byTrip}</button><button type="button" data-mode="num">${t.byNum}</button></div><form class="bynum" hidden><div class="numbox"><label for="num">${t.numIn}</label><input id="num" type="text" inputmode="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${t.numEg}"></div><div id="hits" aria-live="polite"></div></form><form class="bytrip"><div class="fields">${field('from', null, ICON.here, t.here)}${field('to', null, ICON.swap, t.swap)}</div><div class="quick">${H === null ? `<a href="#/saved">${homeIcon}${t.addHome}</a>` : `<button type="button" data-to="${H}">${homeIcon}${t.homeP}</button>`}${W === null ? `<a href="#/saved">${workIcon}${t.addWork}</a>` : `<button type="button" data-to="${W}">${workIcon}${t.workP}</button>`}</div><button class="btn wide" type="submit">${t.find}</button><p class="said" role="status"></p></form></div></div></section>
+      <section class="rides"><div class="wrap ridehead"><h2>${t.rideH}</h2><div class="pills">${['', 'A', 'S', 'R'].map(k => `<button type="button" data-ride="${k}" aria-pressed="${k === ''}">${k ? `<i class="d-${k}"></i>` : ''}${k === '' ? t.all : k === 'S' ? t.Sx : t[k]}</button>`).join('')}</div></div><div class="deck" id="deck" tabindex="0" role="group" aria-label="${t.rideH}"></div></section>
+      <section class="wrap boardband"><div class="crossing">${Scene.crossing()}<h2>${t.atH}</h2>${HUBS.map((i, k) => `<button type="button" data-hub="${k}" style="--x:${PIN[k][0]};--y:${PIN[k][1]}"><svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 1C9 1 1 9 1 20c0 13 19 29 19 29s19-16 19-29C39 9 31 1 20 1z"/><circle cx="20" cy="19" r="8" fill="#fff"/></svg><span>${esc(name(i))}</span></button>`).join('')}</div><div class="boardside"><h2>${t.board}</h2><div id="board"></div></div></section>
       <section class="wrap tries"><h2>${t.tryH}</h2><div class="trygrid">${TRY.map(([a, z]) => { const f = X.trips(a, z)[0]; if (!f) return ''; const rides = f.legs.filter(l => !l.walk); return `<a href="#/trip/${idOf(a)}/${idOf(z)}"><b>${esc(name(a))}</b><span class="track">${rides.map(l => `<i class="c-${L[l.options[0].line][1]}">${plate(L[l.options[0].line])}</i>`).join('')}</span><b>${esc(name(z))}</b><small>${f.changes ? esc(t.atP(name(f.at[0]))) : t.direct}</small></a>`; }).join('')}</div></section>
       <section class="net"><div class="wrap"><div class="nethead"><h2>${t.netH}</h2><p>${t.netP}</p><div class="who dark">${['A', 'S', 'R'].map(k => `<button type="button" data-net="${k}" aria-pressed="true" class="k-${k}">${k === 'S' ? t.Sx : t[k]}</button>`).join('')}</div><dl><div><dt>${t.lines}</dt><dd>${L.length}</dd></div><div><dt>${t.nStops}</dt><dd>${big(S.length)}</dd></div><div><dt>${t.nPlaces}</dt><dd>${P.filter(p => p[0]).length}</dd></div></dl></div><div id="netmap"></div></div></section>
-      <section class="wrap own"><h2>${t.ownH}</h2><div class="three">${[['A', t.A, t.ownA, '78'], ['S', t.Sx, t.ownS, 'D25'], ['R', t.R, t.ownR, '']].map(o => `<a href="#/lines" data-own="${o[0]}" class="v-${o[0]}"><div>${Scene.pic(o[0], o[3])}</div><h3>${o[1]}</h3><p>${o[2]}</p><span class="link">${t.see(nOf(o[0]))}</span></a>`).join('')}</div></section>
       <section class="askband"><div class="wrap"><div><h2>${t.askH}</h2><p>${t.askP}</p></div><form class="askform"><input id="ask1" type="text" autocomplete="off" aria-label="${t.askH}" placeholder="${t.askIn}"><button class="btn" type="submit">${t.send}</button><div class="exs">${t.ex.map(e => `<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div></form></div></section>`;
     const set = (k, i) => { if (k === 'from') from = i; else to = i; $('#f-' + k).value = name(i); $('.' + k + ' .list').hidden = true; if (from !== null && to !== null) go(); else $('#f-' + (k === 'from' ? 'to' : 'from')).focus(); };
     wire($('.from'), i => set('from', i)); wire($('.to'), i => set('to', i));
     $('.from .in').onclick = () => locate(i => set('from', i));
     $('.to .in').onclick = () => { [from, to] = [to, from]; $('#f-from').value = from === null ? '' : name(from); $('#f-to').value = to === null ? '' : name(to); };
     $$('[data-to]').forEach(b => { b.onclick = () => set('to', +b.dataset.to); });
-    $('.plan').onsubmit = e => { e.preventDefault(); if (from !== null && to !== null) go(); else { $('.plan .said').textContent = t.pick; $('#f-' + (from === null ? 'from' : 'to')).focus(); } };
+    $('.bytrip').onsubmit = e => { e.preventDefault(); if (from !== null && to !== null) go(); else { $('.plan .said').textContent = t.pick; $('#f-' + (from === null ? 'from' : 'to')).focus(); } };
     $$('[data-hub]').forEach(b => { b.onclick = () => { hub = +b.dataset.hub; board(); }; });
-    $$('[data-own]').forEach(a => { a.onclick = () => { who = a.dataset.own; lineText = ''; }; });
+    $$('[data-ride]').forEach(b => { b.onclick = () => deck(b.dataset.ride); });
     $('.askform').onsubmit = e => { e.preventDefault(); toAsk($('#ask1').value); }; $$('.exs button').forEach(b => { b.onclick = () => toAsk(b.dataset.ex); });
-    board(); netMap();
+    $$('[data-mode]').forEach(b => { b.onclick = () => { mode(b.dataset.mode); $(b.dataset.mode === 'num' ? '#num' : '#f-from').focus(); }; });
+    $('#num').oninput = hits; $('.bynum').onsubmit = e => { e.preventDefault(); const a = $('#hits a'); if (a && $('#num').value.trim()) location.hash = a.getAttribute('href'); };
+    mode(planMode); deck(''); board(); netMap();
   }
   function board() {
     $$('[data-hub]').forEach((b, k) => b.setAttribute('aria-pressed', k === hub));
@@ -330,14 +353,14 @@
       raf = requestAnimationFrame(step);
     }
     const fit = pts => { const x = pts.map(p => p[0]), y = pts.map(p => p[1]), a = Math.min(...x), b = Math.min(...y), w = Math.max(...x) - a, h = Math.max(...y) - b, m = Math.max(w, h) * .16 + 4; return [a - m, b - m, w + 2 * m, h + 2 * m]; };
-    const COL = { A: '#FFC629', S: '#14589C', R: '#1E7A46' };
+    const COL = { A: '#FFC629', S: '#0D77AB', R: '#148350' };
     const path = (pts, c) => `<path class="way" d="M${pts.map(p => p.map(v => v.toFixed(1))).join('L')}" stroke="#1B1F24" stroke-width="9"/><path class="way" d="M${pts.map(p => p.map(v => v.toFixed(1))).join('L')}" stroke="${c}" stroke-width="5.5"/>`;
     const ring = (p, full) => `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${full ? '#1B1F24' : '#fff'}" stroke="#1B1F24" stroke-width="3.5"/>`;
     function tags(list, w, h) {          // keep every label inside the map and off the others
       names.innerHTML = list.map(x => `<span class="tag">${esc(x[1])}</span>`).join(''); const put = [];
       $$('.tag', names).forEach((e, i) => {
         const [x, y] = list[i][0], a = e.offsetWidth, b = e.offsetHeight, tries = [[14, -b / 2], [-a - 14, -b / 2], [-a / 2, -b - 14], [-a / 2, 14]];
-        const at = tries.map(q => [Math.min(Math.max(x + q[0], 6), w - a - 6), Math.min(Math.max(y + q[1], 6), h - b - 6)]);
+        const at = tries.map(q => [Math.min(Math.max(x + q[0], 6), w - a - 6), Math.min(Math.max(y + q[1], 6), h - b - 52)]);
         const bad = q => list.reduce((n, o) => n + (o[0][0] > q[0] - 9 && o[0][0] < q[0] + a + 9 && o[0][1] > q[1] - 9 && o[0][1] < q[1] + b + 9 ? 2 : 0), 0) + put.reduce((n, r) => n + (q[0] < r[0] + r[2] + 3 && r[0] < q[0] + a + 3 && q[1] < r[1] + r[3] + 3 && r[1] < q[1] + b + 3 ? 3 : 0), 0);
         const best = at.reduce((m, q) => bad(q) < bad(m) ? q : m); put.push([...best, a, b]); e.style.left = best[0] + 'px'; e.style.top = best[1] + 'px';
       });
