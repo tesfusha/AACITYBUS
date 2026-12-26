@@ -447,3 +447,4 @@ body:not(.split) #map{display:none}
   .say h1{font-size:clamp(27px,8.6vw,40px)}
   .askform{grid-template-columns:minmax(0,1fr) auto}
 }
+.ridecard strong span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-stretch:88%}.ridecard .stage{margin-top:auto}.ridecard .stage,.ridecard strong{flex:none}
