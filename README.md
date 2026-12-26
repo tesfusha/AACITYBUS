@@ -1,6 +1,6 @@
 # አዲስ አውቶቡስ / Addis Bus
 
-Home page, trip planner, lines, saved places and lines, and a help page that answers typed questions. Main question: which bus gets me there? 200 bus and light rail lines of Addis Ababa, in Amharic and English.
+Home page, trip planner, lines, saved places and lines, and a help page that answers typed questions. Main question: which bus gets me there? 128 bus and light rail lines of Addis Ababa, in Amharic and English.
 It is a plain web page: no server, no accounts, no keys, nothing to install. After the first visit it works without internet.
 
 - `index.html`, `style.css`, `app.js`: the page
@@ -29,3 +29,5 @@ A newer map: `python3 tools/build_map.py 20261225` with a recent day, then raise
 - Icons: Uicons by Flaticon, free with a visible credit (it is in the footer). `tools/build_icons.py` makes `icons.js`.
 
 `sound.js` makes the street sound on the home page (traffic, voices, a bell, a slow tune) on the phone itself. It starts only from the speaker button.
+
+Anbessa and Sheger merged into City Bus in 2023. Sheger's old lines are left out (`OLD_SHEGER` in `tools/build_data.py` brings them back; then run `build_paths.py` too).

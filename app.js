@@ -23,7 +23,7 @@
       any: 'ከእነዚህ በማንኛውም መሄድ ትችላለህ፦', towards: n => 'ወደ ' + n, more: n => n + ' ተጨማሪ መስመሮች', less: 'ቀንስ', showStops: 'በመንገድ ያሉ ፌርማታዎች', hideStops: 'ፌርማታዎቹን ደብቅ',
       walk: (m, n) => n ? `ወደ ${n} ${m} ያህል በእግር` : `${m} ያህል በእግር`, changeHere: 'እዚህ አውቶቡስ ቀይር', changeP: 'ውረድና ሌላውን ያዝ', getOn: 'እዚህ ተሳፈር', offAt: (p, n) => n === 1 ? `በሚቀጥለው ፌርማታ ውረድ፦ ${p}` : `${p} ላይ ውረድ፣ ${n}ኛው ፌርማታ ነው`, offP: p => `${p} ላይ ውረድ`, onP: p => `${p} ላይ ተሳፈር`, mapCh: p => `${p}፦ ቀይር`, then: 'ከዚያ', arrive: 'ደርሰሃል', okFav: 'ተቀምጧል። "የኔ" ውስጥ ታገኘዋለህ።', okUnfav: 'ከተቀመጡት ወጥቷል።', okSwap: 'መነሻና መድረሻ ተቀያይረዋል።', okHome: 'ቤትህ ተቀምጧል።', okWork: 'ሥራ ቦታህ ተቀምጧል።', okGone: 'ተሰርዟል።', sndOn: 'የከተማውን ድምፅ ክፈት', sndOff: 'ድምፁን ዝጋ', okSnd: 'የከተማው ድምፅ በርቷል።',
       mine: 'የቅርብ ጉዞዎች', remove: 'አስወግድ', note: `<p>መስመር ሊቀየር ይችላል፤ ከመሳፈርህ በፊት ሾፌሩን ጠይቅ።</p>`,
-      private: 'የምትጽፋቸው ቦታዎች ከስልክህ አይወጡም።', findLine: 'ቁጥር ወይም ቦታ', all: 'ሁሉም', C: 'ሲቲ ባስ', on: n => n + ' የተጻፈበት', A: 'አንበሳ', Sx: 'ሸገር', two: 'አውቶቡሶቹ ላይ አሁንም የድሮው ስም አለ። አንዳንድ ቁጥሮች በሁለቱም ላይ ስላሉ ስሙንም እይ።', G: 'ግሪን አዲስ', soon: 'በቅርቡ', soonP: 'መስመሮቹን እየሰበሰብን ነው።', gWas: 'የድሮው ቬሎሲቲ። በኤሌክትሪክ የሚሄዱ አውቶቡሶች።', R: 'ቀላል ባቡር', noLine: 'በዚህ ቁጥር ወይም ቦታ መስመር የለም።', stopsN: n => n + ' ፌርማታ',
+      private: 'የምትጽፋቸው ቦታዎች ከስልክህ አይወጡም።', findLine: 'ቁጥር ወይም ቦታ', all: 'ሁሉም', C: 'ሲቲ ባስ', two: 'አንበሳ ወይም ሸገር ቢጻፍበትም ሁለቱም ሲቲ ባስ ናቸው። የሚያስፈልግህ ቁጥሩ ብቻ ነው።', G: 'ግሪን አዲስ', soon: 'በቅርቡ', soonP: 'መስመሮቹን እየሰበሰብን ነው።', gWas: 'የድሮው ቬሎሲቲ። በኤሌክትሪክ የሚሄዱ አውቶቡሶች።', R: 'ቀላል ባቡር', noLine: 'በዚህ ቁጥር ወይም ቦታ መስመር የለም።', stopsN: n => n + ' ፌርማታ',
       back: 'ወደ መስመሮች', fromHere: 'ከዚህ ተነሳ', toHere: 'ወደዚህ ሂድ', stopsAt: 'እዚህ የሚቆሙ መስመሮች', m: 'ሜትር', km: 'ኪ.ሜ', ew: 'ባቡር', sn: 'ባቡር', atP: n => n + ' ላይ አውቶቡስ መቀየር'
     },
     en: {
@@ -45,7 +45,7 @@
       any: 'Take any of these:', towards: n => 'towards ' + n, more: n => n + (n === 1 ? ' more line' : ' more lines'), less: 'Show fewer', showStops: 'Show stops on the way', hideStops: 'Hide stops',
       walk: (m, n) => n ? `Walk about ${m} to ${n}` : `Walk about ${m}`, changeHere: 'Change bus here', changeP: 'Get off and take the other one', getOn: 'Get on here', offAt: (p, n) => n === 1 ? `Get off at the next stop, ${p}` : `Get off at ${p}, stop ${n}`, offP: p => `Get off at ${p}`, onP: p => `Get on at ${p}`, mapCh: p => `${p}: change`, then: 'Then', arrive: 'You are there', okFav: 'Saved. Find it under Mine.', okUnfav: 'Taken off your list.', okSwap: 'Start and end swapped.', okHome: 'Home saved.', okWork: 'Work saved.', okGone: 'Removed.', sndOn: 'Turn on street sound', sndOff: 'Turn off sound', okSnd: 'Street sound is on.',
       mine: 'Recent trips', remove: 'Remove', note: `<p>Lines can change, so ask the driver before you get on.</p>`,
-      private: 'What you type stays on your phone.', findLine: 'Number or place', all: 'All', C: 'City Bus', on: n => 'marked ' + n, A: 'Anbessa', Sx: 'Sheger', two: 'The buses still carry their old name. Some numbers are on both, so check the name too.', G: 'Green Addis', soon: 'Coming soon', soonP: 'We are collecting its lines.', gWas: 'Formerly Velocity. Electric buses.', R: 'Light rail', noLine: 'No line with that number or place.', stopsN: n => n + ' stops',
+      private: 'What you type stays on your phone.', findLine: 'Number or place', all: 'All', C: 'City Bus', two: 'Whether Anbessa or Sheger is painted on it, it is a City Bus. The number is all you need.', G: 'Green Addis', soon: 'Coming soon', soonP: 'We are collecting its lines.', gWas: 'Formerly Velocity. Electric buses.', R: 'Light rail', noLine: 'No line with that number or place.', stopsN: n => n + ' stops',
       back: 'All lines', fromHere: 'Start here', toHere: 'Go here', stopsAt: 'Lines that stop here', m: 'm', km: 'km', ew: 'E–W', sn: 'S–N', atP: n => 'Change bus at ' + n
     }
   };
@@ -62,9 +62,8 @@
   const dist = km => km < 1 ? Math.max(10, Math.round(km * 100) * 10) + ' ' + t.m : km.toFixed(1) + ' ' + t.km;
   const number = l => l[1] === 'R' ? (l[0] === 'E-W' ? t.ew : t.sn) : l[0];
   const plate = l => `<span class="plate ${l[1]}">${esc(number(l))}</span>`;
-  // Anbessa and Sheger are one enterprise now, City Bus. The old name is still painted on the buses, and 41 numbers are on both with different ways, so it is told apart by that name
-  const kind = l => l[1] === 'R' ? 'R' : 'C', painted = l => l[1] === 'A' ? t.A : t.Sx;
-  const owner = l => l[1] === 'R' ? t.R : t.C, marked = l => l[1] === 'R' ? t.R : `${t.C}${lang === 'am' ? '፣ ' : ', '}${t.on(painted(l))}`, shared = l => l[1] !== 'R' && L.some(x => x !== l && x[1] !== 'R' && x[0] === l[0]);
+  // Anbessa and Sheger are one enterprise now, City Bus: one number, one line, whatever name is painted on the bus
+  const kind = l => l[1] === 'R' ? 'R' : 'C', owner = l => t[kind(l)];
   const green = () => `<div class="soon"><div class="soonpic">${Scene.angled('G', '', '')}</div><div><em>${t.soon}</em><h3>${t.G}</h3><p>${t.gWas} ${t.soonP}</p></div></div>`;
   const lineUrl = i => '#/line/' + L[i][1] + L[i][0];
   const ends = i => { const d = L[i][2][0]; return [spot(d[0]), spot(d[d.length - 1])]; };
@@ -181,7 +180,7 @@
       }
       const o = l.options, D = X.dirs[o[0].d], mid = D.stops.slice(o[0].on + 1, o[0].off);
       h += `<div class="leg c-${L[o[0].line][1]}">${again ? '' : `<i class="dot"></i><h3>${esc(spot(l.from))}</h3>`}${last && !last.walk ? changeBox(last, l) : ''}<p>${o.length > 1 ? t.any : t.getOn}</p>
-        <div class="take">${o.map((x, i) => { const d = X.dirs[x.d].stops; return `<a href="${lineUrl(x.line)}"${i > 2 ? ' hidden' : ''}>${plate(L[x.line])}<span>${esc(t.towards(spot(d[d.length - 1])))}${shared(L[x.line]) ? `<small>${t.on(painted(L[x.line]))}</small>` : ''}</span></a>`; }).join('')}</div>${o.length > 3 ? `<button class="link" type="button" data-flip="take" data-more="${t.more(o.length - 3)}" data-less="${t.less}">${t.more(o.length - 3)}</button>` : ''}
+        <div class="take">${o.map((x, i) => { const d = X.dirs[x.d].stops; return `<a href="${lineUrl(x.line)}"${i > 2 ? ' hidden' : ''}>${plate(L[x.line])}<span>${esc(t.towards(spot(d[d.length - 1])))}</span></a>`; }).join('')}</div>${o.length > 3 ? `<button class="link" type="button" data-flip="take" data-more="${t.more(o.length - 3)}" data-less="${t.less}">${t.more(o.length - 3)}</button>` : ''}
         <p class="off">${esc(o.length > 1 ? t.offP(spot(l.to)) : t.offAt(spot(l.to), o[0].stops))}</p>${mid.length && o.length === 1 ? `<button class="link" type="button" data-flip="mid" data-more="${t.showStops}" data-less="${t.hideStops}" aria-expanded="false">${t.showStops}</button><ol class="mid" hidden>${mid.map(s => `<li>${esc(spot(s))}</li>`).join('')}</ol>` : ''}</div>`;
     });
     return `<div class="steps">${h}<div class="leg end"><i class="dot"></i><h3>${esc(name(to))}</h3><p>${t.arrive}</p></div></div>`;
@@ -189,11 +188,11 @@
 
   // ---------------------------------------------------------------- lines
   const order = L.map((l, i) => i).sort((a, b) => { const n = i => parseInt(L[i][0]) || 900, w = 'ASR'; return w.indexOf(L[a][1]) - w.indexOf(L[b][1]) || n(a) - n(b) || L[a][0].localeCompare(L[b][0]); });
-  const row = i => { const e = ends(i); return `<a href="${lineUrl(i)}">${plate(L[i])}<span>${esc(e[0])} – ${esc(e[1])}<small>${marked(L[i])}${lang === 'am' ? '፣ ' : ', '}${t.stopsN(L[i][2][0].length)}</small></span></a>`; };
+  const row = i => { const e = ends(i); return `<a href="${lineUrl(i)}">${plate(L[i])}<span>${esc(e[0])} – ${esc(e[1])}<small>${owner(L[i])}${lang === 'am' ? '፣ ' : ', '}${t.stopsN(L[i][2][0].length)}</small></span></a>`; };
   const at = P.map(() => new Set()); X.dirs.forEach(d => d.stops.forEach(s => at[S[s][2]].add(d.line)));
   function linesPage() {
     $('#view').innerHTML = `<section class="pad"><div class="find">${icon('search')}<input id="q" type="text" autocomplete="off" aria-label="${t.findLine}" placeholder="${t.findLine}" value="${esc(lineText)}"></div>
-      <div class="who">${['', 'C', 'R', 'G'].map(k => `<button type="button" data-w="${k}" aria-pressed="${who === k}">${k === '' ? t.all : t[k]}</button>`).join('')}</div><p class="two2"><span><i class="d-A"></i>${t.on(t.A)}</span><span><i class="d-S"></i>${t.on(t.Sx)}</span>${t.two}</p><div class="rows" id="rows"></div></section>`;
+      <div class="who">${['', 'C', 'R', 'G'].map(k => `<button type="button" data-w="${k}" aria-pressed="${who === k}">${k === '' ? t.all : t[k]}</button>`).join('')}</div><p class="two2">${t.two}</p><div class="rows" id="rows"></div></section>`;
     const draw = () => {
       const q = lineText.trim().toLowerCase(); let list = order;
       if (q) {
@@ -211,7 +210,7 @@
     let d = 0; const l = L[i];
     const draw = () => {
       const s = l[2][d];
-      $('#view').innerHTML = `<section class="line-top o-${l[1]}"><a class="link back" href="#/lines">${icon('arrow-left')}${t.back}</a>${star(i)}<div class="line-head">${plate(l)}<div><h1>${esc(ends(i)[0])} – ${esc(ends(i)[1])}</h1><p>${marked(l)}</p></div></div><div class="ride">${Scene.pic(l[1], esc(l[0]), l[0])}</div></section><div id="slot"></div><section class="pad">
+      $('#view').innerHTML = `<section class="line-top o-${l[1]}"><a class="link back" href="#/lines">${icon('arrow-left')}${t.back}</a>${star(i)}<div class="line-head">${plate(l)}<div><h1>${esc(ends(i)[0])} – ${esc(ends(i)[1])}</h1><p>${owner(l)}</p></div></div><div class="ride">${Scene.pic(l[1], esc(l[0]), l[0])}</div></section><div id="slot"></div><section class="pad">
         <div class="dirs">${l[2].map((x, k) => `<button type="button" aria-pressed="${k === d}">${esc(t.towards(spot(x[x.length - 1])))}</button>`).join('')}</div>
         <ol class="stops c-${l[1]}">${s.map(x => `<li><a href="#/place/${idOf(S[x][2])}">${esc(spot(x))}</a></li>`).join('')}</ol></section>`;
       $$('.dirs button').forEach((b, k) => { b.onclick = () => { d = k; draw(); }; });
@@ -246,17 +245,17 @@
   }
   function hits() {
     const q = $('#num').value.trim(), r = byNumber(q);
-    $('#hits').innerHTML = !q ? `<p class="small">${t.numHint}</p><div class="nums">${['A78', 'A126', 'S105', 'SD25', 'A1'].filter(k => keyed[k] !== undefined).map(k => `<button type="button" data-num="${L[keyed[k]][0]}">${plate(L[keyed[k]])}</button>`).join('')}</div>` : (r.none ? `<p class="small">${esc(t.numNone(q))}</p>` : '') + `<div class="rows">${r.list.slice(0, 3).map(row).join('')}</div>` + (r.list.length > 3 || !r.list.length ? `<a class="link" href="#/lines" id="morenum">${t.numAll}</a>` : '');
+    $('#hits').innerHTML = !q ? `<p class="small">${t.numHint}</p><div class="nums">${['A78', 'A126', 'A105', 'A52', 'A1'].filter(k => keyed[k] !== undefined).map(k => `<button type="button" data-num="${L[keyed[k]][0]}">${plate(L[keyed[k]])}</button>`).join('')}</div>` : (r.none ? `<p class="small">${esc(t.numNone(q))}</p>` : '') + `<div class="rows">${r.list.slice(0, 3).map(row).join('')}</div>` + (r.list.length > 3 || !r.list.length ? `<a class="link" href="#/lines" id="morenum">${t.numAll}</a>` : '');
     $$('[data-num]').forEach(b => { b.onclick = () => { $('#num').value = b.dataset.num; hits(); }; });
     if ($('#morenum')) $('#morenum').onclick = () => { lineText = r.none ? '' : q; who = ''; };
   }
   let hub = 0;
 // on the map picture, 600 by 690: the middle of each place, its top and the line its name stands on
   const PIN = [[488, 158, 304], [300, 196, 394], [300, 62, 190], [112, 196, 308], [486, 346, 506], [96, 404, 530], [346, 500, 652]];
-  const SHOW = ['A78', 'SD25', 'RE-W', 'A126', 'S10', 'A52', 'RS-N', 'S28', 'A56', 'SA24'].map(k => L.findIndex(l => l[1] + l[0] === k)).filter(i => i >= 0);
+  const SHOW = ['A78', 'A105', 'RE-W', 'A126', 'A10', 'A52', 'RS-N', 'A28', 'A56', 'A1'].map(k => L.findIndex(l => l[1] + l[0] === k)).filter(i => i >= 0);
   function deck(k) {
     $$('[data-ride]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ride === k));
-    $('#deck').innerHTML = SHOW.filter(i => !k || kind(L[i]) === k).map(i => { const l = L[i], e = ends(i), d = X.dirs.find(x => x.line === i); return `<a class="ridecard r-${l[1]}" href="${lineUrl(i)}"><span class="tags"><b>${esc(number(l))}</b><span>${t.stopsN(l[2][0].length)}</span><i>${icon('arrow-up-right')}</i></span><strong><span>${esc(e[0])}</span><span>${esc(e[1])}</span></strong><span class="stage">${Scene.angled(l[1], esc(l[1] === 'R' ? (lang === 'am' ? 'ባቡር' : l[0]) : l[0]), l[0])}</span><span class="foot"><span>${owner(l)}</span><span>${t.kmN(Math.round(d.at[d.at.length - 1]))}</span></span></a>`; }).join('') + (k && k !== 'G' ? '' : `<div class="ridecard r-G"><span class="tags"><b>${t.soon}</b></span><strong><span>${t.G}</span></strong><span class="stage">${Scene.angled('G', lang === 'am' ? 'በቅርቡ' : 'SOON', '')}</span><span class="foot"><span>${t.soonP}</span></span></div>`);
+    let bus = 0; $('#deck').innerHTML = SHOW.filter(i => !k || kind(L[i]) === k).map(i => { const l = L[i], e = ends(i), d = X.dirs.find(x => x.line === i); const look = l[1] === 'R' ? 'R' : bus++ % 2 ? 'S' : 'A'; return `<a class="ridecard r-${look}" href="${lineUrl(i)}"><span class="tags"><b>${esc(number(l))}</b><span>${t.stopsN(l[2][0].length)}</span><i>${icon('arrow-up-right')}</i></span><strong><span>${esc(e[0])}</span><span>${esc(e[1])}</span></strong><span class="stage">${Scene.angled(look, esc(l[1] === 'R' ? (lang === 'am' ? 'ባቡር' : l[0]) : l[0]), l[0])}</span><span class="foot"><span>${owner(l)}</span><span>${t.kmN(Math.round(d.at[d.at.length - 1]))}</span></span></a>`; }).join('') + (k && k !== 'G' ? '' : `<div class="ridecard r-G"><span class="tags"><b>${t.soon}</b></span><strong><span>${t.G}</span></strong><span class="stage">${Scene.angled('G', lang === 'am' ? 'በቅርቡ' : 'SOON', '')}</span><span class="foot"><span>${t.soonP}</span></span></div>`);
     $('#deck').scrollLeft = 0;
   }
   const homeIcon = icon('home'), workIcon = icon('briefcase');
@@ -310,7 +309,7 @@
     let g = '';
     ['A', 'S', 'R'].forEach(k => { let d = ''; const seen = new Set(); L.filter(l => l[1] === k).forEach(l => l[2].forEach(x => { for (let i = 1; i < x.length; i++) { const id = [Math.min(x[i], x[i - 1]), Math.max(x[i], x[i - 1])].join(); if (seen.has(id)) continue; seen.add(id); d += 'M' + X.way(x[i - 1], x[i]).map(p => [(p[1] - 38.76) * KX * 1000, (9.0 - p[0]) * 1000].map(q => q.toFixed(1))).join('L'); } })); g += `<path class="nk-${k}" d="${d}"/>`; });
     const used = new Set(); S.forEach((s, i) => { used.add(i); }); let dots = ''; used.forEach(i => { const p = xy(i); if (p[0] > v[0] && p[0] < v[0] + v[2] && p[1] > v[1] && p[1] < v[1] + v[3]) dots += `M${p[0].toFixed(1)} ${p[1].toFixed(1)}h.01`; });
-    const taken = [], names = P.map((p, i) => i).filter(i => P[i][1] && P[i][3] >= 9).sort((a, b) => (HUBS.includes(b) - HUBS.includes(a)) || P[b][3] - P[a][3]).map(i => { const q = X.stopsOf[i].map(xy), x = q.reduce((a, p) => a + p[0], 0) / q.length, y = q.reduce((a, p) => a + p[1], 0) / q.length, px = (x - v[0]) / v[2] * 100, py = (y - v[1]) / v[3] * 100, w = (name(i).length * (lang === 'am' ? .8 : .56) + 1.5) * (narrow ? 3.7 : 1.9), hh = narrow ? 7 : 5; if (px < w / 2 || px > 100 - w / 2 || py < 3 || py > 96 || taken.some(o => Math.abs(o[0] - px) < (o[2] + w) / 2 && Math.abs(o[1] - py) < hh)) return ''; taken.push([px, py, w]); return `<a href="#/place/${idOf(i)}" class="${HUBS.includes(i) ? 'hub' : ''}" style="left:${px}%;top:${py}%">${esc(name(i))}</a>`; }).join('');
+    const taken = [], names = P.map((p, i) => i).filter(i => P[i][1] && (P[i][3] >= 6 || HUBS.includes(i))).sort((a, b) => (HUBS.includes(b) - HUBS.includes(a)) || P[b][3] - P[a][3]).map(i => { const q = X.stopsOf[i].map(xy), x = q.reduce((a, p) => a + p[0], 0) / q.length, y = q.reduce((a, p) => a + p[1], 0) / q.length, px = (x - v[0]) / v[2] * 100, py = (y - v[1]) / v[3] * 100, w = (name(i).length * (lang === 'am' ? .8 : .56) + 1.5) * (narrow ? 3.7 : 1.9), hh = narrow ? 7 : 5; if (px < w / 2 || px > 100 - w / 2 || py < 3 || py > 96 || taken.some(o => Math.abs(o[0] - px) < (o[2] + w) / 2 && Math.abs(o[1] - py) < hh)) return ''; taken.push([px, py, w]); return `<a href="#/place/${idOf(i)}" class="${HUBS.includes(i) ? 'hub' : ''}" style="left:${px}%;top:${py}%">${esc(name(i))}</a>`; }).join('');
     box.style.aspectRatio = v[2] + '/' + v[3];
     box.innerHTML = `<svg viewBox="${v.join(' ')}" aria-hidden="true">${g}<path class="dots" d="${dots}"/></svg>${names}${credit}`;
     $$('[data-net]').forEach(b => { b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); (b.dataset.net === 'C' ? ['A', 'S'] : ['R']).forEach(k => { $('.nk-' + k, box).style.opacity = on ? '' : 0; }); }; });
@@ -376,7 +375,7 @@
     const change = l => `<li class="ch"><em>${icon('sort-alt')}</em><div><b>${t.changeHere}</b>${l ? foot(l) : ''}</div></li>`;
     return `${path2(a, b)}<p class="sumline"><b>${f.changes ? t.change(f.changes) : t.direct}</b>${lang === 'am' ? '፣ ' : ', '}${t.sum(n, Math.max(1, Math.round(f.km)))}</p><ol class="mini">${r.map((l, k) => l.walk
       ? (k && k < end ? change(l) : foot(l) && `<li class="wk"><em>${icon('walking')}</em><div>${foot(l)}</div></li>`)
-      : `${k && !r[k - 1].walk ? change() : ''}<li>${plate(L[l.options[0].line])}<div><span>${esc(t.onP(spot(l.from)))}${shared(L[l.options[0].line]) ? ` (${t.on(painted(L[l.options[0].line]))})` : ''}</span><b>${esc(t.offP(spot(l.to)))}</b></div></li>`).join('')}</ol><a class="btn" href="#/trip/${idOf(a)}/${idOf(b)}">${t.onMap}</a>`;
+      : `${k && !r[k - 1].walk ? change() : ''}<li>${plate(L[l.options[0].line])}<div><span>${esc(t.onP(spot(l.from)))}</span><b>${esc(t.offP(spot(l.to)))}</b></div></li>`).join('')}</ol><a class="btn" href="#/trip/${idOf(a)}/${idOf(b)}">${t.onMap}</a>`;
   }
   function helpPage() {
     const form = `<form class="ask2"><input id="ask1" type="text" autocomplete="off" enterkeyhint="send" aria-label="${t.askT}"><button type="submit" aria-label="${t.send}">${icon('arrow-up')}</button></form>`;
@@ -413,7 +412,7 @@
     L.forEach(l => l[2].forEach(d => { for (let i = 1; i < d.length; i++) { const k = d[i - 1] < d[i] ? d[i - 1] + '_' + d[i] : d[i] + '_' + d[i - 1]; if (!seen.has(k)) { seen.add(k); net += 'M' + street([d[i - 1], d[i]]).map(p => p.map(v => v.toFixed(1))).join('L'); } } }));
     box.innerHTML = `<svg><g><path class="net" d="${net}"/></g><g class="over"></g></svg><div class="names"></div>${credit}`;
     const g = $('g', box), over = $('.over', box), names = $('.names', box);
-    const hubs = P.map((p, i) => i).filter(i => P[i][1] && P[i][3] >= 10).sort((a, b) => P[b][3] - P[a][3]);
+    const hubs = P.map((p, i) => i).filter(i => P[i][1] && (P[i][3] >= 7 || HUBS.includes(i))).sort((a, b) => P[b][3] - P[a][3]);
     const mid = i => { const s = X.stopsOf[i], v = s.map(xy); return [v.reduce((a, x) => a + x[0], 0) / v.length, v.reduce((a, x) => a + x[1], 0) / v.length]; };
     let view = null, want = [-72, -62, 118, 96], paint = () => {}, raf = 0;
     const calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -489,7 +488,7 @@
     let G = null, asked = false, last = null;
     const onStreets = {
       city(start) {
-        const hubs = P.map((p, i) => i).filter(i => P[i][1] && P[i][3] >= 9 && P[i][0] !== 'Menaheria'), mid = i => { const s = X.stopsOf[i]; return [0, 1].map(k => s.reduce((a, x) => a + S[x][k], 0) / s.length); };
+        const hubs = P.map((p, i) => i).filter(i => P[i][1] && (P[i][3] >= 6 || HUBS.includes(i)) && P[i][0] !== 'Menaheria'), mid = i => { const s = X.stopsOf[i]; return [0, 1].map(k => s.reduce((a, x) => a + S[x][k], 0) / s.length); };
         hubs.forEach(i => G.mark(mid(i), i === start ? 'end' : 'hub', name(i), () => { if (from === null || to !== null) { from = i; to = null; } else to = i; said = ''; go(); }, 100 + P[i][3] + (HUBS.includes(i) ? 100 : 0)));
         if (start !== null && start !== undefined && !hubs.includes(start)) G.mark(mid(start), 'end', name(start)); G.fit([[9.07, 38.67], [8.91, 38.87]]);
       },

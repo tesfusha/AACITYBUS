@@ -56,7 +56,8 @@ def enc(pts):
         la, lo = a, b
     return o
 src = (H.parent/'data.js').read_text(); data = json.loads(src[src.index('{'):src.index(';\nif')])
-S = data['stops']; rel = [r for r in osm['elements'] if r['type'] == 'relation' and r['tags'].get('ref')]
+OLD_SHEGER = '\nOLD_SHEGER = True' in (H/'build_data.py').read_text()   # the same lines as data.js, or the pieces land on other stops
+S = data['stops']; rel = [r for r in osm['elements'] if r['type'] == 'relation' and r['tags'].get('ref') and (OLD_SHEGER or r['tags'].get('operator:short') != 'SH')]
 key = {}                                        # stop number in data.js, by OSM id (same order as build_data.py)
 for r in rel:
     s = [m['ref'] for m in r['members'] if m['type'] == 'node' and m['ref'] in N]

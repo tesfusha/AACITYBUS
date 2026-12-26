@@ -4,6 +4,11 @@ const at = n => { const r = X.findPlaces(n, 1)[0]; assert(r !== undefined, 'not 
 const same = { '4 Kilo': ['arat kilo', '4 kilo', '4 ኪሎ', 'አራት ኪሎ'], 'Tor Hailoch': ['torhayloch', 'Tor Hayloch', 'ጦር ሃይሎች', 'ጦር ኃይሎች'], 'Jemo 1': ['jemmo 1', 'ጀሞ 1'], 'Kality': ['kaliti', 'ቃሊቲ'],
   'Megenagna': ['megenagna', 'megenaga', 'መገናኛ'], 'Shiro Meda': ['shero meda', 'shiromeda', 'ሽሮ ሜዳ'], 'Autobis Tera': ['autobus tera', 'አውቶቡስ ተራ'], 'Coca Cola': ['cocacola', 'coka kola'], 'Piassa': ['piasa', 'piazza', 'ፒያሳ'], 'Mexico': ['mexico', 'ሜክሲኮ'], 'Bole': ['bole', 'ቦሌ'] };
 for (const [k, v] of Object.entries(same)) for (const q of v) { const f = X.findPlaces(q, 3).map(nm); assert.equal(f[0], k, q + ' gave ' + f); }
+// one number, one line
+assert.equal(new Set(B.lines.map(l => l[0])).size, B.lines.length);
+// every piece of street must begin and end at its own two stops
+const PT = require('../paths.js'); let far = 0; for (const k in PT) { const [a, b] = k.split('_').map(Number); assert(B.stops[a] && B.stops[b], 'no stop for ' + k); const w = X.way(a, b); if (X.km(w[0], w[1]) > .3 || X.km(w[w.length - 1], w[w.length - 2]) > .3) far++; }
+assert(far < 40, far + ' pieces of street lie away from their stops');
 // every ride offered must exist: on before off, on the right places, and legs must join up
 let pairs = 0, none = 0, dist = {}, slow = 0; const t0 = Date.now(), big = B.places.map((p, i) => i).filter(i => B.places[i][3] >= 6);
 let seed = 7; const rnd = n => (seed = seed * 48271 % 2147483647) % n;

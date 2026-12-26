@@ -1,5 +1,7 @@
 """Turns the OpenStreetMap export into the small file the app uses. Refresh: python3 tools/build_data.py --fetch"""
 import json, math, re, sys, pathlib, urllib.request, urllib.parse, collections as C
+# Sheger merged with Anbessa into City Bus in 2023 and gave up its own lines, so they stay out. True brings them back
+OLD_SHEGER = False
 H = pathlib.Path(__file__).parent; OUT = H.parent/'data.js'; RAW = H/'osm.json'
 if '--fetch' in sys.argv:
     q = '[out:json][timeout:180];(relation["type"="route"]["route"~"^(bus|light_rail)$"](8.75,38.55,9.25,39.10););out body;node(r);out body;'
@@ -14,7 +16,7 @@ for l in (H/'names.txt').read_text().splitlines():
         assert canon.get(key(v), (en,))[0] == en, ('named twice', v); canon[key(v)] = (en, am); alias[en].add(v)
 def km(a, b):
     x = math.radians(b[1]-a[1])*math.cos(math.radians(9)); y = math.radians(b[0]-a[0]); return 6371*math.hypot(x, y)
-rel = [r for r in j['elements'] if r['type'] == 'relation' and r['tags'].get('ref')]
+rel = [r for r in j['elements'] if r['type'] == 'relation' and r['tags'].get('ref') and (OLD_SHEGER or r['tags'].get('operator:short') != 'SH')]
 used = []; seen = set()
 for r in rel:
     r['s'] = [m['ref'] for m in r['members'] if m['type'] == 'node' and m['ref'] in N]

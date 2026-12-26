@@ -606,7 +606,7 @@ body:has(.askpage.on) #foot{display:none}
 .crossing:before,.crossing h2{pointer-events:none}@media(max-width:899px){.crossing:before{height:54px}}
 
 /* City Bus is one company with two old names on its buses; Green Addis is on its way */
-.d-C{background:linear-gradient(90deg,var(--yellow) 50%,var(--ink) 50%)}.d-G{background:#2FA866}
+.d-C{background:var(--yellow)}.d-G{background:#2FA866}
 .nk-S{stroke:var(--yellow);opacity:.75}
 .two2{display:flex;flex-wrap:wrap;gap:4px 16px;margin:2px 4px 14px;font-size:14.5px;line-height:1.45;color:var(--soft)}.two2[hidden]{display:none}.two2 span{display:inline-flex;align-items:center;gap:7px;font-weight:650;color:var(--ink)}.two2 i{width:13px;height:13px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .take small{display:block;color:var(--soft);font-size:13.5px;line-height:1.3}
