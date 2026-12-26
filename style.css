@@ -604,3 +604,11 @@ body:has(.askpage.on) #foot{display:none}
 @keyframes isoa{from{transform:translate(-340px,-196.4px)}to{transform:translate(340px,196.4px)}}@keyframes isob{from{transform:translate(-360px,208px)}to{transform:translate(360px,-208px)}}
 @media(max-width:899px){.crossing{min-height:0;aspect-ratio:600/752}.citymap button span{font-size:13.5px;padding:5px 10px}.citymap button[aria-pressed=true] span{font-size:15px;padding:7px 12px}}
 .crossing:before,.crossing h2{pointer-events:none}@media(max-width:899px){.crossing:before{height:54px}}
+
+/* City Bus is one company with two old names on its buses; Green Addis is on its way */
+.d-C{background:linear-gradient(90deg,var(--yellow) 50%,var(--ink) 50%)}.d-G{background:#2FA866}
+.nk-S{stroke:var(--yellow);opacity:.75}
+.two2{display:flex;flex-wrap:wrap;gap:4px 16px;margin:2px 4px 14px;font-size:14.5px;line-height:1.45;color:var(--soft)}.two2[hidden]{display:none}.two2 span{display:inline-flex;align-items:center;gap:7px;font-weight:650;color:var(--ink)}.two2 i{width:13px;height:13px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.take small{display:block;color:var(--soft);font-size:13.5px;line-height:1.3}
+.ridecard.r-G{--c:#DDF1E5;--p:#fff}.r-G .tags>b{background:#1F7443}.r-G .foot span{white-space:normal}
+.soon{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;padding:16px 18px;border-radius:22px;background:#DDF1E5}.soon svg{width:100%;display:block}.soon em{display:inline-block;padding:3px 11px;border-radius:999px;background:#1F7443;color:#fff;font-style:normal;font-weight:700;font-size:13.5px}.soon h3{margin-top:7px;font-size:18px;font-weight:800}.soon p{font-size:15px;line-height:1.45;color:#2C4A3A}

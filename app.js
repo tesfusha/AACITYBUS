@@ -14,7 +14,7 @@
       askH: 'በራስህ አነጋገር ጠይቅ', askP: 'የመስመር ቁጥር፣ የቦታ ስም ወይም ሙሉ ጉዞ ጻፍ። መልሱ ከመስመሮቹ ዝርዝር ነው የሚመጣው።', askIn: 'ቁጥር፣ ቦታ ወይም ጉዞ', send: 'ጠይቅ', faqH: 'ብዙ ጊዜ የሚጠየቁ',
       ex: ['ቦሌ መሄድ እፈልጋለሁ', 'ከመገናኛ ወደ ፒያሳ', '78 ቁጥር'], hereC: 'ካለሁበት', goTo: (p, n) => `ወደ ${p} የሚሄዱ ${n} መስመሮች አሉ፦`, aLine: n => n > 1 ? `በዚህ ቁጥር ${n} መስመሮች አሉ፦` : 'ይኸውና መስመሩ፦', aNone: 'ይህን አላገኘሁትም። የመስመር ቁጥር ወይም የሰፈር ስም ብቻ ጽፈህ ሞክር።',
       faq: [['ያለ ኢንተርኔት ይሠራል?', 'አዎ። አንድ ጊዜ በኢንተርኔት ከከፈትከው በኋላ ስልክህ ላይ ይቀመጣል።'], ['አውቶቡሱ መቼ እንደሚመጣ ይነግረኛል?', 'አይ። የትኛውን መስመር እንደምትይዝና የት እንደምትወርድ ብቻ ነው የሚነግርህ። የመድረሻ ሰዓት የሚያሳይ መረጃ የለንም።'], ['መስመሩ ተቀይሮ ከሆነስ?', 'ሊሆን ይችላል። ከመሳፈርህ በፊት ሾፌሩን ጠይቅ።'], ['ስሜንና ቦታዎቼን ማን ያያል?', 'አንተ ብቻ። ስምህ፣ ቤትህ፣ ሥራህና ጉዞዎችህ ከስልክህ አይወጡም።'], ['እንዴት ነው የምጠቀመው?', 'ከየት ወዴት እንደምትሄድ ጻፍ። ቁጥሩን፣ የምትቀይርበትንና የምትወርድበትን ታያለህ።']],
-      meH: 'የኔ ገጽ', meP: 'ቤትህንና ሥራ ቦታህን አንዴ አስቀምጥ፣ ከዚያ በአንድ ንክኪ መንገዱን ታያለህ።', name: 'ስም (ግዴታ አይደለም)', favH: 'ያስቀመጥካቸው መስመሮች', favNone: 'መስመር ስትከፍት ኮከቡን ንካ፣ እዚህ ይቀመጣል።', recNone: 'የፈለግካቸው ጉዞዎች እዚህ ይቀመጣሉ።', clear: 'ሁሉንም ሰርዝ', fav: 'አስቀምጥ', faved: 'ተቀምጧል', goWork: 'ከቤት ወደ ሥራ', goHome: 'ከሥራ ወደ ቤት', footP: 'የአዲስ አበባን አውቶቡስና ቀላል ባቡር መስመሮች በአማርኛና በእንግሊዝኛ።', unoff: 'ይህ የአንበሳ፣ የሸገር ወይም የቀላል ባቡር ይፋዊ አፕ አይደለም።', other: 'English', ask: 'የትኛው አውቶቡስ ይወስደኛል?',
+      meH: 'የኔ ገጽ', meP: 'ቤትህንና ሥራ ቦታህን አንዴ አስቀምጥ፣ ከዚያ በአንድ ንክኪ መንገዱን ታያለህ።', name: 'ስም (ግዴታ አይደለም)', favH: 'ያስቀመጥካቸው መስመሮች', favNone: 'መስመር ስትከፍት ኮከቡን ንካ፣ እዚህ ይቀመጣል።', recNone: 'የፈለግካቸው ጉዞዎች እዚህ ይቀመጣሉ።', clear: 'ሁሉንም ሰርዝ', fav: 'አስቀምጥ', faved: 'ተቀምጧል', goWork: 'ከቤት ወደ ሥራ', goHome: 'ከሥራ ወደ ቤት', footP: 'የአዲስ አበባን አውቶቡስና ቀላል ባቡር መስመሮች በአማርኛና በእንግሊዝኛ።', unoff: 'ይህ የሲቲ ባስ ወይም የቀላል ባቡር ይፋዊ አፕ አይደለም።', other: 'English', ask: 'የትኛው አውቶቡስ ይወስደኛል?',
       from: 'ከየት?', to: 'ወዴት?', here: 'ካለሁበት ጀምር', swap: 'ቦታ ቀያይር', none: 'በዚህ ስም ቦታ አላገኘሁም። አቅራቢያ ያለ ሰፈር ሞክር።',
       near: n => n + ' አካባቢ', stopNear: n => n + ' አካባቢ ያለ ፌርማታ', nLines: n => n + ' መስመሮች',
       locating: 'ያለህበትን እየፈለግኩ ነው…', locFail: 'ያለህበትን ማወቅ አልተቻለም። የቦታውን ስም ጻፍ።', locFar: 'አቅራቢያህ ፌርማታ የለም። የቦታውን ስም ጻፍ።', locOk: (n, m) => `ቅርብ ፌርማታ፦ ${n}፣ ${m} ያህል`,
@@ -23,7 +23,7 @@
       any: 'ከእነዚህ በማንኛውም መሄድ ትችላለህ፦', towards: n => 'ወደ ' + n, more: n => n + ' ተጨማሪ መስመሮች', less: 'ቀንስ', showStops: 'በመንገድ ያሉ ፌርማታዎች', hideStops: 'ፌርማታዎቹን ደብቅ',
       walk: (m, n) => n ? `ወደ ${n} ${m} ያህል በእግር` : `${m} ያህል በእግር`, changeHere: 'እዚህ አውቶቡስ ቀይር', changeP: 'ውረድና ሌላውን ያዝ', getOn: 'እዚህ ተሳፈር', offAt: (p, n) => n === 1 ? `በሚቀጥለው ፌርማታ ውረድ፦ ${p}` : `${p} ላይ ውረድ፣ ${n}ኛው ፌርማታ ነው`, offP: p => `${p} ላይ ውረድ`, onP: p => `${p} ላይ ተሳፈር`, mapCh: p => `${p}፦ ቀይር`, then: 'ከዚያ', arrive: 'ደርሰሃል', okFav: 'ተቀምጧል። "የኔ" ውስጥ ታገኘዋለህ።', okUnfav: 'ከተቀመጡት ወጥቷል።', okSwap: 'መነሻና መድረሻ ተቀያይረዋል።', okHome: 'ቤትህ ተቀምጧል።', okWork: 'ሥራ ቦታህ ተቀምጧል።', okGone: 'ተሰርዟል።', sndOn: 'የከተማውን ድምፅ ክፈት', sndOff: 'ድምፁን ዝጋ', okSnd: 'የከተማው ድምፅ በርቷል።',
       mine: 'የቅርብ ጉዞዎች', remove: 'አስወግድ', note: `<p>መስመር ሊቀየር ይችላል፤ ከመሳፈርህ በፊት ሾፌሩን ጠይቅ።</p>`,
-      private: 'የምትጽፋቸው ቦታዎች ከስልክህ አይወጡም።', findLine: 'ቁጥር ወይም ቦታ', all: 'ሁሉም', A: 'አንበሳ', Sx: 'ሸገር', R: 'ቀላል ባቡር', noLine: 'በዚህ ቁጥር ወይም ቦታ መስመር የለም።', stopsN: n => n + ' ፌርማታ',
+      private: 'የምትጽፋቸው ቦታዎች ከስልክህ አይወጡም።', findLine: 'ቁጥር ወይም ቦታ', all: 'ሁሉም', C: 'ሲቲ ባስ', on: n => n + ' የተጻፈበት', A: 'አንበሳ', Sx: 'ሸገር', two: 'አውቶቡሶቹ ላይ አሁንም የድሮው ስም አለ። አንዳንድ ቁጥሮች በሁለቱም ላይ ስላሉ ስሙንም እይ።', G: 'ግሪን አዲስ', soon: 'በቅርቡ', soonP: 'መስመሮቹን እየሰበሰብን ነው።', gWas: 'የድሮው ቬሎሲቲ። በኤሌክትሪክ የሚሄዱ አውቶቡሶች።', R: 'ቀላል ባቡር', noLine: 'በዚህ ቁጥር ወይም ቦታ መስመር የለም።', stopsN: n => n + ' ፌርማታ',
       back: 'ወደ መስመሮች', fromHere: 'ከዚህ ተነሳ', toHere: 'ወደዚህ ሂድ', stopsAt: 'እዚህ የሚቆሙ መስመሮች', m: 'ሜትር', km: 'ኪ.ሜ', ew: 'ባቡር', sn: 'ባቡር', atP: n => n + ' ላይ አውቶቡስ መቀየር'
     },
     en: {
@@ -36,7 +36,7 @@
       askH: 'Ask in your own words', askP: 'Type a line number, a place or a whole trip. The answer comes from the list of lines.', askIn: 'Line, place or trip', send: 'Ask', faqH: 'Common questions',
       ex: ['I want to go to Bole', 'From Megenagna to Piassa', 'Line 78'], hereC: 'Where I am now', goTo: (p, n) => `${n} ${n === 1 ? 'line goes' : 'lines go'} to ${p}:`, aLine: n => n > 1 ? `${n} lines have this number:` : 'Here is the line:', aNone: 'That is not in the list. Try only a line number or a neighbourhood.',
       faq: [['Does it work without internet?', 'Yes. Open it once with internet and it stays on your phone.'], ['Does it tell me when the bus will come?', 'No. It tells you which line to take and where to get off. There is no arrival data to show.'], ['What if a line has changed?', 'That can happen. Ask the driver before you get on.'], ['Who sees my name and places?', 'Only you. Your name, home, work and trips never leave your phone.'], ['How do I use it?', 'Type where you are and where you are going. You see the line number, where to change and where to get off.']],
-      meH: 'My page', meP: 'Save your home and work once, then see the way with one tap.', name: 'Name (optional)', favH: 'Saved lines', favNone: 'Open a line and tap the star to keep it here.', recNone: 'Trips you look up are kept here.', clear: 'Clear all', fav: 'Save', faved: 'Saved', goWork: 'Home to work', goHome: 'Work to home', footP: 'The bus and light rail lines of Addis Ababa, in Amharic and English.', unoff: 'This is not the official app of Anbessa, Sheger or the light rail.', other: 'አማርኛ', ask: 'Which bus gets me there?',
+      meH: 'My page', meP: 'Save your home and work once, then see the way with one tap.', name: 'Name (optional)', favH: 'Saved lines', favNone: 'Open a line and tap the star to keep it here.', recNone: 'Trips you look up are kept here.', clear: 'Clear all', fav: 'Save', faved: 'Saved', goWork: 'Home to work', goHome: 'Work to home', footP: 'The bus and light rail lines of Addis Ababa, in Amharic and English.', unoff: 'This is not the official app of City Bus or the light rail.', other: 'አማርኛ', ask: 'Which bus gets me there?',
       from: 'From', to: 'To', here: 'Start from where I am', swap: 'Swap places', none: 'No place with that name. Try a neighbourhood close by.',
       near: n => 'near ' + n, stopNear: n => 'Stop near ' + n, nLines: n => n + (n === 1 ? ' line' : ' lines'),
       locating: 'Finding where you are…', locFail: 'Your location is not available. Type a place instead.', locFar: 'There is no stop near you. Type a place instead.', locOk: (n, m) => `Closest stop: ${n}, about ${m} away`,
@@ -45,7 +45,7 @@
       any: 'Take any of these:', towards: n => 'towards ' + n, more: n => n + (n === 1 ? ' more line' : ' more lines'), less: 'Show fewer', showStops: 'Show stops on the way', hideStops: 'Hide stops',
       walk: (m, n) => n ? `Walk about ${m} to ${n}` : `Walk about ${m}`, changeHere: 'Change bus here', changeP: 'Get off and take the other one', getOn: 'Get on here', offAt: (p, n) => n === 1 ? `Get off at the next stop, ${p}` : `Get off at ${p}, stop ${n}`, offP: p => `Get off at ${p}`, onP: p => `Get on at ${p}`, mapCh: p => `${p}: change`, then: 'Then', arrive: 'You are there', okFav: 'Saved. Find it under Mine.', okUnfav: 'Taken off your list.', okSwap: 'Start and end swapped.', okHome: 'Home saved.', okWork: 'Work saved.', okGone: 'Removed.', sndOn: 'Turn on street sound', sndOff: 'Turn off sound', okSnd: 'Street sound is on.',
       mine: 'Recent trips', remove: 'Remove', note: `<p>Lines can change, so ask the driver before you get on.</p>`,
-      private: 'What you type stays on your phone.', findLine: 'Number or place', all: 'All', A: 'Anbessa', Sx: 'Sheger', R: 'Light rail', noLine: 'No line with that number or place.', stopsN: n => n + ' stops',
+      private: 'What you type stays on your phone.', findLine: 'Number or place', all: 'All', C: 'City Bus', on: n => 'marked ' + n, A: 'Anbessa', Sx: 'Sheger', two: 'The buses still carry their old name. Some numbers are on both, so check the name too.', G: 'Green Addis', soon: 'Coming soon', soonP: 'We are collecting its lines.', gWas: 'Formerly Velocity. Electric buses.', R: 'Light rail', noLine: 'No line with that number or place.', stopsN: n => n + ' stops',
       back: 'All lines', fromHere: 'Start here', toHere: 'Go here', stopsAt: 'Lines that stop here', m: 'm', km: 'km', ew: 'E–W', sn: 'S–N', atP: n => 'Change bus at ' + n
     }
   };
@@ -62,7 +62,10 @@
   const dist = km => km < 1 ? Math.max(10, Math.round(km * 100) * 10) + ' ' + t.m : km.toFixed(1) + ' ' + t.km;
   const number = l => l[1] === 'R' ? (l[0] === 'E-W' ? t.ew : t.sn) : l[0];
   const plate = l => `<span class="plate ${l[1]}">${esc(number(l))}</span>`;
-  const owner = l => l[1] === 'A' ? t.A : l[1] === 'S' ? t.Sx : t.R;
+  // Anbessa and Sheger are one enterprise now, City Bus. The old name is still painted on the buses, and 41 numbers are on both with different ways, so it is told apart by that name
+  const kind = l => l[1] === 'R' ? 'R' : 'C', painted = l => l[1] === 'A' ? t.A : t.Sx;
+  const owner = l => l[1] === 'R' ? t.R : t.C, marked = l => l[1] === 'R' ? t.R : `${t.C}${lang === 'am' ? '፣ ' : ', '}${t.on(painted(l))}`, shared = l => l[1] !== 'R' && L.some(x => x !== l && x[1] !== 'R' && x[0] === l[0]);
+  const green = () => `<div class="soon"><div class="soonpic">${Scene.angled('G', '', '')}</div><div><em>${t.soon}</em><h3>${t.G}</h3><p>${t.gWas} ${t.soonP}</p></div></div>`;
   const lineUrl = i => '#/line/' + L[i][1] + L[i][0];
   const ends = i => { const d = L[i][2][0]; return [spot(d[0]), spot(d[d.length - 1])]; };
   const icon = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
@@ -178,7 +181,7 @@
       }
       const o = l.options, D = X.dirs[o[0].d], mid = D.stops.slice(o[0].on + 1, o[0].off);
       h += `<div class="leg c-${L[o[0].line][1]}">${again ? '' : `<i class="dot"></i><h3>${esc(spot(l.from))}</h3>`}${last && !last.walk ? changeBox(last, l) : ''}<p>${o.length > 1 ? t.any : t.getOn}</p>
-        <div class="take">${o.map((x, i) => { const d = X.dirs[x.d].stops; return `<a href="${lineUrl(x.line)}"${i > 2 ? ' hidden' : ''}>${plate(L[x.line])}<span>${esc(t.towards(spot(d[d.length - 1])))}</span></a>`; }).join('')}</div>${o.length > 3 ? `<button class="link" type="button" data-flip="take" data-more="${t.more(o.length - 3)}" data-less="${t.less}">${t.more(o.length - 3)}</button>` : ''}
+        <div class="take">${o.map((x, i) => { const d = X.dirs[x.d].stops; return `<a href="${lineUrl(x.line)}"${i > 2 ? ' hidden' : ''}>${plate(L[x.line])}<span>${esc(t.towards(spot(d[d.length - 1])))}${shared(L[x.line]) ? `<small>${t.on(painted(L[x.line]))}</small>` : ''}</span></a>`; }).join('')}</div>${o.length > 3 ? `<button class="link" type="button" data-flip="take" data-more="${t.more(o.length - 3)}" data-less="${t.less}">${t.more(o.length - 3)}</button>` : ''}
         <p class="off">${esc(o.length > 1 ? t.offP(spot(l.to)) : t.offAt(spot(l.to), o[0].stops))}</p>${mid.length && o.length === 1 ? `<button class="link" type="button" data-flip="mid" data-more="${t.showStops}" data-less="${t.hideStops}" aria-expanded="false">${t.showStops}</button><ol class="mid" hidden>${mid.map(s => `<li>${esc(spot(s))}</li>`).join('')}</ol>` : ''}</div>`;
     });
     return `<div class="steps">${h}<div class="leg end"><i class="dot"></i><h3>${esc(name(to))}</h3><p>${t.arrive}</p></div></div>`;
@@ -186,19 +189,19 @@
 
   // ---------------------------------------------------------------- lines
   const order = L.map((l, i) => i).sort((a, b) => { const n = i => parseInt(L[i][0]) || 900, w = 'ASR'; return w.indexOf(L[a][1]) - w.indexOf(L[b][1]) || n(a) - n(b) || L[a][0].localeCompare(L[b][0]); });
-  const row = i => { const e = ends(i); return `<a href="${lineUrl(i)}">${plate(L[i])}<span>${esc(e[0])} – ${esc(e[1])}<small>${owner(L[i])}${lang === 'am' ? '፣ ' : ', '}${t.stopsN(L[i][2][0].length)}</small></span></a>`; };
+  const row = i => { const e = ends(i); return `<a href="${lineUrl(i)}">${plate(L[i])}<span>${esc(e[0])} – ${esc(e[1])}<small>${marked(L[i])}${lang === 'am' ? '፣ ' : ', '}${t.stopsN(L[i][2][0].length)}</small></span></a>`; };
   const at = P.map(() => new Set()); X.dirs.forEach(d => d.stops.forEach(s => at[S[s][2]].add(d.line)));
   function linesPage() {
     $('#view').innerHTML = `<section class="pad"><div class="find">${icon('search')}<input id="q" type="text" autocomplete="off" aria-label="${t.findLine}" placeholder="${t.findLine}" value="${esc(lineText)}"></div>
-      <div class="who">${['', 'A', 'S', 'R'].map(k => `<button type="button" data-w="${k}" aria-pressed="${who === k}">${k === '' ? t.all : k === 'S' ? t.Sx : t[k]}</button>`).join('')}</div><div class="rows" id="rows"></div></section>`;
+      <div class="who">${['', 'C', 'R', 'G'].map(k => `<button type="button" data-w="${k}" aria-pressed="${who === k}">${k === '' ? t.all : t[k]}</button>`).join('')}</div><p class="two2"><span><i class="d-A"></i>${t.on(t.A)}</span><span><i class="d-S"></i>${t.on(t.Sx)}</span>${t.two}</p><div class="rows" id="rows"></div></section>`;
     const draw = () => {
       const q = lineText.trim().toLowerCase(); let list = order;
       if (q) {
         const num = order.filter(i => L[i][0].toLowerCase() === q), pre = order.filter(i => L[i][0].toLowerCase().startsWith(q) && !num.includes(i));
         const pl = /^\d+$/.test(q) ? [] : X.findPlaces(q, 1); list = [...new Set([...num, ...pre, ...pl.flatMap(p => order.filter(i => at[p].has(i)))])];
       }
-      list = list.filter(i => !who || L[i][1] === who);
-      $('#rows').innerHTML = list.length ? list.map(row).join('') : `<p>${t.noLine}</p>`;
+      list = list.filter(i => !who || kind(L[i]) === who); $('.two2').hidden = who === 'R' || who === 'G';
+      $('#rows').innerHTML = who === 'G' ? green() : list.length ? list.map(row).join('') + (who || q ? '' : green()) : `<p>${t.noLine}</p>`;
     };
     $('#q').oninput = e => { lineText = e.target.value; draw(); };
     $$('.who button').forEach(b => { b.onclick = () => { who = b.dataset.w; $$('.who button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }; });
@@ -208,7 +211,7 @@
     let d = 0; const l = L[i];
     const draw = () => {
       const s = l[2][d];
-      $('#view').innerHTML = `<section class="line-top o-${l[1]}"><a class="link back" href="#/lines">${icon('arrow-left')}${t.back}</a>${star(i)}<div class="line-head">${plate(l)}<div><h1>${esc(ends(i)[0])} – ${esc(ends(i)[1])}</h1><p>${owner(l)}</p></div></div><div class="ride">${Scene.pic(l[1], esc(l[0]), l[0])}</div></section><div id="slot"></div><section class="pad">
+      $('#view').innerHTML = `<section class="line-top o-${l[1]}"><a class="link back" href="#/lines">${icon('arrow-left')}${t.back}</a>${star(i)}<div class="line-head">${plate(l)}<div><h1>${esc(ends(i)[0])} – ${esc(ends(i)[1])}</h1><p>${marked(l)}</p></div></div><div class="ride">${Scene.pic(l[1], esc(l[0]), l[0])}</div></section><div id="slot"></div><section class="pad">
         <div class="dirs">${l[2].map((x, k) => `<button type="button" aria-pressed="${k === d}">${esc(t.towards(spot(x[x.length - 1])))}</button>`).join('')}</div>
         <ol class="stops c-${l[1]}">${s.map(x => `<li><a href="#/place/${idOf(S[x][2])}">${esc(spot(x))}</a></li>`).join('')}</ol></section>`;
       $$('.dirs button').forEach((b, k) => { b.onclick = () => { d = k; draw(); }; });
@@ -253,7 +256,7 @@
   const SHOW = ['A78', 'SD25', 'RE-W', 'A126', 'S10', 'A52', 'RS-N', 'S28', 'A56', 'SA24'].map(k => L.findIndex(l => l[1] + l[0] === k)).filter(i => i >= 0);
   function deck(k) {
     $$('[data-ride]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ride === k));
-    $('#deck').innerHTML = SHOW.filter(i => !k || L[i][1] === k).map(i => { const l = L[i], e = ends(i), d = X.dirs.find(x => x.line === i); return `<a class="ridecard r-${l[1]}" href="${lineUrl(i)}"><span class="tags"><b>${esc(number(l))}</b><span>${t.stopsN(l[2][0].length)}</span><i>${icon('arrow-up-right')}</i></span><strong><span>${esc(e[0])}</span><span>${esc(e[1])}</span></strong><span class="stage">${Scene.angled(l[1], esc(l[1] === 'R' ? (lang === 'am' ? 'ባቡር' : l[0]) : l[0]), l[0])}</span><span class="foot"><span>${owner(l)}</span><span>${t.kmN(Math.round(d.at[d.at.length - 1]))}</span></span></a>`; }).join('');
+    $('#deck').innerHTML = SHOW.filter(i => !k || kind(L[i]) === k).map(i => { const l = L[i], e = ends(i), d = X.dirs.find(x => x.line === i); return `<a class="ridecard r-${l[1]}" href="${lineUrl(i)}"><span class="tags"><b>${esc(number(l))}</b><span>${t.stopsN(l[2][0].length)}</span><i>${icon('arrow-up-right')}</i></span><strong><span>${esc(e[0])}</span><span>${esc(e[1])}</span></strong><span class="stage">${Scene.angled(l[1], esc(l[1] === 'R' ? (lang === 'am' ? 'ባቡር' : l[0]) : l[0]), l[0])}</span><span class="foot"><span>${owner(l)}</span><span>${t.kmN(Math.round(d.at[d.at.length - 1]))}</span></span></a>`; }).join('') + (k && k !== 'G' ? '' : `<div class="ridecard r-G"><span class="tags"><b>${t.soon}</b></span><strong><span>${t.G}</span></strong><span class="stage">${Scene.angled('G', lang === 'am' ? 'በቅርቡ' : 'SOON', '')}</span><span class="foot"><span>${t.soonP}</span></span></div>`);
     $('#deck').scrollLeft = 0;
   }
   const homeIcon = icon('home'), workIcon = icon('briefcase');
@@ -263,10 +266,10 @@
     const h = new Date().getHours(), night = h >= 19 || h < 6, H = saved('home'), W = saved('work');
     $('#view').innerHTML = `<section class="hero${night ? ' night' : ''}">${Scene.city(...(lang === 'am' ? ['መገናኛ', 'ጀሞ'] : ['MEGENAGNA', 'JEMO']))}<div class="wrap"><div class="say"><h1>${me.name ? esc(t.hi(me.name)) : t.hero}</h1><p>${t.lead(L.length, big(S.length))}</p></div>
       <div class="plan"><div class="seg" role="group"><button type="button" data-mode="trip">${t.byTrip}</button><button type="button" data-mode="num">${t.byNum}</button><button type="button" data-mode="ask">${t.byAsk}</button></div><form class="byask" hidden><div class="numbox"><label for="ask0">${t.askQ}</label><input id="ask0" type="text" autocomplete="off" enterkeyhint="search" placeholder="${t.askEg}"></div><p class="small">${t.askHint}</p><div class="exs">${t.ex.slice(0, 2).map(e => `<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div><button class="btn" type="submit">${t.find}</button></form><form class="bynum" hidden><div class="numbox"><label for="num">${t.numIn}</label><input id="num" type="text" inputmode="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${t.numEg}"></div><div id="hits" aria-live="polite"></div></form><form class="bytrip"><div class="fields">${field('from', null, ICON.here, t.here)}${field('to', null, ICON.swap, t.swap)}</div><div class="quick">${H === null ? `<a href="#/saved">${homeIcon}${t.addHome}</a>` : `<button type="button" data-to="${H}">${homeIcon}${t.homeP}</button>`}${W === null ? `<a href="#/saved">${workIcon}${t.addWork}</a>` : `<button type="button" data-to="${W}">${workIcon}${t.workP}</button>`}</div><button class="btn wide" type="submit">${t.find}</button><p class="said" role="status"></p></form></div></div></section>
-      <section class="rides"><div class="wrap ridehead"><h2>${t.rideH}</h2><div class="pills">${['', 'A', 'S', 'R'].map(k => `<button type="button" data-ride="${k}" aria-pressed="${k === ''}">${k ? `<i class="d-${k}"></i>` : ''}${k === '' ? t.all : k === 'S' ? t.Sx : t[k]}</button>`).join('')}</div></div><div class="deck" id="deck" tabindex="0" role="group" aria-label="${t.rideH}"></div></section>
+      <section class="rides"><div class="wrap ridehead"><h2>${t.rideH}</h2><div class="pills">${['', 'C', 'R', 'G'].map(k => `<button type="button" data-ride="${k}" aria-pressed="${k === ''}">${k ? `<i class="d-${k}"></i>` : ''}${k === '' ? t.all : t[k]}</button>`).join('')}</div></div><div class="deck" id="deck" tabindex="0" role="group" aria-label="${t.rideH}"></div></section>
       <section class="wrap boardband"><div class="crossing"><div class="citymap">${Scene.crossing()}${HUBS.map((i, k) => `<button type="button" data-hub="${k}" style="left:${(PIN[k][0] / 6).toFixed(1)}%;top:${(PIN[k][1] / 6.9).toFixed(1)}%;height:${((PIN[k][2] - PIN[k][1]) / 6.9).toFixed(1)}%"><span>${icon('marker')}${esc(name(i))}</span></button>`).join('')}</div><h2>${t.atH}</h2></div><div class="boardside"><h2>${t.board}</h2><div id="board"></div></div></section>
       <section class="wrap tries"><h2>${t.tryH}</h2><div class="trygrid">${TRY.map(([a, z]) => { const f = X.trips(a, z)[0]; if (!f) return ''; const rides = f.legs.filter(l => !l.walk); return `<a href="#/trip/${idOf(a)}/${idOf(z)}"><b>${esc(name(a))}</b><span class="track">${rides.map(l => `<i class="c-${L[l.options[0].line][1]}">${plate(L[l.options[0].line])}</i>`).join('')}</span><b>${esc(name(z))}</b><small>${f.changes ? esc(t.atP(name(f.at[0]))) : t.direct}</small></a>`; }).join('')}</div></section>
-      <section class="net"><div class="wrap"><div class="nethead"><h2>${t.netH}</h2><p>${t.netP}</p><div class="who dark">${['A', 'S', 'R'].map(k => `<button type="button" data-net="${k}" aria-pressed="true" class="k-${k}">${k === 'S' ? t.Sx : t[k]}</button>`).join('')}</div><dl><div><dt>${t.lines}</dt><dd>${L.length}</dd></div><div><dt>${t.nStops}</dt><dd>${big(S.length)}</dd></div><div><dt>${t.nPlaces}</dt><dd>${P.filter(p => p[0]).length}</dd></div></dl></div><div id="netmap"></div></div></section>
+      <section class="net"><div class="wrap"><div class="nethead"><h2>${t.netH}</h2><p>${t.netP}</p><div class="who dark">${['C', 'R'].map(k => `<button type="button" data-net="${k}" aria-pressed="true" class="k-${k === 'C' ? 'A' : k}">${t[k]}</button>`).join('')}</div><dl><div><dt>${t.lines}</dt><dd>${L.length}</dd></div><div><dt>${t.nStops}</dt><dd>${big(S.length)}</dd></div><div><dt>${t.nPlaces}</dt><dd>${P.filter(p => p[0]).length}</dd></div></dl></div><div id="netmap"></div></div></section>
       <section class="askband"><div class="wrap"><div><h2>${t.askH}</h2><p>${t.askP}</p></div><form class="askform"><input id="ask1" type="text" autocomplete="off" aria-label="${t.askH}" placeholder="${t.askIn}"><button class="btn" type="submit">${t.send}</button><div class="exs">${t.ex.map(e => `<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div></form></div></section>`;
     const set = (k, i) => { if (k === 'from') from = i; else to = i; $('#f-' + k).value = name(i); $('.' + k + ' .list').hidden = true; if (from !== null && to !== null) go(); else $('#f-' + (k === 'from' ? 'to' : 'from')).focus(); };
     wire($('.from'), i => set('from', i)); wire($('.to'), i => set('to', i));
@@ -310,7 +313,7 @@
     const taken = [], names = P.map((p, i) => i).filter(i => P[i][1] && P[i][3] >= 9).sort((a, b) => (HUBS.includes(b) - HUBS.includes(a)) || P[b][3] - P[a][3]).map(i => { const q = X.stopsOf[i].map(xy), x = q.reduce((a, p) => a + p[0], 0) / q.length, y = q.reduce((a, p) => a + p[1], 0) / q.length, px = (x - v[0]) / v[2] * 100, py = (y - v[1]) / v[3] * 100, w = (name(i).length * (lang === 'am' ? .8 : .56) + 1.5) * (narrow ? 3.7 : 1.9), hh = narrow ? 7 : 5; if (px < w / 2 || px > 100 - w / 2 || py < 3 || py > 96 || taken.some(o => Math.abs(o[0] - px) < (o[2] + w) / 2 && Math.abs(o[1] - py) < hh)) return ''; taken.push([px, py, w]); return `<a href="#/place/${idOf(i)}" class="${HUBS.includes(i) ? 'hub' : ''}" style="left:${px}%;top:${py}%">${esc(name(i))}</a>`; }).join('');
     box.style.aspectRatio = v[2] + '/' + v[3];
     box.innerHTML = `<svg viewBox="${v.join(' ')}" aria-hidden="true">${g}<path class="dots" d="${dots}"/></svg>${names}${credit}`;
-    $$('[data-net]').forEach(b => { b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); $('.nk-' + b.dataset.net, box).style.opacity = on ? '' : 0; }; });
+    $$('[data-net]').forEach(b => { b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); (b.dataset.net === 'C' ? ['A', 'S'] : ['R']).forEach(k => { $('.nk-' + k, box).style.opacity = on ? '' : 0; }); }; });
   }
 
   // ---------------------------------------------------------------- my page
@@ -354,6 +357,7 @@
   // m: { q: what was typed, i: a place that was tapped }, ctx: the half of a trip that is already known
   function answer(m, ctx) {
     const s = m.q.trim(), pair = m.i === undefined ? pairIn(s) : null; if (pair) return tripAnswer(...pair);
+    if (/velocity|green\s*addis|ቬሎሲቲ|ግሪን/i.test(s)) return { html: green() };
     const found = m.i === undefined ? seek(words(s)) : { p: m.i, used: [] }, num = m.i === undefined ? (s.match(/\b([a-d]?\d{1,3}[a-z]{0,3})\b/i) || [])[1] : '';
     if (num && !(found && found.used.length > 1 && found.used.includes(num))) { const hit = order.filter(i => L[i][0].toLowerCase() === num.toLowerCase()); if (hit.length) return { html: `<h3>${t.aLine(hit.length)}</h3><div class="rows">${hit.map(row).join('')}</div>` }; }
     if (!found) return { html: `<p>${t.aNone}</p>`, wait: ctx };
@@ -372,7 +376,7 @@
     const change = l => `<li class="ch"><em>${icon('sort-alt')}</em><div><b>${t.changeHere}</b>${l ? foot(l) : ''}</div></li>`;
     return `${path2(a, b)}<p class="sumline"><b>${f.changes ? t.change(f.changes) : t.direct}</b>${lang === 'am' ? '፣ ' : ', '}${t.sum(n, Math.max(1, Math.round(f.km)))}</p><ol class="mini">${r.map((l, k) => l.walk
       ? (k && k < end ? change(l) : foot(l) && `<li class="wk"><em>${icon('walking')}</em><div>${foot(l)}</div></li>`)
-      : `${k && !r[k - 1].walk ? change() : ''}<li>${plate(L[l.options[0].line])}<div><span>${esc(t.onP(spot(l.from)))}</span><b>${esc(t.offP(spot(l.to)))}</b></div></li>`).join('')}</ol><a class="btn" href="#/trip/${idOf(a)}/${idOf(b)}">${t.onMap}</a>`;
+      : `${k && !r[k - 1].walk ? change() : ''}<li>${plate(L[l.options[0].line])}<div><span>${esc(t.onP(spot(l.from)))}${shared(L[l.options[0].line]) ? ` (${t.on(painted(L[l.options[0].line]))})` : ''}</span><b>${esc(t.offP(spot(l.to)))}</b></div></li>`).join('')}</ol><a class="btn" href="#/trip/${idOf(a)}/${idOf(b)}">${t.onMap}</a>`;
   }
   function helpPage() {
     const form = `<form class="ask2"><input id="ask1" type="text" autocomplete="off" enterkeyhint="send" aria-label="${t.askT}"><button type="submit" aria-label="${t.send}">${icon('arrow-up')}</button></form>`;
