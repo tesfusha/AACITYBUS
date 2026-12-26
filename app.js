@@ -359,9 +359,9 @@
       raf = requestAnimationFrame(step);
     }
     const fit = pts => { const x = pts.map(p => p[0]), y = pts.map(p => p[1]), a = Math.min(...x), b = Math.min(...y), w = Math.max(...x) - a, h = Math.max(...y) - b, m = Math.max(w, h) * .16 + 4; return [a - m, b - m, w + 2 * m, h + 2 * m]; };
-    const COL = { A: '#FFC629', S: '#0D77AB', R: '#148350' };
-    const path = (pts, c) => `<path class="way" d="M${pts.map(p => p.map(v => v.toFixed(1))).join('L')}" stroke="#1B1F24" stroke-width="9"/><path class="way" d="M${pts.map(p => p.map(v => v.toFixed(1))).join('L')}" stroke="${c}" stroke-width="5.5"/>`;
-    const ring = (p, full) => `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${full ? '#1B1F24' : '#fff'}" stroke="#1B1F24" stroke-width="3.5"/>`;
+    const COL = { A: '#FFC91F', S: '#15181C', R: '#FFFFFF' }, EDGE = c => c === '#15181C' ? '#FFFFFF' : '#15181C';
+    const path = (pts, c) => `<path class="way" d="M${pts.map(p => p.map(v => v.toFixed(1))).join('L')}" stroke="${EDGE(c)}" stroke-width="9"/><path class="way" d="M${pts.map(p => p.map(v => v.toFixed(1))).join('L')}" stroke="${c}" stroke-width="5.5"/>`;
+    const ring = (p, full) => `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${full ? '#15181C' : '#fff'}" stroke="#15181C" stroke-width="3.5"/>`;
     function tags(list, w, h) {          // keep every label inside the map and off the others
       names.innerHTML = list.map(x => `<span class="tag">${esc(x[1])}</span>`).join(''); const put = [];
       $$('.tag', names).forEach((e, i) => {
@@ -401,7 +401,7 @@
       },
       line(l, stops) {
         const pts = stops.map(xy), n = pts.length, line = street(stops);
-        paint = (px, w, h) => { const q = pts.map(px); over.innerHTML = path(line.map(px), COL[l[1]]) + q.slice(1, -1).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#fff" stroke="#1B1F24" stroke-width="2"/>`).join('') + ring(q[0]) + ring(q[n - 1], true); tags([[q[0], spot(stops[0])], [q[n - 1], spot(stops[n - 1])]], w, h); };
+        paint = (px, w, h) => { const q = pts.map(px); over.innerHTML = path(line.map(px), COL[l[1]]) + q.slice(1, -1).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#fff" stroke="#15181C" stroke-width="2"/>`).join('') + ring(q[0]) + ring(q[n - 1], true); tags([[q[0], spot(stops[0])], [q[n - 1], spot(stops[n - 1])]], w, h); };
         move(fit(line));
       },
       place(i) {
@@ -413,7 +413,7 @@
   })();
 
   // the street map once it is ready; the drawn one before that, or where it cannot run
-  const COLOR = { A: '#FFC629', S: '#0D77AB', R: '#148350' }, spotAt = s => [S[s][0], S[s][1]];
+  const COLOR = { A: '#FFC91F', S: '#15181C', R: '#FFFFFF' }, spotAt = s => [S[s][0], S[s][1]];
   const Map = (function () {
     let G = null, asked = false, last = null;
     const onStreets = {
