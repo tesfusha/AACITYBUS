@@ -565,12 +565,12 @@ a:active,button:active,summary:active,[role=option]:active{scale:.965}
 .la{animation:step .55s ease-in-out infinite alternate}.lb{animation:step .55s ease-in-out infinite alternate-reverse}
 @keyframes step{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
 .fast .la,.fast .lb{animation-name:run;animation-duration:.2s}@keyframes run{from{transform:rotate(48deg)}to{transform:rotate(-48deg)}}
-.trot .la,.trot .lb{animation-duration:.3s}.trot{animation:hop .3s ease-in-out infinite alternate}.hop{animation:hop .2s ease-out infinite alternate}@keyframes hop{to{transform:translateY(-3px)}}
+.hop{animation:hop .2s ease-out infinite alternate}@keyframes hop{to{transform:translateY(-3px)}}
 .wave{animation:wave .28s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 .bag{animation:wave .2s ease-in-out infinite alternate}
 .toe{animation:toe .45s ease-in-out infinite alternate}@keyframes toe{50%{transform:none}to{transform:rotate(-24deg)}}
 .nod{animation:nod 7s ease-in-out infinite}@keyframes nod{0%,62%,100%{transform:none}68%,92%{transform:translate(-2px,0) scaleX(-1)}}
-.p1{animation:stroll1 58s linear -26s infinite}.p2{animation:stroll2 74s linear -21s infinite}.p3{animation:chase var(--loop) linear infinite both}
+.p1{animation:stroll1 58s linear -26s infinite}.p2{animation:stroll2 21s linear -6s infinite}.roll{animation:back .7s linear infinite reverse}.p3{animation:chase var(--loop) linear infinite both}
 @keyframes stroll1{from{transform:translateX(-1060px)}to{transform:translateX(700px)}}
 @keyframes stroll2{from{transform:translateX(-720px)}to{transform:translateX(1120px)}}
 @keyframes chase{0%,25%{transform:translateX(-1240px)}58%,100%{transform:translateX(620px)}}
