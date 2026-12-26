@@ -162,5 +162,5 @@
     if (direct && !out.includes(direct)) out[out.length - 1] = direct;
     return out;
   }
-  return { P, S, L, dirs, stopsOf, km, fold, findPlaces, nearestPlace, trips, linesFor };
+  return { P, S, L, dirs, stopsOf, km, fold, bones, findPlaces, nearestPlace, trips, linesFor };
 });

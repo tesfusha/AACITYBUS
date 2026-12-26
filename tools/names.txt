@@ -28,7 +28,7 @@ Akaki | አቃቂ | Akaki Beretaberet; Akaki Korkoro; Akaki Subcity Office (Mena
 Aleltu | አለልቱ | Aleltu Primary School
 Alem Bank | ዓለም ባንክ |
 Alem Bank Selassie | ዓለም ባንክ ሥላሴ | Alem Bank Silase
-Alem Gena | ዓለም ገና |
+Alem Gena | ዓለም ገና | Alemgena
 Alemayehu | አለማየሁ |
 Ambassador | አምባሳደር | Post Office (Ambassador)
 Anbessa Garage | አንበሳ ጋራዥ |
@@ -38,23 +38,23 @@ Arsema | አርሴማ | Arsema Tsebel
 Ashewa Meda | አሸዋ ሜዳ | Ashewa; Ashewa Meda (1); United Bank (Ashewa Meda)
 Asko | አስኮ |
 Atena Tera | አጠና ተራ | kolfe (Atena Tera)
-Atikilt Tera | አትክልት ተራ |
+Atikilt Tera | አትክልት ተራ | Atkilt tera
 Atlas | አትላስ |
-Autobis Tera | አውቶቡስ ተራ | Autobis Tera (1); Autobis Tera (2); Autobis Tera (3); Autobus Tera
+Autobis Tera | አውቶቡስ ተራ | Autobis Tera (1); Autobis Tera (2); Autobis Tera (3); Autobus Tera; Addis Ketema
 Ayat | አያት | Ayat Roundabout; Ayat Square; Ayat Train Station; Ayat Adebabay Hulet (2)
-Ayat Chefe Condominium | አያት ጨፌ ኮንዶሚኒየም |
+Ayat Chefe Condominium | አያት ጨፌ ኮንዶሚኒየም | Ayat Condominium
 Ayat Zone 2 | አያት ዞን 2 |
-Ayer Tena | አየር ጤና | Ayer Tena (Gerar-Repi); Ayer Tena (Terminal)
+Ayer Tena | አየር ጤና | Ayer Tena (Gerar-Repi); Ayer Tena (Terminal); Ayertena; Ayeretena
 Bambis | ባምቢስ |
 Beg Tera | በግ ተራ | Begtera
-Beherawi Theatre | ብሔራዊ ቴአትር | National Theatre
+Beherawi Theatre | ብሔራዊ ቴአትር | National Theatre; Bherawi
 Beklo Bet | በቅሎ ቤት | Beklo Bet (Global); Global Hotel
 Bel Air | ቤለር |
 Bela | ቤላ | Bela Mazorya; Bela Taxy Tera
 Berbere Tera | በርበሬ ተራ |
 Berchiko Fabrica | ብርጭቆ ፋብሪካ | Bercheko Fabrica (Asko); Berchiko
 Berchiko Condominium | ብርጭቆ ኮንዶሚኒየም | Bercheko Condominium
-Bethel | ቤቴል | Betel
+Bethel | ቤቴል | Betel; Betel Hospital; Betel Hosipital
 Bishoftu (Debre Zeit) | ቢሾፍቱ (ደብረ ዘይት) | Bishoftu; Bishoftu (Eyasu Meda); Bishoftu (Pyramid Paradise); Bishoftu Harar Supermarket; Debre Zeit; Debre Zeit (Toll Exit)
 Bisrate Gebriel | ብሥራተ ገብርኤል | Bisrate Gebrael
 Bole | ቦሌ | Bole (Bora Amusement); Bole Roundabout; Bole Printing Press
@@ -65,7 +65,7 @@ Bole Lemi | ቦሌ ለሚ |
 Bole Medhanialem | ቦሌ መድኃኔዓለም |
 Bole Mikael | ቦሌ ሚካኤል | Bole Mickael; Bole Mickael (2)
 Bono Wuha | ቦኖ ውኃ | Biret Dildiy (Bono Wuha); Bono Weha; Bret Dildy (Bono Wuha)
-Brass Clinic | ብራስ ክሊኒክ | Brass Clinic (Bole)
+Brass Clinic | ብራስ ክሊኒክ | Brass Clinic (Bole); Birass Clinic
 British Embassy | እንግሊዝ ኤምባሲ |
 Bulgaria | ቡልጋሪያ | Bulgaria Mazoria
 Buna Ena Shay | ቡና እና ሻይ |
@@ -99,7 +99,7 @@ Gari Tera | ጋሪ ተራ |
 Gefersa | ገፈርሳ | Gefersa (2)
 Gelan | ገላን |
 Gelan Condominium | ገላን ኮንዶሚኒየም | Gelan Condominium Bus Stop
-Gerji | ገርጂ |
+Gerji | ገርጂ | Gergi
 Gerji Mebrat Haile | ገርጂ መብራት ኃይል |
 German Square | ጀርመን አደባባይ | German Bridge
 Gofa Camp | ጎፋ ካምፕ |
@@ -113,22 +113,22 @@ Gurara | ጉራራ |
 Gurd Shola | ጉርድ ሾላ | Gurd Sholla 1; Gurd Sholla 2; Gurd-shola
 Habtegiorgis Bridge | ሀብተ ጊዮርጊስ ድልድይ |
 Haile Garment | ኃይሌ ጋርመንት |
-Hana Mariam | ሐና ማርያም | Hana Mariam (2); Hana Mariam (Bridge); Hana Maryam; Hanna Mariam
+Hana Mariam | ሐና ማርያም | Hana Mariam (2); Hana Mariam (Bridge); Hana Maryam; Hanna Mariam; Hana Mariyame
 Hilton Hotel | ሒልተን ሆቴል | Hilton Hotel (Apartments)
 Holeta | ሆለታ | Holeta 44
 Jan Meda | ጃን ሜዳ |
-Jemo 1 | ጀሞ 1 | Jemmo 1
+Jemo 1 | ጀሞ 1 | Jemmo 1; Jemo Site; Mekanisa Jemo
 Jemo 2 | ጀሞ 2 | Jemmo 2
 Jemo 3 | ጀሞ 3 | Jemmo 3; Hachalu Squer
 Jemo Michael | ጀሞ ሚካኤል |
 Kadisco | ካዲስኮ | kadisco Building
-Kality | ቃሊቲ | Kality (Correctional Facility); Kality Prison; Kality Cheralia
+Kality | ቃሊቲ | Kality (Correctional Facility); Kality Prison; Kality Cheralia; Kaliti
 Kality Customs | ቃሊቲ ጉምሩክ |
 Kality Gebriel | ቃሊቲ ገብርኤል |
 Kality Maseltegna | ቃሊቲ ማሠልጠኛ | kality Maseltegna
 Kality Menaheria | ቃሊቲ መናኸሪያ | Kality Menaheriya; Kality Meneharia; kality Meneharia
 Kality Total | ቃሊቲ ቶታል |
-Kara | ካራ | Kara (Turn)
+Kara | ካራ | Kara (Turn); Karalo; Kara Alo
 Kara Condominium | ካራ ኮንዶሚኒየም |
 Kara Kore | ካራ ቆሬ |
 Kebena | ቀበና | Kenya Embassy (Kebena); Kokebe Tsebah (Kebena)
@@ -147,7 +147,7 @@ Kotebe 01 | ኮተቤ 01 |
 Kotebe Gebriel | ኮተቤ ገብርኤል |
 Kotebe Teachers College | ኮተቤ መምህራን ኮሌጅ |
 Koye Feche | ኮዬ ፈጬ | Koye Adebabay; Koye Feche 2; Koye Feche 3; Koye Feche 4
-Kuskuam | ቁስቋም | Kuskoam
+Kuskuam | ቁስቋም | Kuskoam; kusquam
 Lafto | ላፍቶ | Lafto (Mickael); Lafto (Primary School); Mebrat (Lafto)
 Lamberet | ላምበረት | Lamberet (Queens); Lamberet Area; Lamberet Terminal (Bus)
 Lancha | ላንቻ |
@@ -163,10 +163,10 @@ Medhanialem | መድኃኔዓለም | Medhanalem; Medhanalem Church; Medhanialem
 Megenagna | መገናኛ | Megenagna (Marathon Motors); Megenagna / Zefmesh; Megenagna Terminal; Marathon Motor (Megenagna)
 Mekanisa | መካኒሳ | Mekanisa (Old Revenues Office); Mekanisa School
 Mekanisa Abo | መካኒሳ አቦ |
-Mekanisa Kore | መካኒሳ ቆሬ |
-Menagesha | መናገሻ |
-Menelik II Hospital | ምኒልክ ሆስፒታል | Menlik Hospital
-Menelik II Square | ምኒልክ አደባባይ |
+Mekanisa Kore | መካኒሳ ቆሬ | Kore Mekanisa
+Menagesha | መናገሻ | Megenesha
+Menelik II Hospital | ምኒልክ ሆስፒታል | Menlik Hospital; Minilik Hospital
+Menelik II Square | ምኒልክ አደባባይ | Minilik Square
 Menen | መነን |
 Meri | መሪ | Meri (Yetebaberut)
 Merkato | መርካቶ |
@@ -174,12 +174,12 @@ Mesalemia | መሳለሚያ | Mesalemia (Area Police)
 Meshualekia | መሿለኪያ | Meshwalekya
 Meskelegna | መስቀለኛ | Meskelegna (Ababdo); Meskelegna (Condominiums); Meskelgna; G-7 (Meskelegna)
 Mexico | ሜክሲኮ | Mexico Shebelle Hotel; ERA Office (Big Mak)
-Mikili Land | ሚኪሊላንድ |
+Mikili Land | ሚኪሊላንድ | Mikililand; Mekililand
 Nifas Silk | ንፋስ ስልክ | Nifas Silk 1; Nifas Silk 2; Mamo (NFSL TVET); Mamo
 Old Airport | አሮጌው አየር ማረፊያ | Old Airport (Mobil)
 Pastor | ፓስተር |
 Pawlos Hospital | ጳውሎስ ሆስፒታል | Pawlos Hospital (Saba Mosque)
-Piassa | ፒያሳ | Piassa (Downtown Cafe); Piassa (EPPCO); Piassa Arada; Piassa Arada (2)
+Piassa | ፒያሳ | Piassa (Downtown Cafe); Piassa (EPPCO); Piassa Arada; Piassa Arada (2); Piazza
 Police Tabia | ፖሊስ ጣቢያ | Police Tabiya
 Raguel Church | ራጉኤል ቤተ ክርስቲያን |
 Ras Mekonnen Bridge | ራስ መኮንን ድልድይ | Ras Mekonene Bridge (Seba Dereja)
@@ -201,7 +201,7 @@ Semen Mazegaja | ሰሜን ማዘጋጃ | Semen Mazagaja; Semen Mazegaga; ሰሜ
 Sendafa | ሰንዳፋ |
 Shano | ሸኖ |
 Shegole | ሸጎሌ | Shegole (Mender 7); Shegole Bank; Hassen & Hussein Mosque (Shegole); Anbessa Garage (Shegole)
-Shiro Meda | ሽሮ ሜዳ | Shero Meda; Tsehay Chora (ShiroMeda); Shiromeda Selassie
+Shiro Meda | ሽሮ ሜዳ | Shero Meda; Tsehay Chora (ShiroMeda); Shiromeda Selassie; Shiromeda
 Shola | ሾላ | Shola (United Bank); Shola (Yeka Court); Shola Abyssinia Bank
 Shola Gebeya | ሾላ ገበያ |
 Signal | ሲግናል |
@@ -231,7 +231,7 @@ Tulu Dimtu | ቱሉ ዲምቱ | Tulu Dimtu (Taf Gas Station); Tulu Dimtu Adebaba
 Wessen | ወሰን | Wessen (Mariam); Wessen Michael
 Weyra Sefer | ወይራ ሰፈር |
 Welete | ወለቴ | Weleta; Weleta Tele; Welete Maryam; Welete Tele
-Winget | ዊንጌት | Winget Adebabay; Winget Chaf; Winget TVET
+Winget | ዊንጌት | Winget Adebabay; Winget Chaf; Winget TVET; Wingate; Wingate School; Wingate College
 Wollo Sefer | ወሎ ሰፈር |
 Wuhalimat | ውኃ ልማት | Wehalemat
 Yeka Abado | የካ አባዶ |
@@ -239,7 +239,7 @@ Yeka Condominium | የካ ኮንዶሚኒየም | Yeka Condominium 1
 Yeka Michael | የካ ሚካኤል |
 Yekatit 12 Hospital | የካቲት 12 ሆስፒታል | Yeatit 12 Hospital
 Fiche Gelila | ፍቼ ገሊላ |
-Yerer Goro | የረር ጎሮ |
+Yerer Goro | የረር ጎሮ | Sefera Goro; Goro Sefera
 Yeshi Debele | የሺ ደበሌ |
 Yeshi Total | የሺ ቶታል | Yeshi Total(2)
 Yetebaberut | የተባበሩት | Kela Yetebaberut
@@ -256,7 +256,7 @@ Sara Ampol | ሳራ አምፖል | Sara Ampol (Gedera)
 Belgium Embassy | ቤልጂየም ኤምባሲ |
 Canada Embassy | ካናዳ ኤምባሲ |
 Austria Embassy | ኦስትሪያ ኤምባሲ |
-Italian Embassy | ጣሊያን ኤምባሲ | Talian Embase
+Italian Embassy | ጣሊያን ኤምባሲ | Talian Embase; Italy Embassy
 Lion Zoo | አንበሳ ግቢ | Lion Zoo (PEPSI Kiosk)
 Cheralia Factory | ቸራሊያ ፋብሪካ |
 Flamingo | ፍላሚንጎ |

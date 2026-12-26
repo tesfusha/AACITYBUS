@@ -11,7 +11,7 @@ for l in (H/'names.txt').read_text().splitlines():
     if not l.strip() or l[0] == '#': continue
     en, am, *o = [x.strip() for x in l.split('|')]
     for v in [en] + [x.strip() for x in (o[0] if o else '').split(';') if x.strip()]:
-        assert canon.get(key(v), (en,))[0] == en, ('named twice', v); canon[key(v)] = (en, am)
+        assert canon.get(key(v), (en,))[0] == en, ('named twice', v); canon[key(v)] = (en, am); alias[en].add(v)
 def km(a, b):
     x = math.radians(b[1]-a[1])*math.cos(math.radians(9)); y = math.radians(b[0]-a[0]); return 6371*math.hypot(x, y)
 rel = [r for r in j['elements'] if r['type'] == 'relation' and r['tags'].get('ref')]
@@ -52,7 +52,7 @@ for i, p in enumerate(places):
 idx = {s: k for k, s in enumerate(used)}
 nice = lambda ref: re.sub(r'^(AB|SH)0*', '', ref)
 data = {'date': j['osm3s']['timestamp_osm_base'][:10],
- 'places': [[p['en'], p['am'], p['near'], len(at[i]), sorted({raw[s] for s in p['s']} - {p['en'], ''}), p['s'][0]] for i, p in enumerate(places)],
+ 'places': [[p['en'], p['am'], p['near'], len(at[i]), sorted(({raw[s] for s in p['s']} | alias.get(p['en'], set())) - {p['en'], ''}), p['s'][0]] for i, p in enumerate(places)],
  'stops': [[round(pos[s][0], 5), round(pos[s][1], 5), of[s]] for s in used],
  'lines': [[nice(ref), op, [[idx[s] for s in d] for d in dirs]] for (op, ref), dirs in lines.items()]}
 OUT.write_text('var BUS='+json.dumps(data, ensure_ascii=False, separators=(',', ':'))+';\nif(typeof module!=="undefined")module.exports=BUS;\n')
