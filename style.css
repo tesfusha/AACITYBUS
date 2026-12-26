@@ -629,3 +629,8 @@ body:has(.askpage.on) #foot{display:none}
 @keyframes go-o3{0%{transform:translate(1106px,529px);visibility:hidden;opacity:0}62.4%{transform:translate(1106px,529px);visibility:hidden;opacity:0}62.9%{transform:translate(1106px,529px);visibility:visible;opacity:1}66.6%{transform:translate(1140px,582px);visibility:visible;opacity:1}99%{transform:translate(1760px,582px);visibility:visible;opacity:1}99.1%{transform:translate(1760px,582px);visibility:hidden;opacity:0}100%{transform:translate(1760px,582px);visibility:hidden;opacity:0}}.o3{animation:go-o3 var(--loop) linear infinite both}
 @keyframes go-o4{0%{transform:translate(300px,588px);visibility:visible;opacity:1}16%{transform:translate(-160px,588px);visibility:visible;opacity:1}16.1%{transform:translate(-160px,588px);visibility:hidden;opacity:0}63.5%{transform:translate(965px,529px);visibility:hidden;opacity:0}64%{transform:translate(965px,529px);visibility:visible;opacity:1}67.8%{transform:translate(930px,588px);visibility:visible;opacity:1}100%{transform:translate(300px,588px);visibility:visible;opacity:1}}.o4{animation:go-o4 var(--loop) linear infinite both}
 @media(prefers-reduced-motion:reduce){.pax{display:none}}
+
+/* several ways to go */
+.ways{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:2px 4px 12px}.ways h2{font-size:20px;font-weight:800}.ways p{color:var(--soft);font-size:15px}
+.marks{display:flex;flex-wrap:wrap;gap:6px}.marks em{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--ground);font-style:normal;font-weight:650;font-size:13.5px;line-height:1.35}.marks em:not(:first-child){background:#FFF0BF}.marks .ic{width:14px;height:14px}
+.moreways{margin:-6px 0 12px;font-weight:650;font-size:15px}

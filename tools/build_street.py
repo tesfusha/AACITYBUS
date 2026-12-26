@@ -21,7 +21,7 @@ def lay(events):
     for i, y in events: np.add.at(o, (i+np.arange(len(y))) % len(o), y)
     return o
 PART = ((.5, .4, 6), (1, 1, 4.6), (1.19, .55, 3.6), (1.5, .35, 3), (2, .5, 2.4), (2.52, .22, 1.7), (3.01, .16, 1.2))
-strokes = lay([ring([(392*r, a, s) for r, a, s in PART], 8+i*3.3, 6) for i in range(7)] + [ring([(523*r, a*.5, s*.8) for r, a, s in PART], 9.6+i*3.3, 5) for i in range(6)])
+strokes = lay([ring([(392*r, a, s) for r, a, s in PART], 3+i*3.3, 6) for i in range(7)] + [ring([(523*r, a*.5, s*.8) for r, a, s in PART], 4.6+i*3.3, 5) for i in range(6)])
 N = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21]; hz = lambda i: 196*2**(N[i]/12); beat = HALF/96
 TUNE = [4,-1,5,3,-1,2,3,-1,-1,2,-1,0,4,-1,5,7,-1,6,5,-1,-1,3,-1,-1,7,-1,6,5,-1,4,5,-1,-1,3,-1,2,3,-1,4,2,-1,1,0,-1,-1,-1,-1,-1]
 pluck = lambda f, t, a, s: ring([(f*r, a*k, s/np.sqrt(r)) for r, k in ((1, 1), (2, .42), (3, .2), (4, .08))], t, s); ev = []
@@ -34,9 +34,9 @@ crowd = np.tile(load('crowd.mp3', 14, 'highpass=f=170,lowpass=f=5000,acompressor
 street = load('busy-street.mp3', 0, 'highpass=f=110,lowpass=f=6000,acompressor=threshold=-26dB:ratio=3:attack=10:release=250')
 def loud(x): e = x[np.abs(x) > np.abs(x).max()*.08]; return x/np.sqrt((e**2).mean())
 mix = level(crowd, -31) + level(street, -32); tune = lay(ev); mix += tune/abs(tune).max()*.02
-b_ = far(strokes, 2.6, .45)[:len(mix)]; mix += loud(b_)*10**(-23/20)
-a_ = read(sys.argv[2], 'highpass=f=240,lowpass=f=3400,afade=t=in:d=0.4,afade=t=out:st=35.6:d=1.2', 11.3, 36.8); a_ = far(a_, 2.2, .35); at = 54*R; mix[at:at+len(a_)] += loud(a_)*10**(-23/20)
-print('street', np.sqrt((mix[42*R:52*R]**2).mean()), 'bell', np.sqrt((mix[8*R:30*R]**2).mean()), 'adhan', np.sqrt((mix[54*R:88*R]**2).mean()), 'peak', abs(mix).max())
+b_ = far(strokes, 2.6, .45)[:len(mix)]; mix += loud(b_)*10**(-20/20)
+a_ = read(sys.argv[2], 'highpass=f=240,lowpass=f=3400,afade=t=in:d=0.4,afade=t=out:st=35.6:d=1.2', 11.3, 36.8); a_ = far(a_, 2.2, .35); at = 30*R; mix[at:at+len(a_)] += loud(a_)*10**(-16/20)
+print('street', np.sqrt((mix[72*R:100*R]**2).mean()), 'bell', np.sqrt((mix[3*R:25*R]**2).mean()), 'adhan', np.sqrt((mix[30*R:66*R]**2).mean()), 'peak', abs(mix).max())
 p = int(PAD*R); mix = np.concatenate([mix[-p:], mix, mix[:p]]).astype(np.float32)
 mp3 = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-b:a', '40k', '-f', 'mp3', '-'], input=mix.tobytes(), capture_output=True, check=True).stdout
 if len(sys.argv) > 3: pathlib.Path(sys.argv[3]).write_bytes(mp3)

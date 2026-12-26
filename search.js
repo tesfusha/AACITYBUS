@@ -5,6 +5,7 @@
   'use strict';
   const P = B.places, S = B.stops, L = B.lines;
   const WALK = 0.45;                       // longest walk between two stops, km
+  const FAR = 1.8;                         // longest walk to or from a train, offered only as a way of its own
   const WALK_MIN = 14, RIDE_MIN = 4, BOARD = 14; // only used to compare trips; never shown as times
   const COS = Math.cos(9 * Math.PI / 180) * 111.32;
   const km = (a, b) => Math.hypot((a[0] - b[0]) * 111.32, (a[1] - b[1]) * COS);
@@ -89,18 +90,22 @@
   }
 
   // ---- trips: up to three buses, in rounds
-  function run(from, to, banned) {
+  // m narrows a search to one way of travelling: m.use says which lines may be taken, m.far lets people walk a longer way to a railway station and from it
+  const rails = k => L[dirs[k].line][1] === 'R', railStops = [...new Set(dirs.flatMap((D, k) => rails(k) ? D.stops : []))], ANY = { use: () => true };
+  const reach = (stops, m) => !m.far ? [] : railStops.map(t => { let b = null; stops.forEach(s => { const d = km(S[s], S[t]); if (!b || d < b.d) b = { s, t, d }; }); return b; }).filter(x => x.d > 0 && x.d <= m.far);
+  function run(from, to, banned, m = ANY) {
     const goal = new Set(stopsOf[to]), start = stopsOf[from], n = S.length;
     let prev = new Float64Array(n).fill(1e9); const back = [new Array(n)];
     start.forEach(s => { prev[s] = 0; });
     start.forEach(s => near[s].forEach(([t, d]) => {
       const c = d * WALK_MIN + 3; if (c < prev[t]) { prev[t] = c; back[0][t] = { walk: s, km: d }; }
     }));
-    const found = [];
+    reach(start, m).forEach(x => { const c = x.d * WALK_MIN + 3; if (c < prev[x.t]) { prev[x.t] = c; back[0][x.t] = { walk: x.s, km: x.d }; } });
+    const out = reach(stopsOf[to], m), found = [];
     for (let r = 1; r <= 3; r++) {
       const ride = new Float64Array(n).fill(1e9), bk = new Array(n);
       dirs.forEach((D, k) => {
-        let on = -1, c0 = 1e9;
+        if (!m.use(k)) return; let on = -1, c0 = 1e9;
         for (let i = 0; i < D.stops.length; i++) {
           const s = D.stops[i];
           if (on >= 0 && S[s][2] !== S[D.stops[on]][2]) { const c = c0 + (D.at[i] - D.at[on]) * RIDE_MIN + (i - on) * .4; if (c < ride[s]) { ride[s] = c; bk[s] = { d: k, on, off: i }; } }
@@ -112,6 +117,7 @@
       for (let s = 0; s < n; s++) if (ride[s] < 1e9) for (const [t, d] of near[s]) {
         const c = ride[s] + d * WALK_MIN + 3; if (c < next[t]) { next[t] = c; walked[t] = { walk: s, km: d }; }
       }
+      out.forEach(x => { const c = ride[x.t] + x.d * WALK_MIN + 3; if (ride[x.t] < 1e9 && c < next[x.s]) { next[x.s] = c; walked[x.s] = { walk: x.t, km: x.d }; } });
       back[r] = { bk, walked };
       let end = -1; goal.forEach(s => { if (next[s] < 1e9 && (end < 0 || next[s] < next[end])) end = s; });
       if (end >= 0) found.push({ rides: r, cost: next[end], legs: trace(back, r, end) });
@@ -131,10 +137,10 @@
     return legs;
   }
   // every line that does the same ride, shortest first
-  function linesFor(leg) {
+  function linesFor(leg, m = ANY) {
     const A = S[leg.from][2], Z = S[leg.to][2], best = {};
     dirs.forEach((D, k) => {
-      let on = -1;
+      if (!m.use(k)) return; let on = -1;
       D.stops.forEach((s, i) => {
         if (S[s][2] === A) on = i;
         else if (S[s][2] === Z && on >= 0) {
@@ -149,14 +155,16 @@
   function trips(from, to) {
     if (from === to) return [];
     const list = [], seen = new Set(), banned = new Set();
-    const add = f => {
-      f.legs.forEach(l => { if (!l.walk) l.options = linesFor(l); });
+    const add = (f, m) => {
+      f.legs.forEach(l => { if (!l.walk) l.options = linesFor(l, m); });
       const rides = f.legs.filter(l => !l.walk);
       f.km = f.legs.reduce((a, l) => a + (l.walk ? l.km : l.options[0].km), 0);
-      f.changes = rides.length - 1;
+      f.changes = rides.length - 1; f.walk = f.legs.reduce((a, l) => a + (l.walk ? l.km : 0), 0);
+      const by = rides.map(l => rails(l.options[0].d)); f.mode = by.every(x => x) ? 'rail' : by.some(x => x) ? 'both' : 'bus';
+      if (f.mode === 'rail') rides.forEach(l => { l.options = l.options.filter(o => rails(o.d)); });
       f.at = rides.slice(1).map(l => S[l.from][2]);
-      const id = rides.map(l => S[l.from][2] + '>' + S[l.to][2]).join('|');
-      if (!seen.has(id)) { seen.add(id); list.push(f); }
+      const id = rides.map((l, i) => S[l.from][2] + '>' + S[l.to][2] + (by[i] ? 'r' : '')).join('|');
+      f.fresh = !seen.has(id); if (f.fresh) { seen.add(id); list.push(f); }
       return f;
     };
     for (let k = 0; k < 3; k++) {
@@ -172,6 +180,20 @@
     const out = list.filter(f => f === direct || ((f.changes === few || f.cost <= low * 1.25 + 4) && f.cost <= low * 1.7 + 15))
       .sort((a, b) => (a.cost + a.changes * 8) - (b.cost + b.changes * 8)).slice(0, 3);
     if (direct && !out.includes(direct)) out[out.length - 1] = direct;
+    // then the other ways to go, when nobody has offered them yet: by train alone, by bus alone
+    const other = (mode, m, limit) => {
+      if (out.some(f => f.mode === mode)) return;
+      const found = run(from, to, new Set(), m); let best = null; found.forEach(f => { if (!best || f.cost < best.cost - 6) best = f; });
+      if (best && best.cost <= low * limit + 25) { const f = add(best, m); if (f.mode === mode && !out.includes(f)) out.push(f); }
+    };
+    if (low < 1e9) { other('rail', { use: rails, far: FAR }, 1.8); other('bus', { use: k => !rails(k) }, 1.8); }
+    // the best one, then one of every other kind, then a second of a kind; never a third that differs only by a stop
+    if (new Set(out.map(f => f.mode)).size > 1) {
+      const n = {}; out.forEach(f => { n[f.mode] = (n[f.mode] || 0) + 1; f.nth = n[f.mode]; });
+      const keep = out.filter(f => f.nth < 3 || f === direct).sort((a, b) => a.nth - b.nth); out.length = 0; out.push(...keep);
+    }
+    // what each is best at, said only where it sets one apart
+    if (out.length > 1) [['few', f => f.changes], ['near', f => f.walk], ['short', f => f.km]].forEach(([k, v]) => { const b = Math.min(...out.map(v)), w = out.filter(f => v(f) <= b + { few: 0, near: .15, short: 1 }[k]); if (w.length === 1) (w[0].best ||= []).push(k); });
     return out;
   }
   return { way, P, S, L, dirs, stopsOf, km, fold, bones, findPlaces, nearestPlace, trips, linesFor };

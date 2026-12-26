@@ -20,7 +20,7 @@ function check(a, z) {
     let here = null;
     for (const l of f.legs) {
       if (here !== null) assert.equal(l.from, here); else assert.equal(B.stops[l.from][2], a);
-      if (l.walk) assert(l.km <= .46); else { assert(l.options.length); for (const o of l.options) { const D = X.dirs[o.d]; assert(o.on < o.off); assert.equal(B.stops[D.stops[o.on]][2], B.stops[l.from][2]); assert.equal(B.stops[D.stops[o.off]][2], B.stops[l.to][2]); } }
+      if (l.walk) assert(l.km <= (f.mode === 'rail' ? 1.8 : .46)); else { assert(l.options.length); for (const o of l.options) { const D = X.dirs[o.d]; assert(o.on < o.off); assert.equal(B.stops[D.stops[o.on]][2], B.stops[l.from][2]); assert.equal(B.stops[D.stops[o.off]][2], B.stops[l.to][2]); } }
       here = l.to;
     }
     assert.equal(B.stops[here][2], z);
@@ -29,6 +29,8 @@ function check(a, z) {
 for (let k = 0; k < 700; k++) { const a = big[rnd(big.length)], z = big[rnd(big.length)]; if (a !== z) check(a, z); }
 // a line's own first and last stop must be joined without a change
 let ends = 0; for (const D of X.dirs) { const a = B.stops[D.stops[0]][2], z = B.stops[D.stops[D.stops.length - 1]][2]; if (a === z) continue; ends++; assert(X.trips(a, z).some(f => !f.changes), nm(a) + ' > ' + nm(z)); }
+// a way by train is offered where the train goes
+{ const f = X.trips(at('Kality'), at('CMC')); assert(f.some(x => x.mode === 'rail'), 'no train from Kality to CMC'); assert(f.some(x => x.mode !== 'rail')); assert(f.length <= 5); }
 console.log({ pairs, none, changes: dist, slowest_ms: slow, average_ms: Math.round((Date.now() - t0) / (pairs + ends)), line_ends_checked: ends });
 if (process.argv[2]) for (const [a, z] of [['Megenagna', 'Mexico'], ['Bole', 'Merkato'], ['Jemo 1', 'CMC'], ['Shiro Meda', 'Kality'], ['Ayat', 'Tor Hailoch'], ['Bole Arabsa', 'Piassa'], ['Alem Bank', 'Summit']]) {
   console.log('\n' + a + ' > ' + z); X.trips(at(a), at(z)).forEach(f => console.log('  ', Math.round(f.cost), f.km.toFixed(1) + 'km', f.legs.map(l => l.walk ? `walk ${Math.round(l.km * 1000)}m to ${nm(B.stops[l.to][2])}` : `[${l.options.map(o => B.lines[o.line][1] + B.lines[o.line][0]).join(' ')}] ${nm(B.stops[l.from][2])}>${nm(B.stops[l.to][2])} ${l.options[0].stops}st`).join(' | '))); }

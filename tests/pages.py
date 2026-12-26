@@ -10,7 +10,7 @@ try:
         go = lambda h, l='en': (pg.goto('about:blank'), pg.goto(U + f'?lang={l}#/{h}'), pg.wait_for_timeout(250))
         fits = lambda: pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
         for h in ['', 'trip', 'lines', 'saved', 'help', 'line/A78', 'line/RE-W', 'place/x', 'nonsense']: go(h); assert fits(), h
-        go(''); pg.fill('#f-from', 'jemmo 1'); pg.keyboard.press('Enter'); pg.fill('#f-to', 'cmc'); pg.keyboard.press('Enter'); pg.wait_for_timeout(300); assert 'Change bus at' in pg.inner_text('.trip.open .sum')
+        go(''); pg.fill('#f-from', 'jemmo 1'); pg.keyboard.press('Enter'); pg.fill('#f-to', 'cmc'); pg.keyboard.press('Enter'); pg.wait_for_timeout(300); assert 'Change to the train at' in pg.inner_text('.trip.open .sum')
         go(''); pg.click('[data-mode=num]'); pg.fill('#num', '105'); assert pg.locator('#hits .rows a').count() == 1
         pg.fill('#num', '114'); assert 'no line 114' in pg.inner_text('#hits'); pg.fill('#num', '1'); pg.click('#morenum'); pg.wait_for_timeout(200); assert pg.input_value('#q') == '1'
         go(''); pg.click('[data-mode=num]'); pg.fill('#num', '28'); pg.keyboard.press('Enter'); pg.wait_for_timeout(200); assert '/line/' in pg.url
