@@ -35,7 +35,7 @@ street = load('busy-street.mp3', 0, 'highpass=f=110,lowpass=f=6000,acompressor=t
 def loud(x): e = x[np.abs(x) > np.abs(x).max()*.08]; return x/np.sqrt((e**2).mean())
 mix = level(crowd, -31) + level(street, -32); tune = lay(ev); mix += tune/abs(tune).max()*.02
 b_ = far(strokes, 2.6, .45)[:len(mix)]; mix += loud(b_)*10**(-23/20)
-a_ = read(sys.argv[2], 'highpass=f=240,lowpass=f=3400,afade=t=in:d=.4,afade=t=out:st=35.6:d=1.2', 11.3, 36.8); a_ = far(a_, 2.2, .35); at = 54*R; mix[at:at+len(a_)] += loud(a_)*10**(-23/20)
+a_ = read(sys.argv[2], 'highpass=f=240,lowpass=f=3400,afade=t=in:d=0.4,afade=t=out:st=35.6:d=1.2', 11.3, 36.8); a_ = far(a_, 2.2, .35); at = 54*R; mix[at:at+len(a_)] += loud(a_)*10**(-23/20)
 print('street', np.sqrt((mix[42*R:52*R]**2).mean()), 'bell', np.sqrt((mix[8*R:30*R]**2).mean()), 'adhan', np.sqrt((mix[54*R:88*R]**2).mean()), 'peak', abs(mix).max())
 p = int(PAD*R); mix = np.concatenate([mix[-p:], mix, mix[:p]]).astype(np.float32)
 mp3 = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-b:a', '40k', '-f', 'mp3', '-'], input=mix.tobytes(), capture_output=True, check=True).stdout
