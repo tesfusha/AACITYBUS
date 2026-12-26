@@ -413,18 +413,6 @@ body:not(.split) #map{display:none}
 @media(prefers-reduced-motion:reduce){.b2,.t2{display:none}.t1{transform:translateX(620px)}}
 @media(max-width:600px){.say p{display:none}.plan{margin-top:14px}}
 
-/* Google's map: its own logo and terms stay uncovered, so our credit moves to the top */
-.gmap{position:absolute;inset:0}
-#map.google>svg,#map.google>.names{display:none}
-#map.google .credit{top:0;bottom:auto;border-radius:0 0 0 10px}
-.gm-start,.gm-end{position:relative;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--ink);transform:translateY(50%)}
-.gm-end{background:var(--ink)}
-.gm-start span,.gm-end span{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:6px 11px;border-radius:999px;background:var(--ink);color:#fff;font:650 14px/1.2 "Noto Ethiopic",sans-serif;white-space:nowrap}
-.gm-stop{width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);transform:translateY(50%)}
-.gm-hub{padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font:650 13.5px/1.2 "Noto Ethiopic",sans-serif;box-shadow:0 2px 8px rgba(27,31,36,.25)}
-.gm-hub:hover{background:var(--red);color:#fff}
-@media(max-width:899px){.split #slot{padding-bottom:0}.split #map .gmap{bottom:26px}.split #map.google{height:380px}}
-@media(max-width:899px){#map.google .credit{top:26px}.line-top~#slot #map.google .credit,.line-top+#slot #map.google .credit{top:0}}
 
 /* one axis for the two dots and the line between them; labels sit in the middle until there is something to read */
 .fields{--x:11px;padding-left:34px}
@@ -448,3 +436,24 @@ body:not(.split) #map{display:none}
   .askform{grid-template-columns:minmax(0,1fr) auto}
 }
 .ridecard strong span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-stretch:88%}.ridecard .stage{margin-top:auto}.ridecard .stage,.ridecard strong{flex:none}
+
+/* Flaticon icons: one filled path each */
+.ic{width:20px;height:20px;fill:currentColor;stroke:none!important;flex:none}
+.field .in .ic{width:20px}.quick .ic,.set>.ic{width:18px;height:18px}
+.tags i .ic{width:17px;height:17px;fill:currentColor}
+.star .ic{width:19px;height:19px;fill:currentColor!important}.star[aria-pressed=true] .ic{fill:#E9A400!important}
+.star .ic+.ic,.star[aria-pressed=true] .ic:first-child{display:none}.star[aria-pressed=true] .ic+.ic{display:block}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.back .ic{width:15px;height:15px}
+.find{position:relative}.find .ic{position:absolute;left:18px;top:17px;width:18px;height:18px;color:var(--soft)}.find input{padding-left:48px}
+.onfoot{display:flex;gap:8px;align-items:flex-start}.onfoot .ic{width:18px;height:18px;margin-top:3px}
+.crossing button .ic{width:38px;height:38px;filter:drop-shadow(0 3px 5px rgba(27,31,36,.3))}
+.credits a{text-decoration:underline;text-underline-offset:3px;margin-right:14px}
+
+/* the street map */
+.street{position:absolute;inset:0;font:14px "Noto Ethiopic",sans-serif}
+#map.real>svg,#map.real>.names{display:none}#map:not(.real) .street{visibility:hidden}
+.pin-start,.pin-end{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--ink)}.pin-end{background:var(--ink)}
+.pin-start span,.pin-end span{position:absolute;left:calc(100% + 9px);top:50%;transform:translateY(-50%);padding:6px 11px;border-radius:999px;background:var(--ink);color:#fff;font:650 14px/1.2 "Noto Ethiopic",sans-serif;white-space:nowrap}
+.maplibregl-ctrl-group{border-radius:14px!important;overflow:hidden}.maplibregl-ctrl-group button{width:44px!important;height:44px!important}
+@media(max-width:899px){.split #map .street{bottom:26px}.split #map.real{height:400px}.ask+#slot .maplibregl-ctrl-top-left{top:26px}.crossing button .ic{width:32px;height:32px}#nav .ic{width:22px;height:22px;padding:5px 16px}}
+.pin-start.left span,.pin-end.left span{left:auto;right:calc(100% + 9px)}
