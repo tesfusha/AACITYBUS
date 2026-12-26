@@ -2,7 +2,7 @@
    the buses and the taxi are played live by the phone, in step with the picture. */
 (function (root) {
   'use strict';
-  const LONG = 52, EDGE = .5, LEVEL = .45;
+  const LONG = 52, EDGE = .5, LEVEL = .22;
   function noise(c, sec, brown) { const b = c.createBuffer(1, Math.ceil(sec * c.sampleRate), c.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (brown) { l = (l + .02 * w) / 1.02; d[i] = l * 3.4; } else d[i] = w; } return b; }
   const gain = (c, v, to) => { const g = c.createGain(); g.gain.value = v; if (to) g.connect(to); return g; };
   const filter = (c, type, f, q, to) => { const x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; if (to) x.connect(to); return x; };
@@ -23,10 +23,10 @@
     const pk = at + sec * shape[2]; g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(vol, pk); g.gain.exponentialRampToValueAtTime(.0001, at + sec); n.start(at); o.start(at); n.stop(at + sec); o.stop(at + sec);
   }
   function hiss(at) { const n = c.createBufferSource(), g = gain(c, 0, out); n.buffer = hush; n.connect(filter(c, 'highpass', 2600, .5, g)); g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.05, at + .04); g.gain.exponentialRampToValueAtTime(.0001, at + .7); n.start(at); n.stop(at + .8); }
-  function horn(at) { [0, .24].forEach(d => [430, 540].forEach(f => { const o = c.createOscillator(), g = gain(c, 0); o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(filter(c, 'lowpass', 1700, .5, out)); g.gain.setValueAtTime(0, at + d); g.gain.linearRampToValueAtTime(.05, at + d + .015); g.gain.setValueAtTime(.05, at + d + .12); g.gain.linearRampToValueAtTime(0, at + d + .17); o.start(at + d); o.stop(at + d + .2); })); }
-  // seconds into the 26 second loop of the picture
-  const CUES = [[.1, t => pass(t, 3.6, 52, .34, -.9, .1, [1.5, .75, .55])], [3.6, t => hiss(t)], [6.9, t => pass(t, 3.9, 50, .36, .1, .9, [.8, 1.9, .45])], [8.8, t => pass(t, 5.6, 74, .2, .9, -.9, [1.25, 1.1, .5])], [10.6, t => horn(t)], [13.1, t => pass(t, 3.6, 56, .34, -.9, .1, [1.5, .75, .55])], [16.6, t => hiss(t)], [19.9, t => pass(t, 3.9, 54, .36, .1, .9, [.8, 1.9, .45])]];
-  function tick() { const ms = clock(); if (ms === null || !want) return; const s = (ms / 1000) % 26; if (last >= 0 && (s - last + 26) % 26 < 2) CUES.forEach(([at, f]) => { if ((at - last + 26) % 26 < (s - last + 26) % 26) f(c.currentTime + .03); }); last = s; }
+  function horn(at, v = 1) { [0, .24].forEach(d => [430, 540].forEach(f => { const o = c.createOscillator(), g = gain(c, 0); o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(filter(c, 'lowpass', 1700, .5, out)); g.gain.setValueAtTime(0, at + d); g.gain.linearRampToValueAtTime(.11 * v, at + d + .015); g.gain.setValueAtTime(.11 * v, at + d + .12); g.gain.linearRampToValueAtTime(0, at + d + .17); o.start(at + d); o.stop(at + d + .2); })); }
+  // seconds into the 34 second loop of the picture
+  const LOOP = 34, CUES = [[.1, t => pass(t, 3.6, 52, .34, -.9, .1, [1.5, .75, .55])], [3.5, t => hiss(t)], [6.6, t => horn(t, .35)], [8.9, t => hiss(t)], [9.4, t => pass(t, 3.9, 50, .36, .1, .9, [.8, 1.9, .45])], [11.7, t => pass(t, 6, 74, .2, .9, -.9, [1.25, 1.1, .5])], [14.2, t => horn(t, .8)], [17.1, t => pass(t, 3.6, 56, .34, -.9, .1, [1.5, .75, .55])], [20.5, t => hiss(t)], [24.1, t => horn(t, .3)], [25.9, t => hiss(t)], [26.4, t => pass(t, 3.9, 54, .36, .1, .9, [.8, 1.9, .45])]];
+  function tick() { const ms = clock(); if (ms === null || !want) return; const s = (ms / 1000) % LOOP; if (last >= 0 && (s - last + LOOP) % LOOP < 2) CUES.forEach(([at, f]) => { if ((at - last + LOOP) % LOOP < (s - last + LOOP) % LOOP) f(c.currentTime + .03); }); last = s; }
   // on: from a tap only, as browsers ask. show(false) fades it when the street is out of sight
   async function on() {
     if (!c) { c = new (root.AudioContext || root.webkitAudioContext)(); out = gain(c, 0, c.destination); hush = noise(c, 2); }

@@ -24,8 +24,12 @@ for h in (0, 1):
         if i % 12 == 0: ev.append(pluck(hz([0, 3, 2, 0][i//12])/2, t, .8, 3))
 crowd = load('crowd.mp3', 14, 'highpass=f=170,equalizer=f=1500:t=q:w=.8:g=5,lowpass=f=6500,acompressor=threshold=-34dB:ratio=3:attack=20:release=250')
 street = load('busy-street.mp3', 0, 'highpass=f=110,lowpass=f=7000,acompressor=threshold=-26dB:ratio=3:attack=10:release=250')
-mix = level(crowd, -21) + level(street, -24.5) + bell/abs(bell).max()*.075 + (lambda m: m/abs(m).max()*.032)(lay(ev))
+mix = level(crowd, -21) + level(street, -24.5) + bell/abs(bell).max()*.045 + (lambda m: m/abs(m).max()*.024)(lay(ev))
+# a free recording of the call to prayer, very quiet and far: --adhan FILE.  Whole phrases, never cut short
+if '--adhan' in sys.argv:
+    f = sys.argv[sys.argv.index('--adhan')+1]; raw = subprocess.run(['ffmpeg', '-v', 'error', '-t', '24', '-i', f, '-af', 'highpass=f=220,lowpass=f=2600,aecho=.8:.6:180|320:.3|.18,afade=t=in:d=2,afade=t=out:st=20:d=4', '-ac', '1', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.float32); mix[2*R:2*R+len(a)] += level(a, -33)
 mix = np.tanh(mix*1.25)/1.25; mix *= .8/abs(mix).max(); p = int(PAD*R); mix = np.concatenate([mix[-p:], mix, mix[:p]]).astype(np.float32)
 mp3 = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-b:a', '64k', '-f', 'mp3', '-'], input=mix.tobytes(), capture_output=True, check=True).stdout
-if len(sys.argv) > 2: pathlib.Path(sys.argv[2]).write_bytes(mp3)
+if len(sys.argv) > 2 and sys.argv[2][0] != '-': pathlib.Path(sys.argv[2]).write_bytes(mp3)
 OUT.write_text('/* The street of the home page: people, traffic, a bell, a tune. Made by tools/build_street.py */\nvar STREET="'+base64.b64encode(mp3).decode()+'";\n'); print('mp3 KB', len(mp3)//1024, 'js KB', OUT.stat().st_size//1024, 'rms', np.sqrt((mix**2).mean()))

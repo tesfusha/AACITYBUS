@@ -5,21 +5,20 @@
   const wheel = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="13" fill="#15181C"/><g class="spin"><circle r="7" fill="#C9D1D8"/><path d="M-6 0H6M0-6V6" stroke="#15181C" stroke-width="2"/></g></g>`;
   const glass = '#17222C', shine = (x, y, h) => `<path d="M${x} ${y + h}l${h * .42} ${-h}h${h * .3}l${-h * .42} ${h}z" fill="#fff" opacity=".17"/>`;
   const rider = (x, y, c) => `<path d="M${x - 7} ${y + 13}q0-9 7-9t7 9z" fill="${c}"/><circle cx="${x}" cy="${y}" r="4.4" fill="#6F4A35"/>`;
-  // side views, drawn after the real vehicles. Anbessa: yellow above, red below, long with a bend in the middle.
-  // Sheger: sky blue with one dark band of glass
-  function bus(kind, sign, long) {
-    const A = kind !== 'S', W = long ? 400 : 300, up = A ? '#FFC226' : '#35A9DC', low = A ? '#D4202A' : '#1F8FC4', dark = A ? '#A8121B' : '#14739F', bend = long ? 250 : -1;
-    const id = 'b' + kind + (long ? 'l' : '');
+  // side view of a City Bus. One body, two paints: yellow and red with the old name Anbessa, blue with the old name Sheger. The doors are two leaves that slide apart
+  const DOORS = [90, 206];
+  function bus(kind, sign) {
+    const A = kind !== 'S', W = 300, up = A ? '#FFC226' : '#35A9DC', low = A ? '#D4202A' : '#1F8FC4', dark = A ? '#A8121B' : '#14739F', id = 'b' + kind;
     let h = `<defs><clipPath id="${id}"><path d="M7 88V22Q7 7 22 7H${W - 24}Q${W - 9} 7 ${W - 6} 24L${W - 3} 56V82Q${W - 3} 89 ${W - 10} 89H7Z"/></clipPath></defs><path d="M${W * .06} 97H${W * .97}" stroke="#0B1420" stroke-width="9" stroke-linecap="round" opacity=".2"/>
-      <path d="M46 7v-5h52v5zM${W - 128} 7v-5h48v5z" fill="${A ? '#E3A414' : '#D7ECF7'}"/><g clip-path="url(#${id})">${r(0, 0, W, 100, up)}<path d="M0 60Q${W * .3} 50 ${W * .56} 58T${W} 52V100H0Z" fill="${low}"/>${A ? '' : r(0, 17, W, 38, glass)}${r(0, 82, W, 10, dark)}`;
-    const slots = long ? [[14, 'w'], [52, 'd'], [90, 'w'], [128, 'w'], [166, 'd'], [204, 'w'], [276, 'w'], [314, 'd']] : [[14, 'w'], [52, 'w'], [90, 'd'], [130, 'w'], [168, 'w'], [206, 'd']];
-    slots.forEach(([x, k], i) => { h += k === 'd' ? r(x, 17, 33, 66, glass, 4) + `<path d="M${x + 16.5} 18v64" stroke="${A ? '#FFC226' : '#35A9DC'}" stroke-width="2.4"/>` + shine(x + 3, 30, 42) : r(x, 19, 34, 32, glass, 4) + (i % 2 ? rider(x + 11, 37, '#8FA3B5') : rider(x + 23, 38, '#C98B6A')) + shine(x + 4, 20, 30); });
-    if (long) h += r(bend, 5, 20, 82, '#565E66') + [3, 8, 13, 18].map(d => `<path d="M${bend + d} 7v79" stroke="#3B4249" stroke-width="2"/>`).join('');
-    h += `<path d="M${W - 47} 19H${W - 14}Q${W - 11} 19 ${W - 10} 24L${W - 5} 58H${W - 47}Z" fill="${glass}"/>${rider(W - 32, 38, '#3E7CB1')}${shine(W - 34, 20, 34)}</g>`;
-    if (!A) h += `<path d="M${W * .36} 74l7-7 7 7M${W * .36 + 17} 74l7-7 7 7M${W * .36 + 34} 74l7-7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-    const sw = long ? 104 : 92; h += r(W - 60 - sw, 7.5, sw, 11.5, '#0A0C0E', 2.5) + `<text x="${W - 60 - sw / 2}" y="16.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFB52E" class="sign">${sign}</text>`;
+      <path d="M46 7v-5h52v5zM${W - 128} 7v-5h48v5z" fill="${A ? '#E3A414' : '#D7ECF7'}"/><g clip-path="url(#${id})">${r(0, 0, W, 100, up)}<path d="M0 60Q${W * .3} 50 ${W * .56} 58T${W} 52V100H0Z" fill="${low}"/>${r(0, 17, W, 38, glass)}${r(0, 82, W, 10, dark)}`;
+    [14, 52, 130, 168].forEach((x, i) => { h += r(x, 19, 34, 32, glass, 4) + (i % 2 ? rider(x + 11, 37, '#8FA3B5') : rider(x + 23, 38, '#C98B6A')) + shine(x + 4, 20, 30); });
+    h += `<path d="M${W - 47} 19H${W - 14}Q${W - 11} 19 ${W - 10} 24L${W - 5} 58H${W - 47}Z" fill="${glass}"/>${rider(W - 32, 38, '#3E7CB1')}${shine(W - 34, 20, 34)}`;
+    DOORS.forEach(x => { const leaf = (u, c) => `<g class="${c}">${r(u, 17, 16.5, 66, glass, 2.5)}<path d="M${u + .8} 18v64M${u + 15.7} 18v64" stroke="${up}" stroke-width="1.6"/>${shine(u + 1, 30, 36)}</g>`; h += r(x, 17, 33, 67, '#FFE7A3', 3) + r(x, 70, 33, 14, '#C9A24A') + `<path d="M${x + 16.5} 20v50" stroke="#D9A400" stroke-width="2"/>` + leaf(x, 'dl') + leaf(x + 16.5, 'dr'); });
+    h += '</g>';
+    if (!A) h += `<path d="M20 74l7-7 7 7M37 74l7-7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    h += r(W - 152, 7.5, 92, 11.5, '#0A0C0E', 2.5) + `<text x="${W - 106}" y="16.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFB52E" class="sign">${sign}</text>`;
     h += `<path d="M${W - 8} 22q8 1 8 10v9" fill="none" stroke="#15181C" stroke-width="3" stroke-linecap="round"/>${r(W - 14, 64, 11, 8, '#FFF6CF', 3)}${r(6, 62, 5, 13, '#FF6B3C', 2)}`;
-    return `<g>${h}${(long ? [54, 214, 342] : [62, 236]).map(x => `<path d="M${x - 20} 89a20 20 0 0 1 40 0z" fill="#101418"/>` + wheel(x, 89, 1.06)).join('')}</g>`;
+    return `<g>${h}${[62, 172].map(x => `<path d="M${x - 20} 89a20 20 0 0 1 40 0z" fill="#101418"/>` + wheel(x, 89, 1.06)).join('')}</g>`;
   }
   // the light rail: white, dark glass, a coloured roof line and a sweep along the bottom. Green runs east-west, blue north-south
   function train(c = '#159A5B') {
@@ -78,8 +77,21 @@
   // an electric scooter, headphones on
   const scooter = () => `<g><path d="M-22 -7H20" stroke="#2B3036" stroke-width="5" stroke-linecap="round"/><path d="M22 -8L16 -54M10 -55H21" stroke="#4B4F55" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="19" cy="-44" r="2.6" fill="#FFF6CF"/>${[-24, 24].map(x => `<g transform="translate(${x} -6)"><circle r="6.5" fill="#15181C"/><g class="roll"><path d="M-3.5 0H3.500M0 -3.500V3.5" stroke="#C9D1D8" stroke-width="1.6"/></g></g>`).join('')}
     <g transform="translate(-4 -9)"><path d="M-2 -28L-9 -4" stroke="#33383E" stroke-width="7" stroke-linecap="round"/><path d="M1 -28L5 -15L3 -4" fill="none" stroke="#3F454C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 -4H-5V0H-13ZM0 -4H10V0H0Z" fill="#fff"/><g transform="rotate(5 0 -28)">${torso('#8E6BC4')}<path d="M-8 -52Q-10 -46 -4 -46L2 -53Z" fill="#7453AB"/>${head(2)}<path d="M-1 -72Q-9 -70 -3 -61" fill="none" stroke="#FFC91F" stroke-width="2.6"/><rect x="-5" y="-67" width="6" height="8" rx="3" fill="#FFC91F"/><path d="M1 -48L9 -40L17 -46" fill="none" stroke="#7453AB" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="-47" r="3" fill="${skin[2]}"/></g></g></g>`;
-  // waits at the stop, looks at the phone, taps a foot
-  const waiting = () => `<g transform="translate(-34 0)"><path d="M0 0V-92" stroke="#4B4F55" stroke-width="4"/><rect x="-15" y="-112" width="30" height="30" rx="7" fill="#FFC91F" stroke="#15181C" stroke-width="2.5"/><path d="M-8 -90V-101Q-8 -105 -4 -105H4Q8 -105 8 -101V-90ZM-5.5 -102V-96H5.500V-102Z" fill="#15181C" fill-rule="evenodd"/></g><path d="M-3 -29V-4M4 -29V-4" stroke="#3B5C8C" stroke-width="7" stroke-linecap="round"/><path d="M-5 -2H4" stroke="#15181C" stroke-width="5" stroke-linecap="round"/><g transform="translate(2 -2)"><path d="M0 0H9" class="toe" stroke="#15181C" stroke-width="5" stroke-linecap="round"/></g><rect x="-15" y="-50" width="10" height="19" rx="4" fill="#2E9C5C"/>${torso('#E4572E')}<g class="nod">${head(1)}</g><path d="M0 -47L5 -37L13 -43" fill="none" stroke="#C9461F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="-44" r="3" fill="${skin[1]}"/><rect x="13" y="-53" width="4.5" height="9" rx="1.2" fill="#15181C"/>`;
+  const stopSign = `<path d="M0 0V-92" stroke="#4B4F55" stroke-width="4"/><rect x="-15" y="-112" width="30" height="30" rx="7" fill="#FFC91F" stroke="#15181C" stroke-width="2.5"/><path d="M-8 -90V-101Q-8 -105 -4 -105H4Q8 -105 8 -101V-90ZM-5.5 -102V-96H5.500V-102Z" fill="#15181C" fill-rule="evenodd"/>`;
+  // o: k skin, top, sleeve, leg, leg2, hair, bag, phone, skirt
+  const HAIR = {
+    bun: `<circle cx="-7" cy="-69" r="4.5" fill="#1B1513"/>`, long: `<path d="M-7 -66Q-12 -52 -8 -44L-1 -48L-2 -62Z" fill="#1B1513"/>`,
+    cap: `<path d="M-6.5 -66Q-6 -73 1 -72.500Q8 -72 8 -66H14V-64H-6.500Z" fill="#D4202A"/>`, short: ''
+  };
+  const person = o => `<g>${o.bag ? `<rect x="-16" y="-51" width="10" height="20" rx="4.5" fill="${o.bag}"/>` : ''}${legs(o.leg, o.leg2, o.shoe)}${o.skirt ? `<path d="M-7 -34H8L12 -13H-11Z" fill="${o.skirt}"/>` : ''}${torso(o.top)}${o.hair === 'long' ? HAIR.long : ''}${head(o.k)}${o.hair === 'long' ? '' : HAIR[o.hair || 'short']}${o.phone ? `<path d="M0 -47L5 -37L13 -43" fill="none" stroke="${o.sleeve}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="-44" r="3" fill="${skin[o.k]}"/><rect x="13" y="-53" width="4.5" height="9" rx="1.2" fill="#15181C"/>` : `<path d="M0 -47L3 -30" stroke="${o.sleeve}" stroke-width="5.5" stroke-linecap="round"/><circle cx="3.5" cy="-27" r="3" fill="${skin[o.k]}"/>`}</g>`;
+  const CAST = [
+    ['u1', person({ k: 1, top: '#E4572E', sleeve: '#C9461F', leg: '#3B5C8C', leg2: '#2F4C77', bag: '#2E9C5C', phone: 1 })],
+    ['u2', person({ k: 0, top: '#FFC91F', sleeve: '#D9A400', leg: '#6F4A35', leg2: '#5B3B2A', hair: 'long', skirt: '#23303D' })],
+    ['o1', person({ k: 2, top: '#F4F6F7', sleeve: '#D5DBE0', leg: '#2E3A4A', leg2: '#222C39', shoe: '#7A4A25', bag: '#7A4A25' })],
+    ['o2', person({ k: 1, top: '#D86A9A', sleeve: '#B94F7F', leg: '#33383E', leg2: '#25292E', hair: 'bun' })],
+    ['o3', person({ k: 0, top: '#2E9C5C', sleeve: '#1F7443', leg: '#8A7A5C', leg2: '#756749', hair: 'cap' })],
+    ['o4', person({ k: 2, top: '#2B6CC4', sleeve: '#1D4F96', leg: '#5B86B8', leg2: '#47709F', bag: '#E4572E' })]
+  ];
   function city(sign, other) {
     let far = '', near = '', gums = '', pillars = '', marks = '';
     [[20, 60, 96], [92, 74, 130], [178, 52, 84], [250, 66, 118], [330, 88, 92], [520, 60, 136], [604, 84, 98], [742, 56, 150], [812, 78, 112], [1010, 62, 142], [1086, 92, 104], [1310, 70, 124], [1392, 84, 96], [1494, 90, 140]].forEach((b, i) => { far += block(b[0], b[1], b[2], 'f', i % 2 ? 'band' : 'grid'); });
@@ -100,11 +112,11 @@
       ${pillars}<g class="train t1"><g transform="translate(0 322)">${train()}</g></g><g class="train t2"><g transform="translate(0 322)">${train('#2B6CC4')}</g></g><rect x="0" y="400" width="1600" height="17" class="deck"/><rect x="0" y="397" width="1600" height="4" class="deck2"/>
       <rect x="0" y="470" width="1600" height="14" class="kerb"/><rect x="0" y="484" width="1600" height="76" class="road"/>${marks}
       <g class="flowers">${Array.from({ length: 60 }, (_, i) => `<circle cx="${(i * 97 + 13) % 1600}" cy="${456 + (i * 31) % 13}" r="${3 + i % 2}"/>`).join('')}</g>
-      <g class="taxi"><g transform="translate(0 440)">${taxi()}</g></g><g class="shift"><g class="bus b2"><g transform="translate(835 397) scale(1.22)"><g class="bob">${bus('S', other)}</g></g></g><g class="bus b1"><g transform="translate(765 397) scale(1.22)"><g class="bob">${bus('A', sign, true)}</g></g></g></g>
+      <g class="taxi"><g transform="translate(0 440)">${taxi()}</g></g><g class="shift"><g class="bus b2"><g transform="translate(835 424) scale(1.22)"><g class="bob">${bus('S', other)}</g></g></g><g class="bus b1"><g transform="translate(835 424) scale(1.22)"><g class="bob">${bus('A', sign)}</g></g></g></g>
       <rect x="0" y="552" width="1600" height="6" class="kerb"/><rect x="0" y="558" width="1600" height="40" class="pave"/>${lamps(27, i => `<path d="M${i * 62} 558l-14 40" class="slab"/>`)}
-      <g transform="translate(700 580)">${waiting()}</g><g transform="translate(980 577)"><g class="pw p1">${coffee()}</g></g><g transform="translate(560 588)"><g class="pw p2">${scooter()}</g></g><g transform="translate(1120 584)"><g class="pw p3">${late()}</g></g></svg>`;
+      <g class="shift"><g transform="translate(792 578)">${stopSign}</g>${CAST.map(([c, h]) => `<g class="pax ${c}"><g class="face">${h}</g></g>`).join('')}</g><g transform="translate(980 577)"><g class="pw p1">${coffee()}</g></g><g transform="translate(560 588)"><g class="pw p2">${scooter()}</g></g><g transform="translate(1120 584)"><g class="pw p3">${late()}</g></g></svg>`;
   }
-  const pic = (kind, sign, line) => kind === 'R' ? `<svg viewBox="-2 -14 450 102" aria-hidden="true">${train(line === 'S-N' ? '#2B6CC4' : undefined)}</svg>` : `<svg viewBox="2 0 ${kind === 'A' ? 402 : 302} 106" aria-hidden="true">${bus(kind, sign, kind === 'A')}</svg>`;
+  const pic = (kind, sign, line) => kind === 'R' ? `<svg viewBox="-2 -14 450 102" aria-hidden="true">${train(line === 'S-N' ? '#2B6CC4' : undefined)}</svg>` : `<svg viewBox="2 0 302 106" aria-hidden="true">${bus(kind, sign)}</svg>`;
   // ---- the same vehicles standing at an angle: a side, a front and a roof, each tilted
   function angled(kind, sign, line) {
     const R = kind === 'R', A = kind === 'A', G = kind === 'G', rail = line === 'S-N' ? ['#2B6CC4', '#1D4F96'] : ['#159A5B', '#0E7442'];
@@ -115,8 +127,8 @@
     const roof = (a, b, c, d, f, z = 0) => `<path d="M${[[a, c], [b, c], [b, d], [a, d]].map(([u, v]) => p(u * sx + v * fx, Y0 + th + u * sy + v * fy - z)).join('L')}Z" fill="${f}"/>`;
     const unit = (a, b) => roof(a, b, 22, 70, A ? '#E0A011' : R ? '#C9D2D8' : G ? '#8CCBA6' : '#5DB9E0') + roof(a, b, 22, 70, A ? '#F3B726' : R ? '#E4E9EC' : G ? '#BFE6CF' : '#A9DDF4', 7);
     const n = R ? 7 : 6, ww = (W - 22) / n; let win = '';
-    if (!A) win += r(0, 17, W, R ? 34 : 40, glass);
-    for (let i = 0; i < n; i++) { const door = R ? i === 1 || i === 4 : i === 0 || i === 3, x = 12 + i * ww; win += door ? r(x + 2, 18, ww - 7, 72, glass, 4) + `<path d="M${x + ww / 2 - 1.5} 19v70" stroke="${R ? '#EEF2F4' : C[0]}" stroke-width="2.6"/>` : (A ? r(x, 19, ww - 6, 35, glass, 4) : '') + rider(x + ww / 2 - 3, 38, ['#8FA3B5', '#C98B6A', '#3E7CB1'][i % 3]); win += shine(x + 5, 21, 30); }
+    win += r(0, 17, W, R ? 34 : 40, glass);
+    for (let i = 0; i < n; i++) { const door = R ? i === 1 || i === 4 : i === 0 || i === 3, x = 12 + i * ww; win += door ? r(x + 2, 18, ww - 7, 72, glass, 4) + `<path d="M${x + ww / 2 - 1.5} 19v70" stroke="${R ? '#EEF2F4' : C[0]}" stroke-width="2.6"/>` : rider(x + ww / 2 - 3, 38, ['#8FA3B5', '#C98B6A', '#3E7CB1'][i % 3]); win += shine(x + 5, 21, 30); }
     const tyre = x => `<path d="M${x - 22} ${H - 4}a22 22 0 0 1 44 0z" fill="#101418"/><circle cx="${x}" cy="${H}" r="17" fill="#15181C"/><circle cx="${x}" cy="${H}" r="9" fill="#C9D1D8"/><circle cx="${x}" cy="${H}" r="3.2" fill="#15181C"/>`;
     const low = R ? `<path d="M0 88Q${W * .2} 70 ${W * .45} 84T${W} 72V${H - 4}H0Z" fill="${rail[0]}"/><path d="M0 0H${W}V9H0Z" fill="${rail[0]}"/>` : A ? `<path d="M0 66Q${W * .3} 56 ${W * .6} 64T${W} 56V${H - 4}H0Z" fill="${C[1]}"/>` : `<path d="M0 72Q${W * .4} 64 ${W} 74V${H - 4}H0Z" fill="${C[1]}"/>`;
     const body = `<path d="M0 0H${W - 8}Q${W} 0 ${W} 8V${H - 4}H0Z" fill="${C[0]}"/>${low}${win}${r(0, H - 13, W, 9, R ? '#39434B' : C[5])}${A || R ? '' : G ? `<path d="M${W * .5} 74q-16 2-16 17q16 0 16-17zM${W * .5} 74q16 2 16 17q-16 0-16-17z" fill="#fff"/>` : `<path d="M${W * .24} 86l8-8 8 8M${W * .24 + 19} 86l8-8 8 8M${W * .24 + 38} 86l8-8 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`}${R ? r(W * .52, 0, 13, H - 4, '#4B555D') + [70, W * .42, W - 60].map(x => r(x - 24, H - 8, 48, 12, '#15181C', 4)).join('') : tyre(54) + tyre(W - 50)}`;
