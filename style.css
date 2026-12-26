@@ -33,15 +33,15 @@ nav svg{display:none}
 #lang:hover{background:var(--rule)}
 
 /* home: the city */
-.hero{position:relative;overflow:hidden;background:var(--sky);--sky:#FFC91F;--h1:#F5BC0B;--h2:#E9AE00;--gum:#C99400;--far:#F3BE1C;--w1:#23272C;--w2:#15181C;--w3:#3A3F45;--w4:#FFFFFF;--w5:#F4F5F5;--gl:#D3D6D9;--dk:#4A4F55;--lit:#FFC91F;--park:#D9A200;--road:#23272C;--deck:#F4F5F5;--deck2:#C9CDD1;--jac:#15181C;--leaf:#3A3F45}
-.hero.night{--sky:#15181C;--h1:#1E2227;--h2:#25292F;--gum:#15181C;--far:#2B3036;--w1:#3A3F45;--w2:#464C53;--w3:#33383E;--w4:#565C63;--w5:#4A5057;--gl:#23272C;--dk:#23272C;--park:#1E2227;--road:#0B0D0F;--deck:#565C63;--deck2:#3A3F45;--jac:#0B0D0F;--leaf:#33383E}
+.hero{position:relative;overflow:hidden;background:var(--sky);--sky:#BFE4F4;--h1:#7FB48D;--h2:#4F8F66;--gum:#2F6B4A;--far:#D9E2E2;--w1:#F7F2E8;--w2:#E9B872;--w3:#D98B6A;--w4:#FFFFFF;--w5:#EFE3C8;--gl:#5C87A3;--lit:#7FA8C0;--park:#5FA05A;--road:#4A525A;--deck:#C9CED2;--deck2:#A7AFB5;--jac:#8E6BC4;--leaf:#3E8A50}
+.hero.night{--sky:#142347;--h1:#1D3A55;--h2:#16304A;--gum:#10273C;--far:#243A5C;--w1:#3A4C70;--w2:#4A4668;--w3:#533F5C;--w4:#445878;--w5:#514A66;--gl:#1B2B49;--lit:#FFD877;--park:#17384A;--road:#1D2733;--deck:#55627A;--deck2:#3D4860;--jac:#4C3F80;--leaf:#1F4A52}
 .city{position:absolute;inset:auto 0 0;width:100%;height:100%}
-.hill1{fill:var(--h1)}.hill2{fill:var(--h2)}.gum path{fill:var(--gum)}.trunk{fill:#555657}.gum .trunk{fill:#CECFD0;opacity:.6}.twig{stroke:#555657;fill:none}
-.wf{fill:var(--far)}.w1{fill:var(--w1)}.w2{fill:var(--w2)}.w3{fill:var(--w3)}.w4{fill:var(--w4)}.w5{fill:var(--w5)}.shade{fill:#191A1B;opacity:.11}
+.hill1{fill:var(--h1)}.hill2{fill:var(--h2)}.gum path{fill:var(--gum)}.trunk{fill:#6B4F3A}.gum .trunk{fill:#D8CDB8;opacity:.6}.twig{stroke:#6B4F3A;fill:none}
+.wf{fill:var(--far)}.w1{fill:var(--w1)}.w2{fill:var(--w2)}.w3{fill:var(--w3)}.w4{fill:var(--w4)}.w5{fill:var(--w5)}.shade{fill:#0B1C33;opacity:.11}
 .g{fill:var(--gl)}.g.lit{fill:var(--lit)}.far .g{opacity:.32}.night .far .g.lit{opacity:.8}
-.mast,.cross{stroke:var(--deck2);stroke-width:4;fill:none}.dome{fill:#15181C}.cross{stroke:#15181C;stroke-width:3}
-.park{fill:var(--park)}.jac{fill:var(--jac)}.leaf{fill:var(--leaf)}.deck{fill:var(--deck)}.deck2{fill:var(--deck2)}.kerb{fill:#D8D9DA}.night .kerb{fill:#646566}.road{fill:var(--road)}
-.sun{fill:#fff}.night .sun{fill:#FFC91F}.stars{fill:#fff;opacity:0}.night .stars{opacity:.8}.cloud{fill:#fff;opacity:.85}.night .cloud{opacity:.08}.flowers{fill:#fff;opacity:.8}
+.mast,.cross{stroke:var(--deck2);stroke-width:4;fill:none}.dome{fill:#D9A72E}.cross{stroke:#D9A72E;stroke-width:3}
+.park{fill:var(--park)}.jac{fill:var(--jac)}.leaf{fill:var(--leaf)}.deck{fill:var(--deck)}.deck2{fill:var(--deck2)}.kerb{fill:#D5D9DC}.night .kerb{fill:#5A6577}.road{fill:var(--road)}
+.sun{fill:#FFD35C}.night .sun{fill:#F4EFDC}.stars{fill:#fff;opacity:0}.night .stars{opacity:.8}.cloud{fill:#fff;opacity:.85}.night .cloud{opacity:.08}.flowers{fill:#FFD12E}
 .sign{font-family:"Noto Ethiopic",sans-serif}
 @keyframes arrive{from{transform:translateX(-1500px)}}
 .hero>.wrap{position:relative;padding-block:44px 210px;min-height:min(790px,calc(100dvh - 64px))}
@@ -496,8 +496,6 @@ body:not(.split) #map{display:none}
 @media(max-width:899px){.plan .field input,.ask .field input,.set .field input,.field input:placeholder-shown:not(:focus)+label{font-size:16px}}
 
 /* two colours: yellow and black. The three companies differ by filling, not by hue: Anbessa yellow, Sheger black, light rail white with a black edge */
-.h1,.h2,.h3{fill:var(--dk)}.h4,.h5{fill:var(--gl)}.hf{fill:#D9A200}.night .hf{fill:#1E2227}.g.lit{fill:var(--lit)}.h4.lit,.h5.lit{fill:#23272C}.night .g.lit{fill:#FFC91F}
-.say{color:var(--ink)}
 .plate.S{background:var(--ink);color:#fff}.plate.R{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}
 .track .plate.R{box-shadow:inset 0 0 0 2.5px var(--ink),0 0 0 3px #fff}
 .track .c-R:before{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
@@ -523,3 +521,8 @@ body:not(.split) #map{display:none}
 .nums .plate{box-shadow:inset 0 0 0 0 transparent}
 @media(max-width:899px){#nav a:hover{background:none}#nav a.on{color:var(--ink)}#nav a.on svg{background:var(--yellow)}}
 .pin-start.up span,.pin-end.up span{left:50%;right:auto;top:auto;bottom:calc(100% + 8px);transform:translateX(-50%)}.pin-start.down span,.pin-end.down span{left:50%;right:auto;top:calc(100% + 8px);transform:translateX(-50%)}
+
+/* the pictures (city, buses, train) keep their true colours; everything you press or read is yellow and black */
+.ridecard,.ridecard.r-S,.ridecard.r-R{--p:#EEF1F3}.ridecard.r-A{--p:#fff}
+.o-A{background:#FFEFB8}.o-S{background:#DDE3E8}.o-R{background:#E9EDEF}
+.crossing button:not([aria-pressed=true]) svg{fill:var(--ink)}.crossing button[aria-pressed=true] svg{fill:var(--yellow);stroke:none;filter:drop-shadow(0 0 1.5px #15181C) drop-shadow(0 0 1px #15181C)}
