@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const X = makeSearch(BUS), P = X.P, S = X.S, L = X.L;
+  const X = makeSearch(BUS, typeof PATHS === 'undefined' ? null : PATHS), P = X.P, S = X.S, L = X.L;
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const T = {
@@ -13,7 +13,7 @@
       tryH: 'እነዚህን ጉዞዎች ሞክር', ownH: 'በምን ትሄዳለህ?', ownA: 'ቀይና ቢጫ። ከተማዋን ለረጅም ዓመታት ያገለገለው አውቶቡስ።', ownS: 'ሰማያዊ። በዋና ዋና መንገዶችና ወደ አዳዲስ ሰፈሮች።', ownR: 'ሁለት መስመር፦ ከአያት ጦር ኃይሎች፣ ከቃሊቲ አትክልት ተራ።', see: n => `${n} መስመሮችን እይ`,
       askH: 'በራስህ አነጋገር ጠይቅ', askP: 'የመስመር ቁጥር፣ የቦታ ስም ወይም ሙሉ ጉዞ ጻፍ። መልሱ ከመስመሮቹ ዝርዝር ነው የሚመጣው።', askIn: 'ለምሳሌ፦ ከመገናኛ ወደ ፒያሳ', send: 'ጠይቅ', faqH: 'ብዙ ጊዜ የሚጠየቁ',
       ex: ['ከመገናኛ ወደ ፒያሳ', '78 ቁጥር', 'ወደ ቦሌ የሚሄድ'], a0: 'ሰላም! የመስመር ቁጥር፣ የቦታ ስም ወይም "ከ… ወደ…" ብለህ ጻፍልኝ።', aLine: n => n > 1 ? `በዚህ ቁጥር ${n} መስመሮች አሉ፦` : 'ይኸውና መስመሩ፦', aPlace: (p, n) => `በ${p} ${n} መስመሮች ያልፋሉ፦`, aTrip: (a, b) => `ከ${a} ወደ ${b}፦`, aNone: 'ይህን አላገኘሁትም። የመስመር ቁጥር ወይም የሰፈር ስም ብቻ ጽፈህ ሞክር።', open: 'ሙሉውን እይ',
-      faq: [['ያለ ኢንተርኔት ይሠራል?', 'አዎ። አንድ ጊዜ በኢንተርኔት ከከፈትከው በኋላ ስልክህ ላይ ይቀመጣል።'], ['አውቶቡሱ መቼ እንደሚመጣ ይነግረኛል?', 'አይ። የትኛውን መስመር እንደምትይዝና የት እንደምትወርድ ብቻ ነው የሚነግርህ። የመድረሻ ሰዓት የሚያሳይ መረጃ የለንም።'], ['መስመሩ ተቀይሮ ከሆነስ?', 'ሊሆን ይችላል። ከመሳፈርህ በፊት ሾፌሩን ጠይቅ።'], ['ስሜንና ቦታዎቼን ማን ያያል?', 'አንተ ብቻ። ስምህ፣ ቤትህ፣ ሥራህና ጉዞዎችህ ከስልክህ አይወጡም።'], ['እንዴት ነው የምጠቀመው?', 'ከየት ወዴት እንደምትሄድ ጻፍ። ቁጥሩን፣ የምትቀይርበትንና የምትወርድበትን ታያለህ።']],
+      faq: [['ያለ ኢንተርኔት ይሠራል?', 'አዎ። አንድ ጊዜ በኢንተርኔት ከከፈትከው በኋላ ስልክህ ላይ ይቀመጣል።'], ['አውቶቡሱ መቼ እንደሚመጣ ይነግረኛል?', 'አይ። የትኛውን መስመር እንደምትይዝና የት እንደምትወርድ ብቻ ነው የሚነግርህ። የመድረሻ ሰዓት የሚያሳይ መረጃ የለንም።'], ['መስመሩ ተቀይሮ ከሆነስ?', 'ሊሆን ይችላል። ከመሳፈርህ በፊት ሾፌሩን ጠይቅ።'], ['ስሜንና ቦታዎቼን ማን ያያል?', 'አንተ ብቻ። ስምህ፣ ቤትህ፣ ሥራህና ጉዞዎችህ ከስልክህ አይወጡም።' + ((window.MAPS || {}).key ? ' ካርታው ግን ከGoogle ነው፤ የምታየውን የካርታ ክፍል ያውቃል።' : '')], ['እንዴት ነው የምጠቀመው?', 'ከየት ወዴት እንደምትሄድ ጻፍ። ቁጥሩን፣ የምትቀይርበትንና የምትወርድበትን ታያለህ።']],
       meH: 'የኔ ገጽ', meP: 'ቤትህንና ሥራ ቦታህን አንዴ አስቀምጥ፣ ከዚያ በአንድ ንክኪ መንገዱን ታያለህ።', name: 'ስም (ግዴታ አይደለም)', favH: 'ያስቀመጥካቸው መስመሮች', favNone: 'መስመር ስትከፍት ኮከቡን ንካ፣ እዚህ ይቀመጣል።', recNone: 'የፈለግካቸው ጉዞዎች እዚህ ይቀመጣሉ።', clear: 'ሁሉንም ሰርዝ', fav: 'አስቀምጥ', faved: 'ተቀምጧል', goWork: 'ከቤት ወደ ሥራ', goHome: 'ከሥራ ወደ ቤት', footP: 'የአዲስ አበባን አውቶቡስና ቀላል ባቡር መስመሮች በአማርኛና በእንግሊዝኛ።', unoff: 'ይህ የአንበሳ፣ የሸገር ወይም የቀላል ባቡር ይፋዊ አፕ አይደለም።', other: 'English', ask: 'የትኛው አውቶቡስ ይወስደኛል?',
       from: 'ከየት?', to: 'ወዴት?', here: 'ካለሁበት ጀምር', swap: 'ቦታ ቀያይር', none: 'በዚህ ስም ቦታ አላገኘሁም። አቅራቢያ ያለ ሰፈር ሞክር።',
       near: n => n + ' አካባቢ', stopNear: n => n + ' አካባቢ ያለ ፌርማታ', nLines: n => n + ' መስመሮች',
@@ -23,7 +23,7 @@
       any: 'ከእነዚህ በማንኛውም መሄድ ትችላለህ፦', towards: n => 'ወደ ' + n, more: n => n + ' ተጨማሪ መስመሮች', less: 'ቀንስ', rideN: n => n === 1 ? 'በሚቀጥለው ፌርማታ ውረድ' : `በ${n}ኛው ፌርማታ ውረድ`, showStops: 'በመንገድ ያሉ ፌርማታዎች', hideStops: 'ፌርማታዎቹን ደብቅ',
       walk: (m, n) => n ? `ወደ ${n} ${m} ያህል በእግር` : `${m} ያህል በእግር`, changeHere: 'እዚህ ቀይር', arrive: 'ደርሰሃል',
       mine: 'የቅርብ ጉዞዎች', remove: 'አስወግድ', note: `<p>መስመር ሊቀየር ይችላል፤ ከመሳፈርህ በፊት ሾፌሩን ጠይቅ።</p>`,
-      private: 'የምትፈልጋቸው ቦታዎች ከስልክህ አይወጡም።', findLine: 'ቁጥር ወይም ቦታ', all: 'ሁሉም', A: 'አንበሳ', Sx: 'ሸገር', R: 'ቀላል ባቡር', noLine: 'በዚህ ቁጥር ወይም ቦታ መስመር የለም።', stopsN: n => n + ' ፌርማታ',
+      private: 'የምትጽፋቸው ቦታዎች ከስልክህ አይወጡም።', byGoogle: 'ካርታው የሚመጣው ከGoogle ነው፤ የምታየውን የካርታ ክፍል Google ያውቃል።', terms: 'የGoogle ካርታ ውሎች', priv: 'የGoogle ግላዊነት', findLine: 'ቁጥር ወይም ቦታ', all: 'ሁሉም', A: 'አንበሳ', Sx: 'ሸገር', R: 'ቀላል ባቡር', noLine: 'በዚህ ቁጥር ወይም ቦታ መስመር የለም።', stopsN: n => n + ' ፌርማታ',
       back: 'ወደ መስመሮች', fromHere: 'ከዚህ ተነሳ', toHere: 'ወደዚህ ሂድ', stopsAt: 'እዚህ የሚቆሙ መስመሮች', m: 'ሜትር', km: 'ኪ.ሜ', ew: 'ባቡር', sn: 'ባቡር', atP: n => n + ' ላይ መቀየር'
     },
     en: {
@@ -35,7 +35,7 @@
       tryH: 'Try one of these trips', ownH: 'What will you ride?', ownA: 'Red and yellow. The bus that has carried the city for generations.', ownS: 'Blue. On the main roads and out to the new neighbourhoods.', ownR: 'Two lines: Ayat to Tor Hailoch, and Kality to Atikilt Tera.', see: n => `See ${n} lines`,
       askH: 'Ask in your own words', askP: 'Type a line number, a place or a whole trip. The answer comes from the list of lines.', askIn: 'For example: from Megenagna to Piassa', send: 'Ask', faqH: 'Common questions',
       ex: ['From Megenagna to Piassa', 'Line 78', 'Which bus goes to Bole?'], a0: 'Hello! Type a line number, a place, or “from … to …”.', aLine: n => n > 1 ? `${n} lines have this number:` : 'Here is the line:', aPlace: (p, n) => `${n} ${n === 1 ? 'line stops' : 'lines stop'} at ${p}:`, aTrip: (a, b) => `From ${a} to ${b}:`, aNone: 'That is not in the list. Try only a line number or a neighbourhood.', open: 'See it all',
-      faq: [['Does it work without internet?', 'Yes. Open it once with internet and it stays on your phone.'], ['Does it tell me when the bus will come?', 'No. It tells you which line to take and where to get off. There is no arrival data to show.'], ['What if a line has changed?', 'That can happen. Ask the driver before you get on.'], ['Who sees my name and places?', 'Only you. Your name, home, work and trips never leave your phone.'], ['How do I use it?', 'Type where you are and where you are going. You see the line number, where to change and where to get off.']],
+      faq: [['Does it work without internet?', 'Yes. Open it once with internet and it stays on your phone.'], ['Does it tell me when the bus will come?', 'No. It tells you which line to take and where to get off. There is no arrival data to show.'], ['What if a line has changed?', 'That can happen. Ask the driver before you get on.'], ['Who sees my name and places?', 'Only you. Your name, home, work and trips never leave your phone.' + ((window.MAPS || {}).key ? ' The map comes from Google, which can tell what part of it you look at.' : '')], ['How do I use it?', 'Type where you are and where you are going. You see the line number, where to change and where to get off.']],
       meH: 'My page', meP: 'Save your home and work once, then see the way with one tap.', name: 'Name (optional)', favH: 'Saved lines', favNone: 'Open a line and tap the star to keep it here.', recNone: 'Trips you look up are kept here.', clear: 'Clear all', fav: 'Save', faved: 'Saved', goWork: 'Home to work', goHome: 'Work to home', footP: 'The bus and light rail lines of Addis Ababa, in Amharic and English.', unoff: 'This is not the official app of Anbessa, Sheger or the light rail.', other: 'አማርኛ', ask: 'Which bus gets me there?',
       from: 'From', to: 'To', here: 'Start from where I am', swap: 'Swap places', none: 'No place with that name. Try a neighbourhood close by.',
       near: n => 'near ' + n, stopNear: n => 'Stop near ' + n, nLines: n => n + (n === 1 ? ' line' : ' lines'),
@@ -45,7 +45,7 @@
       any: 'Take any of these:', towards: n => 'towards ' + n, more: n => n + (n === 1 ? ' more line' : ' more lines'), less: 'Show fewer', rideN: n => n === 1 ? 'Get off at the next stop' : `Get off at stop ${n}`, showStops: 'Show stops on the way', hideStops: 'Hide stops',
       walk: (m, n) => n ? `Walk about ${m} to ${n}` : `Walk about ${m}`, changeHere: 'Change here', arrive: 'You are there',
       mine: 'Recent trips', remove: 'Remove', note: `<p>Lines can change, so ask the driver before you get on.</p>`,
-      private: 'The places you search for never leave your phone.', findLine: 'Number or place', all: 'All', A: 'Anbessa', Sx: 'Sheger', R: 'Light rail', noLine: 'No line with that number or place.', stopsN: n => n + ' stops',
+      private: 'What you type stays on your phone.', byGoogle: 'The map comes from Google, which can tell what part of it you look at.', terms: 'Google Maps terms', priv: 'Google privacy policy', findLine: 'Number or place', all: 'All', A: 'Anbessa', Sx: 'Sheger', R: 'Light rail', noLine: 'No line with that number or place.', stopsN: n => n + ' stops',
       back: 'All lines', fromHere: 'Start here', toHere: 'Go here', stopsAt: 'Lines that stop here', m: 'm', km: 'km', ew: 'E–W', sn: 'S–N', atP: n => 'Change at ' + n
     }
   };
@@ -71,7 +71,7 @@
   };
   // the licence of the map data asks for this credit, so it stays: small, in the corner of the map and in the footer
   const credit = '<a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
-  const note = () => `<div class="note">${t.note}<p>${t.private}</p></div>`;
+  const note = () => `<div class="note">${t.note}<p>${t.private}${(window.MAPS || {}).key ? ` ${t.byGoogle} <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener">${t.terms}</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">${t.priv}</a>` : ''}</p></div>`;
 
   // ---------------------------------------------------------------- trip page
   function tripPage() {
@@ -84,6 +84,7 @@
     seat(); results();
   }
   // on a phone the map sits inside the page, on a wide screen beside it
+  const road = st => { const o = []; for (let i = 1; i < st.length; i++) o.push(...X.way(st[i - 1], st[i])); return o; };
   const wide = matchMedia('(min-width:900px)'), mapBox = $('#map');
   function seat() { const s = $('#slot'); if (wide.matches || !s) $('main').append(mapBox); else s.append(mapBox); }
   wide.onchange = () => { seat(); dispatchEvent(new Event('resize')); };
@@ -276,7 +277,7 @@
     const box = $('#netmap'), narrow = innerWidth < 700, KX = Math.cos(9 * Math.PI / 180), xy = s => [(S[s][1] - 38.76) * KX * 1000, (9.0 - S[s][0]) * 1000];
     const v = narrow ? [-78, -78, 172, 215] : [-104, -78, 236, 215], done = {};
     let g = '';
-    ['A', 'S', 'R'].forEach(k => { let d = ''; const seen = new Set(); L.filter(l => l[1] === k).forEach(l => l[2].forEach(x => { for (let i = 1; i < x.length; i++) { const id = [Math.min(x[i], x[i - 1]), Math.max(x[i], x[i - 1])].join(); if (seen.has(id)) continue; seen.add(id); d += `M${xy(x[i - 1]).map(q => q.toFixed(1))}L${xy(x[i]).map(q => q.toFixed(1))}`; } })); g += `<path class="nk-${k}" d="${d}"/>`; });
+    ['A', 'S', 'R'].forEach(k => { let d = ''; const seen = new Set(); L.filter(l => l[1] === k).forEach(l => l[2].forEach(x => { for (let i = 1; i < x.length; i++) { const id = [Math.min(x[i], x[i - 1]), Math.max(x[i], x[i - 1])].join(); if (seen.has(id)) continue; seen.add(id); d += 'M' + X.way(x[i - 1], x[i]).map(p => [(p[1] - 38.76) * KX * 1000, (9.0 - p[0]) * 1000].map(q => q.toFixed(1))).join('L'); } })); g += `<path class="nk-${k}" d="${d}"/>`; });
     const used = new Set(); S.forEach((s, i) => { used.add(i); }); let dots = ''; used.forEach(i => { const p = xy(i); if (p[0] > v[0] && p[0] < v[0] + v[2] && p[1] > v[1] && p[1] < v[1] + v[3]) dots += `M${p[0].toFixed(1)} ${p[1].toFixed(1)}h.01`; });
     const taken = [], names = P.map((p, i) => i).filter(i => P[i][1] && P[i][3] >= 9).sort((a, b) => (HUBS.includes(b) - HUBS.includes(a)) || P[b][3] - P[a][3]).map(i => { const q = X.stopsOf[i].map(xy), x = q.reduce((a, p) => a + p[0], 0) / q.length, y = q.reduce((a, p) => a + p[1], 0) / q.length, px = (x - v[0]) / v[2] * 100, py = (y - v[1]) / v[3] * 100, w = (name(i).length * (lang === 'am' ? .8 : .56) + 1.5) * (narrow ? 3.7 : 1.9), hh = narrow ? 7 : 5; if (px < w / 2 || px > 100 - w / 2 || py < 3 || py > 96 || taken.some(o => Math.abs(o[0] - px) < (o[2] + w) / 2 && Math.abs(o[1] - py) < hh)) return ''; taken.push([px, py, w]); return `<a href="#/place/${idOf(i)}" class="${HUBS.includes(i) ? 'hub' : ''}" style="left:${px}%;top:${py}%">${esc(name(i))}</a>`; }).join('');
     box.style.aspectRatio = v[2] + '/' + v[3];
@@ -331,10 +332,11 @@
   }
 
   // ---------------------------------------------------------------- the map: the city drawn only from its bus lines
-  const Map = (function () {
+  const Drawn = (function () {
     const box = mapBox, KX = Math.cos(9 * Math.PI / 180), xy = s => [(S[s][1] - 38.76) * KX * 1000, (9.0 - S[s][0]) * 1000];
+    const street = st => road(st).map(p => [(p[1] - 38.76) * KX * 1000, (9.0 - p[0]) * 1000]);
     const seen = new Set(); let net = '';
-    L.forEach(l => l[2].forEach(d => { for (let i = 1; i < d.length; i++) { const k = d[i - 1] < d[i] ? d[i - 1] + '_' + d[i] : d[i] + '_' + d[i - 1]; if (!seen.has(k)) { seen.add(k); const a = xy(d[i - 1]), b = xy(d[i]); net += `M${a.map(v => v.toFixed(1))}L${b.map(v => v.toFixed(1))}`; } } }));
+    L.forEach(l => l[2].forEach(d => { for (let i = 1; i < d.length; i++) { const k = d[i - 1] < d[i] ? d[i - 1] + '_' + d[i] : d[i] + '_' + d[i - 1]; if (!seen.has(k)) { seen.add(k); net += 'M' + street([d[i - 1], d[i]]).map(p => p.map(v => v.toFixed(1))).join('L'); } } }));
     box.innerHTML = `<svg><g><path class="net" d="${net}"/></g><g class="over"></g></svg><div class="names"></div>${credit}`;
     const g = $('g', box), over = $('.over', box), names = $('.names', box);
     const hubs = P.map((p, i) => i).filter(i => P[i][1] && P[i][3] >= 10).sort((a, b) => P[b][3] - P[a][3]);
@@ -383,7 +385,7 @@
         move([-72, -62, 118, 96].map((v, i) => i === 0 ? -95 : i === 1 ? -75 : i === 2 ? 215 : 190));
       },
       trip(f) {
-        const parts = f.legs.map(l => l.walk ? { w: [xy(l.from), xy(l.to)] } : { p: X.dirs[l.options[0].d].stops.slice(l.options[0].on, l.options[0].off + 1).map(xy), c: COL[L[l.options[0].line][1]], a: l.options[0] });
+        const parts = f.legs.map(l => l.walk ? { w: [xy(l.from), xy(l.to)] } : { p: street(X.dirs[l.options[0].d].stops.slice(l.options[0].on, l.options[0].off + 1)), c: COL[L[l.options[0].line][1]], a: l.options[0] });
         const rides = parts.filter(q => q.p), pts = parts.flatMap(q => q.p || q.w), marks = [];
         const first = f.legs[0], end = f.legs[f.legs.length - 1];
         marks.push([xy(first.from), name(from)]); rides.slice(1).forEach((r, i) => marks.push([r.p[0], name(f.at[i])])); marks.push([xy(end.to), name(to)]);
@@ -395,16 +397,42 @@
         move(fit(pts));
       },
       line(l, stops) {
-        const pts = stops.map(xy), n = pts.length;
-        paint = (px, w, h) => { const q = pts.map(px); over.innerHTML = path(q, COL[l[1]]) + q.slice(1, -1).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#fff" stroke="#1B1F24" stroke-width="2"/>`).join('') + ring(q[0]) + ring(q[n - 1], true); tags([[q[0], spot(stops[0])], [q[n - 1], spot(stops[n - 1])]], w, h); };
-        move(fit(pts));
+        const pts = stops.map(xy), n = pts.length, line = street(stops);
+        paint = (px, w, h) => { const q = pts.map(px); over.innerHTML = path(line.map(px), COL[l[1]]) + q.slice(1, -1).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#fff" stroke="#1B1F24" stroke-width="2"/>`).join('') + ring(q[0]) + ring(q[n - 1], true); tags([[q[0], spot(stops[0])], [q[n - 1], spot(stops[n - 1])]], w, h); };
+        move(fit(line));
       },
       place(i) {
-        const c = mid(i), ls = [...at[i]].map(k => [L[k][2][0].map(xy), COL[L[k][1]]]);
+        const c = mid(i), ls = [...at[i]].map(k => [street(L[k][2][0]), COL[L[k][1]]]);
         paint = (px, w, h) => { over.innerHTML = ls.map(q => `<path class="way" d="M${q[0].map(px).join('L')}" stroke="${q[1]}" stroke-width="3"/>`).join('') + ring(px(c), true); tags([[px(c), name(i)]], w, h); };
         move([c[0] - 60, c[1] - 50, 120, 100]);
       }
     };
+  })();
+
+  // Google's map when there is a key and internet; otherwise the drawn one, so the pages always have a map
+  const COLOR = { A: '#FFC629', S: '#0D77AB', R: '#148350' }, spotAt = s => [S[s][0], S[s][1]];
+  const Map = (function () {
+    let G = null, asked = false, last = null;
+    const onGoogle = {
+      city(start) {
+        const hubs = P.map((p, i) => i).filter(i => P[i][1] && P[i][3] >= 9 && P[i][0] !== 'Menaheria'), mid = i => { const s = X.stopsOf[i]; return [0, 1].map(k => s.reduce((a, x) => a + S[x][k], 0) / s.length); };
+        hubs.forEach(i => G.mark(mid(i), i === start ? 'end' : 'hub', name(i), () => { if (from === null || to !== null) { from = i; to = null; } else to = i; said = ''; go(); }, 100 + P[i][3] + (HUBS.includes(i) ? 100 : 0)));
+        if (start !== null && start !== undefined && !hubs.includes(start)) G.mark(mid(start), 'end', name(start)); G.fit([[9.07, 38.67], [8.91, 38.87]]);
+      },
+      trip(f) {
+        let all = []; const rides = f.legs.filter(l => !l.walk);
+        f.legs.forEach(l => { if (l.walk) { const w = [spotAt(l.from), spotAt(l.to)]; G.walk(w); all.push(...w); return; } const o = l.options[0], st = X.dirs[o.d].stops.slice(o.on, o.off + 1), w = road(st); G.way(w, COLOR[L[o.line][1]]); st.slice(1, -1).forEach(s => G.mark(spotAt(s), 'stop', spot(s))); all.push(...w); });
+        G.mark(spotAt(f.legs[0].from), 'start', name(from)); rides.slice(1).forEach((l, i) => G.mark(spotAt(l.from), 'start', name(f.at[i]))); G.mark(spotAt(f.legs[f.legs.length - 1].to), 'end', name(to)); G.fit(all);
+      },
+      line(l, st) { const w = road(st), n = st.length; G.way(w, COLOR[l[1]]); st.slice(1, -1).forEach(s => G.mark(spotAt(s), 'stop', spot(s), () => { location.hash = '#/place/' + idOf(S[s][2]); })); G.mark(spotAt(st[0]), 'start', spot(st[0])); G.mark(spotAt(st[n - 1]), 'end', spot(st[n - 1])); G.fit(w); },
+      place(i) { [...at[i]].forEach(k => G.thin(road(L[k][2][0]), COLOR[L[k][1]])); const s = X.stopsOf[i]; s.forEach(x => G.mark(spotAt(x), 'stop', name(i))); G.mark(spotAt(s[0]), 'end', name(i)); const c = spotAt(s[0]); G.fit([[c[0] + .02, c[1] - .02], [c[0] - .02, c[1] + .02]]); }
+    };
+    const show = () => { if (!last) return; if (G) { G.clear(); onGoogle[last[0]](...last[1]); } else Drawn[last[0]](...last[1]); };
+    const call = k => (...a) => {
+      last = [k, a]; show();
+      if (!asked) { asked = true; googleMap(mapBox, lang, !wide.matches, g => { G = g; mapBox.classList.add('google'); mapBox.removeAttribute('aria-hidden'); show(); }, () => { G = null; mapBox.classList.remove('google'); const e = $('.gmap', mapBox); if (e) e.remove(); show(); }); }
+    };
+    return { city: call('city'), trip: call('trip'), line: call('line'), place: call('place') };
   })();
 
   // ---------------------------------------------------------------- pages

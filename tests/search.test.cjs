@@ -1,5 +1,5 @@
 // node tests/search.test.cjs
-const assert = require('assert'), B = require('../data.js'), X = require('../search.js')(B);
+const assert = require('assert'), B = require('../data.js'), X = require('../search.js')(B, require('../paths.js'));
 const at = n => { const r = X.findPlaces(n, 1)[0]; assert(r !== undefined, 'not found: ' + n); return r; }, nm = i => B.places[i][0];
 const same = { '4 Kilo': ['arat kilo', '4 kilo', 'አራት ኪሎ'], 'Tor Hailoch': ['torhayloch', 'Tor Hayloch', 'ጦር ሃይሎች', 'ጦር ኃይሎች'], 'Jemo 1': ['jemmo 1', 'ጀሞ 1'], 'Kality': ['kaliti', 'ቃሊቲ'],
   'Megenagna': ['megenagna', 'megenaga', 'መገናኛ'], 'Shiro Meda': ['shero meda', 'shiromeda', 'ሽሮ ሜዳ'], 'Autobis Tera': ['autobus tera', 'አውቶቡስ ተራ'], 'Coca Cola': ['cocacola', 'coka kola'], 'Piassa': ['piasa', 'piazza', 'ፒያሳ'], 'Mexico': ['mexico', 'ሜክሲኮ'], 'Bole': ['bole', 'ቦሌ'] };

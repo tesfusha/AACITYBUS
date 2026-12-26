@@ -1,7 +1,7 @@
 /* Finding places and trips. No page code here, so it can be tested on its own. */
 (function (root, make) {
   if (typeof module !== 'undefined') module.exports = make; else root.makeSearch = make;
-})(this, function (B) {
+})(this, function (B, PATHS) {
   'use strict';
   const P = B.places, S = B.stops, L = B.lines;
   const WALK = 0.45;                       // longest walk between two stops, km
@@ -12,11 +12,23 @@
   const stopsOf = P.map(() => []);
   S.forEach((s, i) => stopsOf[s[2]].push(i));
 
+  // the street from one stop to the next; a straight line where it is not known
+  const known = {};
+  function way(a, b) {
+    const k = a + '_' + b; if (known[k]) return known[k];
+    const e = PATHS && PATHS[k], out = [[S[a][0], S[a][1]]];
+    if (e) { let i = 0, la = 0, lo = 0; const next = () => { let v = 0, sh = 0, c; do { c = e.charCodeAt(i++) - 63; v |= (c & 31) << sh; sh += 5; } while (c >= 32); return v & 1 ? ~(v >> 1) : v >> 1; }; while (i < e.length) { la += next(); lo += next(); out.push([la / 1e5, lo / 1e5]); } }
+    out.push([S[b][0], S[b][1]]);
+    return (known[k] = out);
+  }
+  const lengths = {};
+  const length = (a, b) => lengths[a + '_' + b] ??= (w => { let d = 0; for (let i = 1; i < w.length; i++) d += km(w[i - 1], w[i]); return d; })(way(a, b));
+
   // every line in one direction: stops, and distance from its first stop
   const dirs = [];
   L.forEach((l, li) => l[2].forEach((stops, di) => {
     const at = [0];
-    for (let i = 1; i < stops.length; i++) at.push(at[i - 1] + km(S[stops[i - 1]], S[stops[i]]));
+    for (let i = 1; i < stops.length; i++) at.push(at[i - 1] + length(stops[i - 1], stops[i]));
     dirs.push({ line: li, dir: di, stops, at });
   }));
   const dirsAt = S.map(() => []);
@@ -162,5 +174,5 @@
     if (direct && !out.includes(direct)) out[out.length - 1] = direct;
     return out;
   }
-  return { P, S, L, dirs, stopsOf, km, fold, bones, findPlaces, nearestPlace, trips, linesFor };
+  return { way, P, S, L, dirs, stopsOf, km, fold, bones, findPlaces, nearestPlace, trips, linesFor };
 });

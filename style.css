@@ -241,9 +241,9 @@ h2{font-size:19px}
 #map .net{fill:none;stroke:#B4C0CA;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 #map .way{fill:none;stroke-linejoin:round;stroke-linecap:round}
 #map .foot{stroke:var(--ink);stroke-width:4;stroke-dasharray:0 8;stroke-linecap:round}
-#map button,#map .tag{position:absolute;white-space:nowrap;font-size:13.5px;font-weight:600;line-height:1.2}
-#map button{transform:translate(-50%,-50%);padding:9px 6px;color:#33404B;text-shadow:0 0 3px #DFE6EB,0 0 3px #DFE6EB,0 0 3px #DFE6EB,0 0 3px #DFE6EB}
-#map button:hover{color:var(--red)}
+#map .names button,#map .tag{position:absolute;white-space:nowrap;font-size:13.5px;font-weight:600;line-height:1.2}
+#map .names button{transform:translate(-50%,-50%);padding:9px 6px;color:#33404B;text-shadow:0 0 3px #DFE6EB,0 0 3px #DFE6EB,0 0 3px #DFE6EB,0 0 3px #DFE6EB}
+#map .names button:hover{color:var(--red)}
 #map .tag{background:var(--ink);color:#fff;padding:5px 8px;border-radius:3px;font-size:14px}
 
 .plan .fields:before,.plan .field:before{background-color:var(--red);border-color:var(--red)}.plan .from:before{background:#fff}
@@ -261,7 +261,7 @@ h2{font-size:19px}
   #map{position:sticky;top:64px;height:calc(100dvh - 64px)}
   .split #view{min-height:calc(100dvh - 64px)}
   .ask,.pad{padding-left:24px;padding-right:24px}.line-top{padding-left:24px;padding-right:24px}.line-top .ride{margin-inline:-24px;padding-inline:24px}.star{right:24px}
-  #map button,#map .tag{font-size:15px}
+  #map .names button,#map .tag{font-size:15px}
 }
 body:not(.split) #map{display:none}
 #map .credit,#netmap .credit{position:absolute;right:0;bottom:0;z-index:2;padding:3px 7px;background:rgba(255,255,255,.8);font-size:11.5px;line-height:1.4;color:#33404B}
@@ -412,3 +412,16 @@ body:not(.split) #map{display:none}
 @keyframes back{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.b2,.t2{display:none}.t1{transform:translateX(620px)}}
 @media(max-width:600px){.say p{display:none}.plan{margin-top:14px}}
+
+/* Google's map: its own logo and terms stay uncovered, so our credit moves to the top */
+.gmap{position:absolute;inset:0}
+#map.google>svg,#map.google>.names{display:none}
+#map.google .credit{top:0;bottom:auto;border-radius:0 0 0 10px}
+.gm-start,.gm-end{position:relative;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--ink);transform:translateY(50%)}
+.gm-end{background:var(--ink)}
+.gm-start span,.gm-end span{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:6px 11px;border-radius:999px;background:var(--ink);color:#fff;font:650 14px/1.2 "Noto Ethiopic",sans-serif;white-space:nowrap}
+.gm-stop{width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);transform:translateY(50%)}
+.gm-hub{padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font:650 13.5px/1.2 "Noto Ethiopic",sans-serif;box-shadow:0 2px 8px rgba(27,31,36,.25)}
+.gm-hub:hover{background:var(--red);color:#fff}
+@media(max-width:899px){.split #slot{padding-bottom:0}.split #map .gmap{bottom:26px}.split #map.google{height:380px}}
+@media(max-width:899px){#map.google .credit{top:26px}.line-top~#slot #map.google .credit,.line-top+#slot #map.google .credit{top:0}}
