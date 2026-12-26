@@ -457,3 +457,40 @@ body:not(.split) #map{display:none}
 .maplibregl-ctrl-group{border-radius:14px!important;overflow:hidden}.maplibregl-ctrl-group button{width:44px!important;height:44px!important}
 @media(max-width:899px){.split #map .street{bottom:26px}.split #map.real{height:400px}.ask+#slot .maplibregl-ctrl-top-left{top:26px}.crossing button .ic{width:32px;height:32px}#nav .ic{width:22px;height:22px;padding:5px 16px}}
 .pin-start.left span,.pin-end.left span{left:auto;right:calc(100% + 9px)}
+
+/* the planner: smaller, and it answers while you fill it in */
+.plan{width:min(100%,410px);padding:14px;border-radius:26px}
+.plan .seg{padding:4px;margin-bottom:10px}.plan .seg button{min-height:40px;font-size:14.5px}
+.fields{--x:8px;--dot:14px;--line:#EBC9CB;--go:var(--red);gap:7px;padding-left:26px}
+.ask .fields{--line:rgba(255,255,255,.35);--go:var(--yellow)}
+.fields:before,.fields:after{content:"";position:absolute;left:calc(var(--x) - 1px);top:24px;bottom:24px;width:2px;border:0}
+.fields:before,.plan .fields:before{background:var(--line)}
+.fields:after{background:var(--go);transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.fields:has(.from input:not(:placeholder-shown)):after{transform:scaleY(1)}
+.field:before,.plan .field:before{left:calc(var(--x) - 26px - var(--dot)/2);width:var(--dot);height:var(--dot);margin-top:calc(var(--dot)/-2);border:3px solid var(--go);background:#fff;transition:transform .25s cubic-bezier(.3,1.7,.45,1),box-shadow .25s,background .25s}
+.ask .field:before{background:var(--red)}
+.field.to:has(input:not(:placeholder-shown)):before{background:var(--go)}
+.field:focus-within:before{transform:scale(1.25);box-shadow:0 0 0 5px color-mix(in srgb,var(--go) 24%,transparent)}
+.plan .field input,.ask .field input,.set .field input{height:46px;padding:14px 42px 0 14px;font-size:15.5px;border-radius:15px;caret-color:var(--red);line-height:1.25;outline:0;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .18s,background .18s}
+.field label{left:14px;top:4px;font-size:11.5px}
+.field input:placeholder-shown:not(:focus)+label{font-size:15.5px}
+.plan .field:hover input,.set .field:hover input{background:#E3E6EA}
+.field input:focus,.plan .field input:focus,.set .field input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--red)}
+.field input:focus+label{color:var(--red);font-weight:600}
+.field .in{width:44px;height:46px;top:0;right:0;border-radius:14px;transition:color .15s,transform .15s}
+.field .in .ic{width:16px;height:16px;transition:transform .35s cubic-bezier(.3,1.5,.45,1)}
+.field .in:hover{color:var(--red)}.field .in:active{transform:scale(.88)}.turned .ic{transform:rotate(180deg)}
+.list{top:51px;border-radius:16px;animation:open .16s ease-out}
+@keyframes open{from{opacity:0;transform:translateY(-5px)}}
+.list li{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-size:15px}.list .ic{width:15px;height:15px;color:var(--red)}.list small{margin-left:auto;text-align:right}.list li:last-child{border:0}
+.list mark{background:#FFE08A;color:inherit;border-radius:3px}
+.quick{margin:10px 0;gap:7px}.quick>*{min-height:40px;font-size:14px;transition:transform .15s,background .15s}.quick>*:active{transform:scale(.96)}
+.plan .btn.wide{min-height:46px}
+.plan .fields~.btn.wide{transition:background .2s,opacity .2s}
+.numbox input{height:60px;padding:20px 16px 0;font-size:25px;border-radius:16px;caret-color:var(--red);outline:0;transition:box-shadow .18s,background .18s}
+.numbox input::placeholder{font-size:15.5px;transform:translateY(-3px)}
+.numbox input:focus{background:#fff;box-shadow:inset 0 0 0 2px var(--red)}.numbox label{left:16px;top:7px;font-size:11.5px}
+.nums{display:flex;gap:7px;margin-top:8px}.nums button{flex:1;min-height:44px;transition:transform .15s}.nums .plate{width:100%;min-width:0;height:36px;font-size:17px}.nums button:hover{transform:translateY(-2px)}.nums button:active{transform:scale(.94)}
+#hits .rows a{padding:7px 12px 7px 9px;min-height:50px;grid-template-columns:58px 1fr;font-size:15px}#hits .plate{height:34px;font-size:18px;min-width:0}
+@media(max-width:899px){.plan{width:100%;padding:13px;border-radius:24px}}
+@media(max-width:899px){.plan .field input,.ask .field input,.set .field input,.field input:placeholder-shown:not(:focus)+label{font-size:16px}}

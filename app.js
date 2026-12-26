@@ -78,7 +78,7 @@
       ${field('from', from, ICON.here, t.here)}${field('to', to, ICON.swap, t.swap)}</div><p class="said" role="status">${esc(said)}</p></section><div id="slot"></div><section class="pad" id="out"></section>`;
     wire($('.from'), i => { from = i; said = ''; go(); }); wire($('.to'), i => { to = i; go(); });
     $('.from .in').onclick = () => locate();
-    $('.to .in').onclick = () => { [from, to] = [to, from]; said = ''; go(); };
+    $('.to .in').onclick = () => { [from, to] = [to, from]; said = ''; go(); turn(); };
     seat(); results();
   }
   // on a phone the map sits inside the page, on a wide screen beside it
@@ -86,16 +86,20 @@
   const wide = matchMedia('(min-width:900px)'), mapBox = $('#map');
   function seat() { const s = $('#slot'); if (wide.matches || !s) $('main').append(mapBox); else s.append(mapBox); }
   wide.onchange = () => { seat(); dispatchEvent(new Event('resize')); };
+  const lit = (n, q) => { const i = q ? n.toLowerCase().indexOf(q.toLowerCase()) : -1; return i < 0 ? esc(n) : esc(n.slice(0, i)) + '<mark>' + esc(n.slice(i, i + q.length)) + '</mark>' + esc(n.slice(i + q.length)); };
+  const turn = () => { const b = $('.to .in'); if (b) b.classList.add('turned'); };
   const field = (k, v, icon, label) => `<div class="field ${k}"><input id="f-${k}" type="text" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="l-${k}" value="${v === null ? '' : esc(name(v))}"><label for="f-${k}">${t[k]}</label><button class="in" type="button" aria-label="${label}" title="${label}">${icon}</button><ul class="list" id="l-${k}" role="listbox" hidden></ul></div>`;
   function wire(box, pick) {
     const input = $('input', box), list = $('ul', box), old = input.value; let hits = [], sel = 0;
     const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); };
     const draw = () => {
-      list.innerHTML = hits.length ? hits.map((i, k) => `<li role="option" data-i="${i}" aria-selected="${k === sel}"><b>${esc(name(i))}</b> <small>${esc([lang === 'am' ? (P[i][1] ? P[i][0] : '') : P[i][1], hint(i)].filter(Boolean).join(', '))}</small></li>`).join('') : `<li class="none">${t.none}</li>`;
+      list.innerHTML = hits.length ? hits.map((i, k) => `<li role="option" data-i="${i}" aria-selected="${k === sel}">${icon(i === saved('home') ? 'home' : i === saved('work') ? 'briefcase' : 'marker')}<b>${lit(name(i), input.value.trim())}</b> <small>${esc([lang === 'am' ? (P[i][1] ? P[i][0] : '') : P[i][1], hint(i)].filter(Boolean).join(', '))}</small></li>`).join('') : `<li class="none">${t.none}</li>`;
       list.hidden = false; input.setAttribute('aria-expanded', 'true');
     };
-    input.onfocus = () => input.select();
-    input.oninput = () => { sel = 0; hits = X.findPlaces(input.value, 6); input.value.trim() ? draw() : close(); };
+    // an empty box offers home, work, recent places and the big stations before anything is typed
+    const offer = () => { sel = 0; const other = $$('.field input').find(x => x !== input); hits = [saved('home'), saved('work'), ...recent.flat().map(x => byId[x]), ...HUBS].filter((i, k, a) => i !== null && i !== undefined && a.indexOf(i) === k && !(other && other.value === name(i))).slice(0, 5); draw(); };
+    input.onfocus = () => { input.select(); if (!input.value.trim()) offer(); };
+    input.oninput = () => { if (!input.value.trim()) return offer(); sel = 0; hits = X.findPlaces(input.value, 14).filter((i, k, l) => l.findIndex(j => name(j) + hint(j) === name(i) + hint(i)) === k).slice(0, 6); draw(); };
     input.onkeydown = e => {
       if (list.hidden) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % (hits.length || 1); draw(); }
@@ -225,7 +229,8 @@
   }
   function hits() {
     const q = $('#num').value.trim(), r = byNumber(q);
-    $('#hits').innerHTML = !q ? `<p class="small">${t.numHint}</p>` : (r.none ? `<p class="small">${esc(t.numNone(q))}</p>` : '') + `<div class="rows">${r.list.slice(0, 3).map(row).join('')}</div>` + (r.list.length > 3 || !r.list.length ? `<a class="link" href="#/lines" id="morenum">${t.numAll}</a>` : '');
+    $('#hits').innerHTML = !q ? `<p class="small">${t.numHint}</p><div class="nums">${['A78', 'A126', 'S105', 'SD25', 'A1'].filter(k => keyed[k] !== undefined).map(k => `<button type="button" data-num="${L[keyed[k]][0]}">${plate(L[keyed[k]])}</button>`).join('')}</div>` : (r.none ? `<p class="small">${esc(t.numNone(q))}</p>` : '') + `<div class="rows">${r.list.slice(0, 3).map(row).join('')}</div>` + (r.list.length > 3 || !r.list.length ? `<a class="link" href="#/lines" id="morenum">${t.numAll}</a>` : '');
+    $$('[data-num]').forEach(b => { b.onclick = () => { $('#num').value = b.dataset.num; hits(); }; });
     if ($('#morenum')) $('#morenum').onclick = () => { lineText = r.none ? '' : q; who = ''; };
   }
   let hub = 0;
@@ -251,7 +256,7 @@
     const set = (k, i) => { if (k === 'from') from = i; else to = i; $('#f-' + k).value = name(i); $('.' + k + ' .list').hidden = true; if (from !== null && to !== null) go(); else $('#f-' + (k === 'from' ? 'to' : 'from')).focus(); };
     wire($('.from'), i => set('from', i)); wire($('.to'), i => set('to', i));
     $('.from .in').onclick = () => locate(i => set('from', i));
-    $('.to .in').onclick = () => { [from, to] = [to, from]; $('#f-from').value = from === null ? '' : name(from); $('#f-to').value = to === null ? '' : name(to); };
+    $('.to .in').onclick = () => { [from, to] = [to, from]; $('#f-from').value = from === null ? '' : name(from); $('#f-to').value = to === null ? '' : name(to); $('.to .in').classList.toggle('turned'); };
     $$('[data-to]').forEach(b => { b.onclick = () => set('to', +b.dataset.to); });
     $('.bytrip').onsubmit = e => { e.preventDefault(); if (from !== null && to !== null) go(); else { $('.plan .said').textContent = t.pick; $('#f-' + (from === null ? 'from' : 'to')).focus(); } };
     $$('[data-hub]').forEach(b => { b.onclick = () => { hub = +b.dataset.hub; board(); }; });
