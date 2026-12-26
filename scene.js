@@ -44,7 +44,7 @@
   }
   const tree = (x, y, s, k) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0L-2-34H2L3 0Z" class="trunk"/><path d="M0-22L-14-40M0-26L13-42" stroke-width="3" class="twig"/><g class="${k}"><circle cx="-16" cy="-46" r="17"/><circle cx="14" cy="-48" r="19"/><circle cx="-2" cy="-62" r="20"/></g></g>`;
   const gum = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" class="gum"><path d="M-2 0V-52H2V0Z" class="trunk"/><path d="M0-86C16-66 15-34 0-22C-15-34-16-66 0-86Z"/></g>`;
-  function city(sign) {
+  function city(sign, other) {
     let far = '', near = '', gums = '', pillars = '', marks = '';
     [[20, 60, 96], [92, 74, 130], [178, 52, 84], [250, 66, 118], [330, 88, 92], [520, 60, 136], [604, 84, 98], [742, 56, 150], [812, 78, 112], [1010, 62, 142], [1086, 92, 104], [1310, 70, 124], [1392, 84, 96], [1494, 90, 140]].forEach((b, i) => { far += block(b[0], b[1], b[2], 'f', i % 2 ? 'band' : 'grid'); });
     [[-10, 84, 118, 1, 'grid'], [140, 92, 158, 2, 'band'], [300, 70, 126, 3, 'grid'], [412, 96, 186, 1, 'band'], [560, 78, 138, 4, 'grid'], [690, 84, 206, 2, 'grid'], [860, 100, 148, 3, 'band'], [968, 58, 196, 1, 'grid'], [1120, 96, 226, 2, 'band'], [1236, 78, 152, 4, 'grid'], [1348, 66, 184, 3, 'grid'], [1440, 100, 132, 1, 'band'], [1552, 70, 172, 2, 'grid']].forEach(b => { near += block(...b); });
@@ -61,10 +61,10 @@
       <path class="hill2" d="M0 306C150 250 260 262 400 280C560 300 640 236 800 246C960 256 1040 296 1190 270C1340 246 1460 268 1600 288V430H0Z"/>${gums}
       <g class="far">${far}</g>${near}
       <rect x="0" y="388" width="1600" height="96" class="park"/>${tree(120, 474, 1.05, 'jac')}${tree(392, 476, .9, 'leaf')}${tree(536, 474, 1.15, 'jac')}${tree(812, 476, 1, 'leaf')}${tree(1052, 474, 1.15, 'jac')}${tree(1236, 476, .95, 'leaf')}${tree(1484, 474, 1.1, 'jac')}
-      ${pillars}<g class="train"><g transform="translate(0 322)">${train()}</g></g><rect x="0" y="400" width="1600" height="17" class="deck"/><rect x="0" y="397" width="1600" height="4" class="deck2"/>
+      ${pillars}<g class="train t1"><g transform="translate(0 322)">${train()}</g></g><g class="train t2"><g transform="translate(0 322)">${train('#2B6CC4')}</g></g><rect x="0" y="400" width="1600" height="17" class="deck"/><rect x="0" y="397" width="1600" height="4" class="deck2"/>
       <rect x="0" y="470" width="1600" height="14" class="kerb"/><rect x="0" y="484" width="1600" height="76" class="road"/>${marks}
       <g class="flowers">${Array.from({ length: 60 }, (_, i) => `<circle cx="${(i * 97 + 13) % 1600}" cy="${456 + (i * 31) % 13}" r="${3 + i % 2}"/>`).join('')}</g>
-      <g class="taxi"><g transform="translate(0 440)">${taxi()}</g></g><g class="shift"><g class="bus"><g transform="translate(765 397) scale(1.22)"><g class="bob">${bus('A', sign, true)}</g></g></g></g></svg>`;
+      <g class="taxi"><g transform="translate(0 440)">${taxi()}</g></g><g class="shift"><g class="bus b2"><g transform="translate(835 397) scale(1.22)"><g class="bob">${bus('S', other)}</g></g></g><g class="bus b1"><g transform="translate(765 397) scale(1.22)"><g class="bob">${bus('A', sign, true)}</g></g></g></g></svg>`;
   }
   const pic = (kind, sign, line) => kind === 'R' ? `<svg viewBox="-2 -14 450 102" aria-hidden="true">${train(line === 'S-N' ? '#2B6CC4' : undefined)}</svg>` : `<svg viewBox="2 0 ${kind === 'A' ? 402 : 302} 106" aria-hidden="true">${bus(kind, sign, kind === 'A')}</svg>`;
   // ---- the same vehicles standing at an angle: a side, a front and a roof, each tilted
