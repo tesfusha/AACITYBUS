@@ -23,9 +23,10 @@ try:
             go('', l); pg.click('[data-mode=ask]'); pg.fill('#ask0', a); pg.keyboard.press('Enter'); pg.wait_for_timeout(200); assert pg.locator('[data-pl]').count() >= 4 and fits()
             pg.fill('#ask1', b); pg.keyboard.press('Enter'); assert pg.locator('.talk .it').last.locator('.mini').count() == 1; pg.locator('.talk .it .btn').last.click(); pg.wait_for_timeout(200); assert '/trip/' in pg.url and fits()
         ask = lambda q: (go('help', 'am'), pg.fill('#ask1', q), pg.keyboard.press('Enter'), pg.locator('.talk .it').last.inner_text())[-1]
-        for q in ['ከመገናኛ ቦሌ መሄድ እፈልጋለሁ', 'ቦሌ ከመገናኛ', 'I want to go to Bole from Megenagna', 'from Megenagna to Bole', 'ከመገናኛ ወደ ቦሌ']: r = ask(q); assert 'ከመገናኛ ወደ ቦሌ' in r, (q, r)
+        for q in ['ከመገናኛ ቦሌ መሄድ እፈልጋለሁ', 'ቦሌ ከመገናኛ', 'I want to go to Bole from Megenagna', 'from Megenagna to Bole', 'ከመገናኛ ወደ ቦሌ']: r = ask(q); assert r.index('መገናኛ') < r.index('ቦሌ'), (q, r)
         for q in ['I want to go to 4 kilo', '4 ኪሎ መሄድ እፈልጋለሁ', 'ወደ 4 ኪሎ']: r = ask(q); assert 'ከየት ነው' in r and 'ኪሎ' in r, (q, r)
         r = ask('78 ቁጥር'); assert '78' in r and 'ጀሞ 2' in r, r; assert 'ወዴት ነው' in ask('ከመገናኛ'); assert 'አላገኘሁትም' in ask('ሰላም ነህ')
+        go(''); pg.click('#snd'); pg.wait_for_selector('#snd:not(.busy)', timeout=20000); assert pg.get_attribute('#snd', 'aria-pressed') == 'true'; pg.click('#snd'); assert pg.get_attribute('#snd', 'aria-pressed') == 'false'
         go('line/A78'); pg.click('.star'); assert pg.locator('#toast.on').count() == 1 and pg.locator('.tap').count() == 1
         go('', 'am'); assert 'ሰላም' in pg.inner_text('h1')
     assert not err, err; print('all pages work')

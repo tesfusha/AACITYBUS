@@ -27,3 +27,5 @@ A newer map: `python3 tools/build_map.py 20261225` with a recent day, then raise
 - Map tiles: Protomaps basemap, OpenStreetMap data (ODbL). The credit must stay visible.
 - MapLibre GL JS: BSD licence, `map/LICENSE-maplibre.txt`.
 - Icons: Uicons by Flaticon, free with a visible credit (it is in the footer). `tools/build_icons.py` makes `icons.js`.
+
+`sound.js` makes the street sound on the home page (traffic, voices, a bell, a slow tune) on the phone itself. It starts only from the speaker button.

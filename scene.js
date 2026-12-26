@@ -126,21 +126,70 @@
       <path d="M${p(0, Y0 + th)}L${p(X0, Y0)}L${p(X0 + lx, Y0 + ly)}L${p(lx, Y0 + ly + th)}Z" fill="${C[2]}" stroke="${C[2]}" stroke-width="7" stroke-linejoin="round"/>${R ? roof(0, W, 0, 9, rail[0]) : ''}${unit(W * .24, W * .42)}${unit(W * .62, W * .8)}
       ${side(body)}${front(`${nose}<path d="M16 62l17-38h13l-17 38z" fill="#fff" opacity=".16"/>${r(14, R ? 11 : 4, F - 26, 13, '#0A0C0E', 3)}<text x="${F / 2 + 1}" y="${R ? 21.5 : 14.5}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFB52E" class="sign">${sign}</text>`)}${R ? '' : `<path d="M-2 ${Y0 + th + 20}q-8 2-7 12v8" fill="none" stroke="#15181C" stroke-width="4" stroke-linecap="round"/><path d="M${X0 + 1} ${Y0 + 18}q7 0 7 9v9" fill="none" stroke="#15181C" stroke-width="4" stroke-linecap="round"/>`}</svg>`;
   }
-  // ---- a crossing seen from above, with the hubs as pins
+  // ---- the city seen from above, laid out the way it lies: Piassa north, Kality south, the train from Tor Hailoch past Mexico to Megenagna
   function crossing() {
-    const U = 34, q = (x, y, z = 0) => `${((x - y) * U * .866 + 420).toFixed(1)} ${((x + y) * U * .5 - z + 30).toFixed(1)}`;
-    const poly = (pts, f, m = '') => `<path d="M${pts.map(a => q(...a)).join('L')}Z" fill="${f}" ${m}/>`, flat = (x, y, w, d, f, z = 0) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], f);
-    let o = flat(-4, -4, 24, 24, '#E3E7EA') + flat(6, -4, 3, 24, '#A9B2BA') + flat(-4, 6, 24, 3, '#A9B2BA');
-    for (let i = -3.6; i < 20; i += 1.3) { if (i < 5.4 || i > 9.2) o += flat(7.42, i, .16, .7, '#F4F6F7') + flat(i, 7.42, .7, .16, '#F4F6F7'); }
-    for (let i = 0; i < 6; i++) { o += flat(6.2 + i * .47, 5.1, .24, .7, '#fff') + flat(6.2 + i * .47, 9.2, .24, .7, '#fff') + flat(5.1, 6.2 + i * .47, .7, .24, '#fff') + flat(9.2, 6.2 + i * .47, .7, .24, '#fff'); }
-    const box = (x, y, w, d, h, c) => { let s = poly([[x, y + d, 0], [x + w, y + d, 0], [x + w, y + d, h], [x, y + d, h]], c[0]) + poly([[x + w, y, 0], [x + w, y + d, 0], [x + w, y + d, h], [x + w, y, h]], c[1]) + flat(x, y, w, d, c[2], h);
-      for (let z = 14; z < h - 10; z += 17) { for (let i = 0; i < w - .3; i += .75) s += poly([[x + i + .18, y + d, z], [x + i + .6, y + d, z], [x + i + .6, y + d, z + 9], [x + i + .18, y + d, z + 9]], c[3]); for (let i = 0; i < d - .3; i += .75) s += poly([[x + w, y + i + .18, z], [x + w, y + i + .6, z], [x + w, y + i + .6, z + 9], [x + w, y + i + .18, z + 9]], c[4]); } return s; };
-    const W = ['#F6F7F8', '#D5DBE0', '#FFFFFF', '#B8C6D1', '#A2B2BF'], Y = ['#F3C76B', '#D9A743', '#FBDD98', '#8A6A2A', '#7A5B20'], T = ['#E39378', '#C6745A', '#F2B29D', '#7C4030', '#6B3628'];
-    const tree = (x, y, c) => { const [a, b] = q(x, y).split(' ').map(Number); return `<path d="M${a - 1.5} ${b}h3v-14h-3z" fill="#7A5B44"/><circle cx="${a}" cy="${b - 22}" r="12" fill="${c}"/><circle cx="${a - 4}" cy="${b - 26}" r="5" fill="#fff" opacity=".18"/>`; };
-    const items = [[-3, -3, 3, 3, 90, W], [1, -3, 3.5, 2.5, 60, T], [-3, 1, 2.5, 3.5, 70, Y], [1.2, 1.2, 3, 3, 128, W], [10, -3, 3, 3, 74, Y], [14, -3, 4, 2.5, 104, W], [10.5, 1.3, 2.5, 3, 48, W], [14.5, 1, 3, 3.5, 66, T], [-3, 10, 3, 3, 58, T], [1.3, 10.2, 3, 2.5, 84, W], [-3, 14.5, 3, 3, 96, W], [1.5, 14, 3, 3.5, 50, Y], [10.5, 10.5, 2.5, 2.5, 40, Y], [14, 10.3, 3.5, 3, 62, W], [10.3, 14.2, 3, 3, 72, W], [14.5, 14.5, 3, 3, 34, T]];
-    items.sort((a, b) => a[0] + a[1] - b[0] - b[1]); items.forEach(b => { o += box(...b); });
-    [[5.3, 2.5], [5.3, 4.6], [5.3, 11], [5.3, 14.5], [9.7, 3], [9.7, 12.8], [9.7, 17], [12, 5.4], [16.5, 5.4], [3, 9.7], [13, 9.7], [17, 9.7]].forEach((a, i) => { o += tree(a[0], a[1], i % 3 === 1 ? '#8E6BC4' : '#4F9A62'); });
-    return `<svg viewBox="0 0 840 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`;
+    const V = (x, y, z = 0) => [(x - y) * 22.5, (x + y) * 13 - z], P = pts => 'M' + pts.map(p => V(...p).map(n => n.toFixed(1)).join(' ')).join('L') + 'Z', poly = (pts, f, m = '') => `<path d="${P(pts)}" fill="${f}" ${m}/>`;
+    const at = (x, y, h) => `<g transform="translate(${x} ${y})">${h}</g>`, top = (x, y, w, d, z, f) => poly([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], f);
+    // a house: c = [left wall, right wall, roof, left glass, right glass]
+    function box(x, y, w, d, h, c, win = 'grid', z0 = 0) {
+      const l = (u, v, u2, v2, f) => poly([[x + u, y + d, v], [x + u2, y + d, v], [x + u2, y + d, v2], [x + u, y + d, v2]], f), r = (u, v, u2, v2, f) => poly([[x + w, y + d - u, v], [x + w, y + d - u2, v], [x + w, y + d - u2, v2], [x + w, y + d - u, v2]], f);
+      let o = l(0, z0, w, z0 + h, c[0]) + r(0, z0, d, z0 + h, c[1]) + top(x, y, w, d, z0 + h, c[2]);
+      if (win === 'band') for (let v = z0 + 8; v < z0 + h - 7; v += 11) o += l(.16, v, w - .16, v + 5.5, c[3]) + r(.16, v, d - .16, v + 5.5, c[4]);
+      if (win === 'grid') for (let v = z0 + 8; v < z0 + h - 8; v += 13) { for (let u = .2; u < w - .35; u += .62) o += l(u, v, u + .36, v + 7, c[3]); for (let u = .2; u < d - .35; u += .62) o += r(u, v, u + .36, v + 7, c[4]); }
+      return o;
+    }
+    const W = ['#F8F6F1', '#DAD7CF', '#FFFFFF', '#8FB0C2', '#7898AB'], T = ['#E39378', '#C6745A', '#F2B29D', '#8A4A38', '#743C2D'], Y = ['#F3C76B', '#D9A743', '#FBDD98', '#8A6A2A', '#7A5B20'], G = ['#5C8BAA', '#3E6685', '#8FB9D0', '#A8D0E2', '#7FB0C8'], N = ['#59A897', '#3F8576', '#93D0C3', '#B6E3DA', '#8FCABE'], K = ['#CBD2D7', '#A9B3BA', '#E6EAED', '#7D94A3', '#6A808F'];
+    const shade = (x, y, w, d) => top(x, y, w, d, 0, '#15181C18');
+    const tree = (x, y, c = '#4F9A62', k = 1) => at(x, y, `<g transform="scale(${k})"><ellipse cx="3" cy="1" rx="10" ry="4" fill="#15181C" opacity=".13"/><path d="M-1.5 0h3v-11h-3z" fill="#7A5B44"/><circle cy="-18" r="10.5" fill="${c}"/><circle cx="-3.5" cy="-21.5" r="4.2" fill="#fff" opacity=".2"/></g>`);
+    // roads as bands along the two directions of the grid. k: 'a' runs down to the right, 'b' runs up to the right
+    const band = (x, y, k, from, to, half, f, m) => at(x, y, k === 'a' ? poly([[from, -half], [to, -half], [to, half], [from, half]], f, m) : poly([[-half, from], [half, from], [half, to], [-half, to]], f, m));
+    const dash = (x, y, k, from, to) => { let o = ''; for (let i = from; i < to; i += 1.1) o += k === 'a' ? band(x, y, k, i, i + .55, .045, '#fff') : band(x, y, k, i, i + .55, .045, '#fff'); return o; };
+    const CX = 300, CY = 425, TX = 300, TY = 262, R = '#98A2AB', E = '#C9CFD4';
+    let o = '<rect width="600" height="690" fill="#D5E3D0"/>';
+    // blocks of pavement under the houses
+    [['a', TX, TY, -14, 14, .95], ['b', TX, TY, -14, 14, .95], ['a', CX, CY, -15, 15, 1.5], ['b', CX, CY, -15, 15, 1.5]].forEach(([k, x, y, f, t, h]) => { o += band(x, y, k, f, t, h, E); });
+    [['a', TX, TY, -14, 14, .62], ['b', TX, TY, -14, 14, .62], ['a', CX, CY, -15, 15, 1.12], ['b', CX, CY, -15, 15, 1.12]].forEach(([k, x, y, f, t, h]) => { o += band(x, y, k, f, t, h, R); });
+    o += dash(CX, CY, 'a', -14, -1.8) + dash(CX, CY, 'a', 1.9, 14) + dash(TX, TY, 'a', -13, -1) + dash(TX, TY, 'b', -13, -1);
+    const zebra = (d, k) => { let z = ''; for (let i = -.95; i < 1; i += .38) z += at(CX, CY, k === 'a' ? poly([[d, i], [d + .55, i], [d + .55, i + .2], [d, i + .2]], '#fff') : poly([[i, d], [i + .2, d], [i + .2, d + .55], [i, d + .55]], '#fff')); return z; };
+    o += zebra(-1.9, 'a') + zebra(1.35, 'a') + zebra(1.35, 'b');
+    // ---- the places, from the back to the front
+    const items = [];
+    const add = (x, y, h) => items.push([y, at(x, y, h)]);
+    // Piassa: the eight-sided church on its steps
+    add(300, 160, `<ellipse cy="2" rx="58" ry="27" fill="#C3CBBF"/><ellipse cy="-1" rx="52" ry="23" fill="#EDEAE0"/><path d="M-41 -7L-17 8V-34L-41 -44Z" fill="#E6DFCD"/><path d="M-17 8H17V-34H-17Z" fill="#F6F0E0"/><path d="M41 -7L17 8V-34L41 -44Z" fill="#CFC6B0"/><path d="M-45 -44L-19 -32H19L45 -44L41 -52L0 -58L-41 -52Z" fill="#D9A72E"/><path d="M-26 -47Q-24 -76 0 -78Q24 -76 26 -47Q0 -36 -26 -47Z" fill="#B9543B"/><path d="M0 -78Q24 -76 26 -47Q14 -41 5 -41Q12 -64 0 -78Z" fill="#943F2B"/><path d="M0 -78V-94M-5 -88H5" stroke="#D9A72E" stroke-width="3" fill="none"/><path d="M-6 8V-14Q0 -22 6 -14V8ZM-34 -9V-26Q-30 -33 -25 -22V-4ZM34 -9V-26Q30 -33 25 -22V-4Z" fill="#6B5A45"/>`);
+    // Merkato: rows of stalls under bright awnings
+    const stall = (x, y, c, d) => box(x, y, .95, .85, 13, ['#F6EFE0', '#DDD3BE', '#F6EFE0'], '') + `<path d="${P([[x - .1, y + .85, 13], [x + 1.05, y + .85, 13], [x + 1.05, y + 1.15, 9], [x - .1, y + 1.15, 9]])}" fill="${d}"/>` + top(x - .05, y - .05, 1.05, .95, 15, c) + [0, 1, 2].map(i => top(x + .05 + i * .36, y - .05, .16, .95, 15.2, '#ffffff66')).join('') + [0, 1, 2].map(i => { const q = V(x + .2 + i * .28, y + 1.3, 2); return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.5" fill="${['#D4202A', '#FFC91F', '#2E9C5C'][i]}"/>`; }).join('');
+    const AW = [['#D4202A', '#A8121B'], ['#2B6CC4', '#1D4F96'], ['#FFC91F', '#D9A400'], ['#2E9C5C', '#1F7443'], ['#E4572E', '#B84120'], ['#8E6BC4', '#6E4FA3']];
+    let mk = top(-2.2, -2.2, 4.4, 4.6, 0, '#E3DCCB'); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) mk += stall(-1.9 + i * 1.35, -1.8 + j * 1.45, ...AW[(i * 2 + j * 3) % 6]); add(112, 262, mk);
+    // Megenagna: a busy corner of offices and shops
+    add(488, 262, top(-2.2, -2.2, 4.6, 4.4, 0, '#DCE1E4') + box(-1.7, -1.8, 1.7, 1.5, 84, G, 'band') + box(.5, -1.5, 1.5, 1.5, 58, T) + box(-1.7, .4, 1.5, 1.5, 44, W) + box(.4, .6, 1.6, 1.3, 26, Y, 'band'));
+    // Mexico: the tallest tower, glass with bright edges that cross, and its neighbours
+    const H = 122, fc = (sx) => { const q = (u, v) => sx < 0 ? V(-.95 + u * 1.9, .95, v) : V(.95, .95 - u * 1.9, v), L = pts => 'M' + pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L'); let z = ''; for (let v = 6; v < H - 4; v += 6) z += `<path d="${L([q(.1, v), q(.42 + (v * 7 % 5) / 12, v)])}M${L([q(.92, v + 2), q(.6, v + 2)]).slice(1)}" stroke="${sx < 0 ? '#A8CBDD' : '#7FA6BE'}" stroke-width="1.5" fill="none" opacity=".8"/>`; return z + `<path d="${L([q(0, H), q(.5, H * .72), q(1, H * .45), q(.5, H * .2), q(0, 0)])}${L([q(1, H), q(.5, H * .72), q(0, H * .45), q(.5, H * .2), q(1, 0)])}${L([q(0, 0), q(0, H), q(1, H), q(1, 0)])}" stroke="#EDF5F9" stroke-width="2" fill="none" stroke-linejoin="round"/>`; };
+    add(300, 352, top(-2.15, -2.15, 4.3, 4.3, 0, '#DCE1E4') + box(-1.95, -.3, .85, 1.7, 34, W, 'band') + box(.1, -1.9, 1.7, .8, 30, N, 'band') + shade(.6, -.4, 1.5, 1.5) + box(-.95, -.95, 1.9, 1.9, H, ['#5C8BAA', '#3E6685', '#8FB9D0'], '') + fc(-1) + fc(1) + `<path d="M-6 -122V-138M8 -126V-140" stroke="#8C979F" stroke-width="2.5"/>`);
+    // Bole: the airport, its control tower and a plane
+    const plane = `<g class="plane"><path d="M-34 -8L-22 -9L-6 -26H2L-3 -10L20 -11Q32 -10 36 -4Q30 2 18 2L-26 0Q-33 -2 -34 -8Z" fill="#fff"/><path d="M-34 -8L-40 -24H-32L-24 -9Z" fill="#2E9C5C"/><path d="M-37 -17H-28L-26 -12H-35Z" fill="#FFC91F"/><path d="M-4 -3L-20 17H-11L13 -1Z" fill="#D5DBE0"/><path d="M-16 -5H22" stroke="#5C87A3" stroke-width="2.5" stroke-dasharray="2.5 2.5"/><path d="M26 -8Q31 -7 33 -5H25Z" fill="#17222C"/></g>`;
+    add(490, 452, top(-2.6, -1.9, 5, 4.2, 0, '#C3CBD1') + box(-2.2, -1.5, 1.5, 3.3, 24, ['#EEF2F4', '#CBD4DA', '#FFFFFF', '#5C87A3', '#4A7490'], 'band') + top(-2.35, -1.65, 1.8, 3.6, 27, '#F7F9FA') + `<g transform="translate(6 -26)"><path d="M-5 0L-4 -56H4L5 0Z" fill="#E1E7EB"/><path d="M0 -56H4L5 0H1Z" fill="#C5CED4"/><path d="M-13 -72H13L9 -56H-9Z" fill="#3E6685"/><path d="M-15 -76H15V-71H-15Z" fill="#fff"/><path d="M0 -76V-88" stroke="#8C979F" stroke-width="2"/></g>` + `<g transform="translate(42 14) scale(.95)">${plane}</g>`);
+    // Tor Hailoch: the last stop of the train, a platform under a white roof
+    add(98, 474, top(-1.9, -1.9, 3.4, 3.8, 0, '#DCE1E4') + box(-1.7, -1.6, 1.3, 1.3, 40, T) + box(.1, -1.7, 1.2, 1.2, 26, W) + box(-1.5, .3, 2.8, 1.2, 6, K, '') + [[-1.2, .9], [1, .9]].map(p => { const q = V(p[0], p[1], 6); return `<path d="M${q[0]} ${q[1]}v-24" stroke="#4B555D" stroke-width="3"/>`; }).join('') + box(-1.7, .2, 3.2, 1.4, 4, ['#159A5B', '#0E7442', '#F7F9FA'], '', 28));
+    // the African Union: a slim white tower and a silver dome
+    add(212, 552, top(-1.8, -1.5, 3.6, 3, 0, '#DCE1E4') + box(-1.3, -.9, .8, 1.1, 92, W, 'band') + `<path d="M-8 6Q-6 -26 22 -27T52 6Q22 22 -8 6Z" fill="#D9E1E6"/><path d="M22 -27Q50 -26 52 6Q40 12 28 13Q36 -14 22 -27Z" fill="#B9C5CD"/><path d="M6 9Q8 -18 22 -27Q37 -18 38 9M-6 -6Q22 6 50 -6" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>`);
+    // Kality: the bus station
+    const coach = (x, y, c) => box(x, y, 2.1, .62, 15, c, '', 3) + poly([[x + .1, y + .62, 9], [x + 2, y + .62, 9], [x + 2, y + .62, 15], [x + .1, y + .62, 15]], '#17222C') + poly([[x + 2.1, y + .57, 9], [x + 2.1, y + .05, 9], [x + 2.1, y + .05, 15], [x + 2.1, y + .57, 15]], '#17222C') + [.45, 1.65].map(u => { const q = V(x + u, y + .62, 3); return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.6" fill="#15181C"/>`; }).join('');
+    const red = ['#D4202A', '#A8121B', '#FFC226'], blue = ['#35A9DC', '#1F8FC4', '#8ED2F0'];
+    add(340, 590, top(-2.7, -2.1, 5.2, 4.5, 0, '#B9C1C7') + box(-2.4, -1.9, 1.1, 3.6, 30, W) + coach(-.9, -1.7, red) + coach(-.9, -.6, blue) + coach(-.9, .5, red) + box(-2.5, -2, 1.3, 3.8, 4, ['#FFC91F', '#D9A400', '#FFE48A'], '', 30));
+    // small houses and trees between them
+    // only on open ground: m is how far, in grid steps, a thing must stand from the middle of each road beyond its half width
+    const free = (x, y, m) => [[TX, TY, .95], [CX, CY, 1.5]].every(([a, b, h]) => { const p = (x - a) / 22.5, q = (y - b) / 13; return Math.abs((q - p) / 2) > h + m && Math.abs((q + p) / 2) > h + m; });
+    [[210, 128, W, 26], [392, 126, T, 30], [430, 84, W, 32], [44, 196, W, 28], [560, 196, Y, 30], [214, 262, Y, 22], [392, 262, W, 26], [28, 372, T, 26], [84, 366, W, 34], [152, 420, Y, 22], [28, 432, W, 24], [560, 372, W, 34], [512, 366, T, 24], [572, 436, Y, 22], [448, 420, W, 22], [130, 618, T, 24], [196, 636, W, 28], [70, 640, Y, 26], [262, 664, W, 22], [446, 616, Y, 24], [510, 644, W, 30], [570, 668, T, 24], [420, 672, T, 22], [10, 668, W, 26], [580, 110, T, 26]].forEach(([x, y, c, h]) => { if (free(x, y, .72)) add(x, y, shade(-.6, -.7, 1.7, 1.6) + box(-.8, -.8, 1.5, 1.4, h, c)); });
+    [[250, 118, 1], [350, 112], [232, 150], [366, 156, 1], [470, 106], [28, 236], [178, 238, 1], [418, 240], [572, 246, 1], [170, 292], [430, 292, 1], [232, 318, 1], [368, 320], [384, 342, 1], [222, 346], [60, 402, 1], [122, 400], [184, 442, 1], [170, 470], [20, 470, 1], [540, 402], [420, 452, 1], [576, 480, 1], [404, 470], [262, 500, 1], [300, 478], [262, 530], [402, 560, 1], [160, 580], [300, 662, 1], [160, 660, 1], [100, 592, 1], [470, 590], [40, 610], [540, 616, 1], [476, 668, 1], [530, 82, 1]].forEach(([x, y, k]) => { if (free(x, y, .22)) items.push([y, tree(x, y, k ? '#8E6BC4' : '#4F9A62', .86)]); });
+    items.sort((a, b) => a[0] - b[0]);
+    // the railway on its pillars along the wide road, and the traffic below. Drawn between what lies behind the road and what stands before it
+    const back = items.filter(i => i[0] < 400), front = items.filter(i => !back.includes(i));
+    let rail = ''; for (let i = -13; i < 14; i += 2) rail += at(CX, CY, box(-.16, i, .32, .32, 22, K, ''));
+    rail += at(CX, CY, box(-.42, -15, .84, 30, 5, ['#DDE2E6', '#B5BEC5', '#EEF1F3'], '', 22)) + at(CX, CY, [-.16, .14].map(u => poly([[u, -15, 27.2], [u + .05, -15, 27.2], [u + .05, 15, 27.2], [u, 15, 27.2]], '#7D8790')).join(''));
+    const tram = at(CX, CY, `<g class="isotrain">${box(-.36, -2.1, .72, 4.2, 17, ['#F7F9FA', '#DDE4E8', '#FFFFFF'], '', 28)}${poly([[.36, 2, 34], [.36, -2, 34], [.36, -2, 42], [.36, 2, 42]], '#17222C')}${poly([[.36, 2.1, 28], [.36, -2.1, 28], [.36, -2.1, 31.5], [.36, 2.1, 31.5]], '#159A5B')}${poly([[-.3, 2.1, 33], [.3, 2.1, 33], [.3, 2.1, 42], [-.3, 2.1, 42]], '#17222C')}${top(-.36, -2.1, .72, 4.2, 45, '#FFFFFF')}${top(-.12, -1.7, .24, 3.4, 45.5, '#159A5B')}</g>`);
+    const car = (c, cls, y) => at(CX, CY, `<g class="${cls}">${box(-.45, y, .9, .46, 7, c, '', 2)}${box(-.25, y + .05, .5, .36, 6, ['#17222C', '#17222C', c[2]], '', 9)}</g>`);
+    return `<svg viewBox="0 0 600 690" aria-hidden="true">${o}${back.map(i => i[1]).join('')}<g class="isobus">${at(CX, CY, coach(-1, .28, red))}</g>${car(['#fff', '#D5DBE0', '#2B6CC4'], 'isocar', -.85)}${rail}${tram}${front.map(i => i[1]).join('')}</svg>`;
   }
   root.Scene = { city, pic, angled, crossing };
 })(window);

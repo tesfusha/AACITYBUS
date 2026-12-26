@@ -138,12 +138,6 @@ nav svg{display:none}
 .set{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center}.set .field:before{display:none}.set .in{font-size:24px}
 .small,.empty{color:var(--soft);font-size:15px}.card .two{margin:4px 0 0}
 .helpcols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-.talk{height:min(56dvh,540px);overflow-y:auto;margin:18px 0 12px;padding:16px;background:#fff;border-radius:8px;display:flex;flex-direction:column;gap:12px}
-.talk>div{max-width:88%}.talk .you{align-self:flex-end}.talk .it{align-self:flex-start;width:min(100%,520px)}
-.talk>div>p{width:fit-content;padding:10px 14px;border-radius:12px 12px 12px 3px;background:var(--ground)}
-.talk .you>p{background:var(--red);color:#fff;border-radius:12px 12px 3px 12px;margin-left:auto}
-.talk .rows{margin-top:8px}.talk .rows a{background:var(--ground)}.talk .link{display:inline-flex;align-items:center;min-height:44px}
-.mini{margin-top:8px;display:grid;gap:6px}.mini li{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:center;background:var(--ground);padding:9px 12px}.mini .plate{width:100%}
 .chat .exs{margin-top:12px}.faq{padding-top:14px}
 .faq h2{font-size:24px;font-weight:800;margin-bottom:12px}
 .faq details{background:#fff;margin-bottom:3px;border-radius:4px}.faq summary{padding:15px 16px;font-weight:650;cursor:pointer}.faq details p{padding:0 16px 18px;color:var(--soft)}
@@ -287,7 +281,6 @@ body:not(.split) #map{display:none}
   .net dl{gap:22px}#netmap a{font-size:12.5px;padding:6px 3px}#netmap a.hub{font-size:14.5px}
   .three a>div{height:158px}
   .tries,.own{padding-block:40px}
-  .talk{height:auto;max-height:52dvh}
   .shift{transform:translateX(-315px)}
   #foot nav{display:none!important}
 }
@@ -306,7 +299,7 @@ body:not(.split) #map{display:none}
 .list{border-radius:18px;top:58px}.list li{padding:11px 17px}
 .plan{border-radius:30px;padding:20px}.plan .field input{border-radius:18px}
 .plate{border-radius:9px}.line-head .plate{border-radius:16px}
-.trip,.rows a,.dirs button,.stops,.mine li,.faq details,.card,.trygrid a,.talk,.mini li{border-radius:22px}
+.trip,.rows a,.dirs button,.stops,.mine li,.faq details,.card,.trygrid a{border-radius:22px}
 .trip{border-left:0;overflow:hidden}.trip.open{box-shadow:0 10px 30px rgba(27,31,36,.1)}
 .trip>button{padding:18px 18px 15px}.steps{padding:2px 18px 22px}
 .rows a{margin-bottom:8px;padding:11px 16px 11px 12px}.rows .plate{height:40px}
@@ -344,15 +337,8 @@ body:not(.split) #map{display:none}
 
 .boardband{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:0;background:none;color:inherit;padding-block:16px 8px}
 .crossing{position:relative;min-height:560px;border-radius:34px 0 0 34px;overflow:hidden;background:#E6E7E8;isolation:isolate}
-.crossing>svg{position:absolute;inset:0;width:100%;height:100%}
 .crossing:before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(#E6E7E8 45%,rgba(227,231,234,0));z-index:1}
 .crossing h2{position:absolute;z-index:2;left:26px;top:22px;margin:0;font-size:clamp(23px,2.6vw,30px);font-weight:800}
-.crossing button{position:absolute;z-index:2;left:calc(var(--x)*1%);top:calc(var(--y)*1%);transform:translate(-50%,-78%);display:grid;justify-items:center;min-width:48px;color:#fff}
-.crossing button svg{width:38px;fill:var(--ink);transition:transform .25s cubic-bezier(.3,1.7,.45,1);transform-origin:50% 100%}
-.crossing button span{margin-top:3px;padding:4px 11px;border-radius:999px;background:#fff;color:var(--ink);font-size:14.5px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgba(27,31,36,.16)}
-.crossing button:hover svg{transform:scale(1.1)}
-.crossing button[aria-pressed=true]{z-index:3}.crossing button[aria-pressed=true] svg{fill:var(--red);transform:scale(1.42)}
-.crossing button[aria-pressed=true] span{background:var(--red);color:#fff}
 .boardside{display:flex;flex-direction:column;background:var(--ink);color:#fff;border-radius:0 34px 34px 0;padding:24px}
 .boardside h2{margin:0 0 14px;font-size:21px}
 .led{border:0;border-radius:22px;padding:8px 0}
@@ -366,7 +352,7 @@ body:not(.split) #map{display:none}
   .rides{padding-top:30px}.pills{margin-inline:-16px;padding-inline:16px}
   .deck{padding:18px 16px 26px;scroll-padding-inline:16px;gap:14px}
   .boardband{grid-template-columns:minmax(0,1fr)}
-  .crossing{min-height:470px;border-radius:30px 30px 0 0}.crossing button svg{width:32px}.crossing button span{font-size:13.5px;padding:3px 9px}
+  .crossing{min-height:470px;border-radius:30px 30px 0 0}
   .crossing h2{left:20px;top:18px}
   .boardside{border-radius:0 0 30px 30px;padding:20px 14px}
   .led a,.lh{grid-template-columns:56px minmax(0,1fr);gap:0 10px;padding:9px 16px}
@@ -446,7 +432,6 @@ body:not(.split) #map{display:none}
 .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.back .ic{width:15px;height:15px}
 .find{position:relative}.find .ic{position:absolute;left:18px;top:17px;width:18px;height:18px;color:var(--soft)}.find input{padding-left:48px}
 .onfoot{display:flex;gap:8px;align-items:flex-start}.onfoot .ic{width:18px;height:18px;margin-top:3px}
-.crossing button .ic{width:38px;height:38px;filter:drop-shadow(0 3px 5px rgba(27,31,36,.3))}
 .credits a{text-decoration:underline;text-underline-offset:3px;margin-right:14px}
 
 /* the street map */
@@ -455,7 +440,7 @@ body:not(.split) #map{display:none}
 .pin-start,.pin-end{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--ink)}.pin-end{background:var(--ink)}
 .pin-start span,.pin-end span{position:absolute;left:calc(100% + 9px);top:50%;transform:translateY(-50%);padding:6px 11px;border-radius:999px;background:var(--ink);color:#fff;font:650 14px/1.2 "Noto Ethiopic",sans-serif;white-space:nowrap}
 .maplibregl-ctrl-group{border-radius:14px!important;overflow:hidden}.maplibregl-ctrl-group button{width:44px!important;height:44px!important}
-@media(max-width:899px){.split #map .street{bottom:26px}.split #map.real{height:400px}.ask+#slot .maplibregl-ctrl-top-left{top:26px}.crossing button .ic{width:32px;height:32px}#nav .ic{width:22px;height:22px;padding:5px 16px}}
+@media(max-width:899px){.split #map .street{bottom:26px}.split #map.real{height:400px}.ask+#slot .maplibregl-ctrl-top-left{top:26px}#nav .ic{width:22px;height:22px;padding:5px 16px}}
 .pin-start.left span,.pin-end.left span{left:auto;right:calc(100% + 9px)}
 
 /* the planner: smaller, and it answers while you fill it in */
@@ -507,8 +492,6 @@ body:not(.split) #map{display:none}
 .tags>span{background:rgba(21,24,28,.09)}.r-S .tags>span{background:rgba(255,255,255,.16)}
 .tags i{background:var(--ink);color:var(--yellow)}.r-S .tags i{background:#fff;color:var(--ink)}
 .o-A{background:var(--yellow)}.o-A .plate{background:var(--ink);color:var(--yellow)}.o-S{background:#D9DCDF}.o-R{background:#fff}
-.crossing button[aria-pressed=true] svg{fill:var(--ink)}.crossing button[aria-pressed=true] span{background:var(--yellow);color:var(--ink)}
-.crossing button:not([aria-pressed=true]) svg{fill:#5B6167}
 .k-A[aria-pressed=true]:before{background:var(--yellow)}.k-S[aria-pressed=true]:before{background:#fff}.k-R[aria-pressed=true]:before{background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 7px)}
 .nk-A{stroke:var(--yellow);opacity:.75}.nk-S{stroke:#fff;opacity:.42}#netmap .nk-R{stroke:#fff;stroke-width:1.9;stroke-dasharray:1.6 2.4}
 #nav a.on:after{background:var(--yellow)}#nav a:hover{color:var(--ink);background:#F4F5F5}
@@ -525,7 +508,6 @@ body:not(.split) #map{display:none}
 /* the pictures (city, buses, train) keep their true colours; everything you press or read is yellow and black */
 .ridecard,.ridecard.r-S,.ridecard.r-R{--p:#EEF1F3}.ridecard.r-A{--p:#fff}
 .o-A{background:#FFEFB8}.o-S{background:#DDE3E8}.o-R{background:#E9EDEF}
-.crossing button:not([aria-pressed=true]) svg{fill:var(--ink)}.crossing button[aria-pressed=true] svg{fill:var(--yellow);stroke:none;filter:drop-shadow(0 0 1.5px #15181C) drop-shadow(0 0 1px #15181C)}
 
 /* every touch shows: the thing sinks, a ring opens where the finger was, a word says what happened */
 a,button,summary,[role=option]{-webkit-tap-highlight-color:transparent}
@@ -546,15 +528,11 @@ a:active,button:active,summary:active,[role=option]:active{scale:.965}
 .chg .plate{height:32px;min-width:52px;font-size:17px}.chg .plate.A{background:#fff}.chg em{font-style:normal;font-weight:700}
 .leg .off{color:var(--ink);font-weight:650;margin-top:6px}
 .pin-start.change{background:var(--yellow)}.pin-start.change span{background:var(--yellow);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
-.mini .chg{display:flex;margin:0;padding:9px 14px;background:var(--yellow)}.mini li>span{line-height:1.45}.talk .btn{margin-top:10px}
 
 /* asking on the home page and in the chat */
 .seg{grid-template-columns:repeat(3,auto)}.plan .seg button{padding:0 8px}
 .byask .small{margin:8px 2px}.byask .exs{margin-bottom:10px;gap:7px}.byask .exs button{min-height:40px;font-size:14px;background:#FFF3C9;padding:6px 13px}.byask .btn{width:100%}
 #ask0{font-size:18px;font-weight:650;font-stretch:100%;text-transform:none}
-.pickp{margin:9px 0}.pickp button{background:#FFF3C9;gap:7px}.pickp button:hover{background:var(--yellow);color:var(--ink)}.pickp .ic{width:17px;height:17px}
-.talk .it>.small{padding:0;background:none}.talk .it>.small:empty{display:none}
-.mini .afoot{display:flex;gap:10px;padding:6px 14px;background:none;color:var(--soft)}.mini .afoot .ic{width:18px;height:18px;flex:none}
 
 /* the skyline of Addis and the people on the pavement */
 .hero{--gt:#4F7088;--gd:#3D5A70;--gp:#8FB3C6;--gg:#4E9C8D;--gq:#A9D8CB;--cb:#3E6685;--cb2:#5C8BAA;--fin:#A8CBDD;--edge:#E8F2F7;--dm:#D4DDE2;--rib:#ffffff70;--pave:#D9D6CE;--slab:#C3BFB5}
@@ -574,3 +552,55 @@ a:active,button:active,summary:active,[role=option]:active{scale:.965}
 @keyframes stroll1{from{transform:translateX(-1060px)}to{transform:translateX(700px)}}
 @keyframes stroll2{from{transform:translateX(-720px)}to{transform:translateX(1120px)}}
 @keyframes chase{0%,25%{transform:translateX(-1240px)}58%,100%{transform:translateX(620px)}}
+
+/* the ask page: one question, one answer */
+.askpage{max-width:760px;padding-block:26px 56px}
+.askhero{text-align:center}.askbus{width:min(250px,62%);margin:0 auto 20px;border-bottom:4px solid var(--ink);line-height:0}.askbus svg{width:100%;animation:drive .9s cubic-bezier(.2,.7,.3,1) both}@keyframes drive{from{transform:translateX(-46vw)}}
+.askpage{overflow-x:clip}
+.askhero h1{font-size:clamp(30px,5vw,46px);font-weight:850;line-height:1.15;text-wrap:balance}.askhero>p{margin:8px 0 20px;color:var(--soft);font-size:17px}
+.ask2{position:relative}.ask2 input{width:100%;height:64px;padding:0 72px 0 24px;border:0;border-radius:999px;background:#fff;font-size:17.5px;font-weight:550;outline:0;box-shadow:0 0 0 1.5px var(--rule),0 10px 30px #15181c14;transition:box-shadow .18s}
+.ask2 input::placeholder{color:var(--soft);font-weight:450}.ask2 input:focus{box-shadow:0 0 0 2px var(--ink),0 0 0 6px #FFC91F}
+.ask2 button{position:absolute;right:8px;top:8px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center}.ask2 button .ic{width:21px;height:21px;fill:currentColor}.ask2 button:hover{background:#34393F}
+.goto{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.goto button{display:grid;grid-template-columns:auto 1fr;gap:0 11px;align-items:center;text-align:left;padding:15px 16px;border-radius:20px;background:#fff;transition:background .15s}.goto button:hover{background:#FFF3C9}
+.goto .ic{grid-row:1/3;width:21px;height:21px}.goto b{font-size:16.5px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.goto small{color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.also{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;margin-top:20px}.also p{color:var(--soft);font-size:15px}.also button{min-height:44px;font-weight:650;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:6px}
+.askpage .faq{margin-top:40px;padding-top:0}.askpage .faq h2{font-size:20px}
+.askpage.on{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);padding-block:22px 0}
+.asktop{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.asktop h1{font-size:26px;font-weight:850}#newq{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;font-weight:650;font-size:15px}#newq .ic{width:15px;height:15px}
+.talk{flex:1;display:flex;flex-direction:column;gap:14px;padding-bottom:22px}
+.you{align-self:flex-end;max-width:84%}.you p{padding:11px 18px;border-radius:22px 22px 6px 22px;background:var(--ink);color:#fff;font-weight:550}
+.it{padding:20px;border-radius:26px;background:#fff}.it.new{animation:rise .28s ease-out}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.talk:has(.it.new) .it.new{margin-bottom:8px}
+.it h3{font-size:20px;font-weight:800;line-height:1.3;margin-top:16px}.it>h3:first-child{margin-top:0}.it .rows{margin-top:12px}.it .rows a{background:var(--ground)}.it .link{display:inline-flex;align-items:center;min-height:44px}
+.abline{display:grid;grid-template-columns:auto minmax(28px,1fr) auto;align-items:center;gap:10px;font-size:17px}.abline b{font-weight:750;line-height:1.3}.abline b.un{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--yellow)}
+.abline i{position:relative;height:4px;border-radius:4px;background:var(--ink)}.abline i:before,.abline i:after{content:"";position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;border:4px solid var(--ink);background:#fff}.abline i:before{left:0}.abline i:after{right:0;background:var(--ink)}
+.abline:has(.un) i{background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 11px)}
+.sumline{margin-top:10px;color:var(--soft);font-size:15px}.sumline b{color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.picks button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 17px;border-radius:999px;background:var(--ground);font-weight:650;font-size:15.5px;transition:background .15s}.picks button:hover{background:#FFE9A6}.picks .hr{background:var(--yellow)}.picks .ic{width:17px;height:17px}
+#loc:empty{display:none}#loc{margin-top:10px}
+.alll{margin-top:16px;border-top:1.5px solid var(--ground)}.alll summary{padding:14px 0 2px;font-weight:600;color:var(--soft);cursor:pointer}
+.mini{position:relative;margin:18px 0 20px;display:grid;gap:18px}.mini:before{content:"";position:absolute;left:30px;top:14px;bottom:22px;width:4px;background:var(--ground)}
+.mini li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}.mini .plate{width:100%;min-width:0}.mini em{justify-self:center;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ground);box-shadow:0 0 0 4px #fff}.mini em .ic{width:18px;height:18px}
+.mini div{line-height:1.4}.mini div span{display:block;color:var(--soft);font-size:15px}.mini div b{display:block;font-size:16.5px;font-weight:700}.mini .ch em{background:var(--yellow)}.mini .ch em .ic{transform:rotate(90deg)}
+.it .btn{width:100%}
+.dock{position:sticky;bottom:0;margin-inline:-10px;padding:12px 10px 18px;background:linear-gradient(transparent,var(--ground) 26%)}
+@media(max-width:899px){.askpage.on{min-height:calc(100dvh - 128px)}.dock{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:12px}.goto{grid-template-columns:1fr 1fr}.goto button{padding:13px 13px}.ask2 input{height:60px}.ask2 button{width:46px;height:46px;top:7px;right:7px}}
+body:has(.askpage.on) #foot{display:none}
+
+/* the speaker on the home picture */
+#snd{position:absolute;z-index:4;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 2px var(--ink),0 6px 18px #15181c33;transition:background .15s}#snd .ic{width:21px;height:21px}#snd[aria-pressed=true]{background:var(--yellow)}#snd:hover{background:#FFF3C9}#snd.busy .ic{animation:none}#snd.busy{animation:beat .6s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(.9)}}
+@media(max-width:899px){#snd{right:12px;bottom:12px;width:46px;height:46px}}
+
+/* the city from above. The picture and the names are one sheet that covers the box, so a name never leaves its place */
+.crossing{container-type:size;background:#D5E3D0;min-height:700px}.crossing:before{height:70px;background:linear-gradient(#D5E3D0 55%,#D5E3D000)}
+.citymap{position:absolute;left:50%;bottom:0;width:max(100cqw,100cqh*.8696);aspect-ratio:600/690;transform:translateX(-50%)}.citymap>svg{position:absolute;inset:0;width:100%;height:100%}
+.citymap button{position:absolute;z-index:2;width:25%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;border-radius:20px}
+.citymap button span{position:relative;translate:0 50%;padding:6px 13px;border-radius:999px;background:#fff;color:var(--ink);font-size:15px;line-height:1.25;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1.5px #15181c1f,0 4px 12px #15181c29;transition:background .15s}
+.citymap button:hover span{background:#FFF3C9}.citymap button[aria-pressed=true]{z-index:3}.citymap button[aria-pressed=true] span{background:var(--yellow);box-shadow:0 0 0 2.5px var(--ink)}
+.citymap button span{display:flex;align-items:center;gap:6px}.citymap .ic{display:none;width:17px;height:17px}.citymap button[aria-pressed=true] .ic{display:block;animation:popin .3s cubic-bezier(.3,1.7,.45,1)}@keyframes popin{from{transform:translateY(-14px) scale(.6);opacity:0}}
+.citymap button[aria-pressed=true] span{font-size:17px;padding:8px 15px}
+.citymap .isobus{animation:isoa 15s linear infinite}.citymap .isocar{animation:isoa 11s linear -4s infinite reverse}.citymap .isotrain{animation:isob 17s linear -7s infinite}.citymap.still *{animation-play-state:paused!important}
+@keyframes isoa{from{transform:translate(-340px,-196.4px)}to{transform:translate(340px,196.4px)}}@keyframes isob{from{transform:translate(-360px,208px)}to{transform:translate(360px,-208px)}}
+@media(max-width:899px){.crossing{min-height:0;aspect-ratio:600/752}.citymap button span{font-size:13.5px;padding:5px 10px}.citymap button[aria-pressed=true] span{font-size:15px;padding:7px 12px}}
+.crossing:before,.crossing h2{pointer-events:none}@media(max-width:899px){.crossing:before{height:54px}}
