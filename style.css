@@ -278,8 +278,8 @@ body:not(.split) #map{display:none}
   #nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:0 2px;font-size:13px;line-height:1.3}
   #nav svg{display:block;width:25px;fill:currentColor}#nav a{color:var(--soft)}#nav a.on{color:var(--red)}
   #nav a.on:after{top:0;bottom:auto;left:24%;right:24%;height:4px}
-  .hero>.wrap{padding-block:24px 250px;min-height:0}
-  .city{height:300px}
+  .hero>.wrap{padding-block:24px 278px;min-height:0}
+  .city{height:322px}
   .hero{background:linear-gradient(var(--sky) calc(100% - 200px),var(--sky))}
   .say p{font-size:16.5px}.plan{margin-top:18px;padding:16px}
   .led a,.lh{grid-template-columns:62px minmax(0,1fr);gap:2px 12px;padding:9px 14px}.led a{font-size:21px}
@@ -555,3 +555,22 @@ a:active,button:active,summary:active,[role=option]:active{scale:.965}
 .pickp{margin:9px 0}.pickp button{background:#FFF3C9;gap:7px}.pickp button:hover{background:var(--yellow);color:var(--ink)}.pickp .ic{width:17px;height:17px}
 .talk .it>.small{padding:0;background:none}.talk .it>.small:empty{display:none}
 .mini .afoot{display:flex;gap:10px;padding:6px 14px;background:none;color:var(--soft)}.mini .afoot .ic{width:18px;height:18px;flex:none}
+
+/* the skyline of Addis and the people on the pavement */
+.hero{--gt:#4F7088;--gd:#3D5A70;--gp:#8FB3C6;--gg:#4E9C8D;--gq:#A9D8CB;--cb:#3E6685;--cb2:#5C8BAA;--fin:#A8CBDD;--edge:#E8F2F7;--dm:#D4DDE2;--rib:#ffffff70;--pave:#D9D6CE;--slab:#C3BFB5}
+.hero.night{--gt:#2A3E5E;--gd:#22334F;--gp:#3F587E;--gg:#22505A;--gq:#3A7078;--cb:#1F3658;--cb2:#294870;--fin:#4A6C98;--edge:#9FC4E8;--dm:#4A5C7C;--rib:#ffffff2e;--pave:#3A465A;--slab:#2F3A4D}
+.gt{fill:var(--gt)}.gd{fill:var(--gd)}.gp{fill:var(--gp)}.gg{fill:var(--gg)}.gq{fill:var(--gq)}.cb{fill:var(--cb)}.cb2{fill:var(--cb2)}.dm{fill:var(--dm)}.pave{fill:var(--pave)}
+.rib,.fin,.edge,.slab{fill:none}.rib{stroke:var(--rib);stroke-width:2}.fin{stroke:var(--fin);stroke-width:2.6;opacity:.75}.edge{stroke:var(--edge);stroke-width:2.6;stroke-linejoin:round}.slab{stroke:var(--slab);stroke-width:2}
+.night .gp.lit,.night .gq.lit{fill:var(--lit)}.night .fin.lit{stroke:var(--lit);opacity:1}
+.la{animation:step .55s ease-in-out infinite alternate}.lb{animation:step .55s ease-in-out infinite alternate-reverse}
+@keyframes step{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+.fast .la,.fast .lb{animation-name:run;animation-duration:.2s}@keyframes run{from{transform:rotate(48deg)}to{transform:rotate(-48deg)}}
+.trot .la,.trot .lb{animation-duration:.3s}.trot{animation:hop .3s ease-in-out infinite alternate}.hop{animation:hop .2s ease-out infinite alternate}@keyframes hop{to{transform:translateY(-3px)}}
+.wave{animation:wave .28s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.bag{animation:wave .2s ease-in-out infinite alternate}
+.toe{animation:toe .45s ease-in-out infinite alternate}@keyframes toe{50%{transform:none}to{transform:rotate(-24deg)}}
+.nod{animation:nod 7s ease-in-out infinite}@keyframes nod{0%,62%,100%{transform:none}68%,92%{transform:translate(-2px,0) scaleX(-1)}}
+.p1{animation:stroll1 58s linear -26s infinite}.p2{animation:stroll2 74s linear -21s infinite}.p3{animation:chase var(--loop) linear infinite both}
+@keyframes stroll1{from{transform:translateX(-1060px)}to{transform:translateX(700px)}}
+@keyframes stroll2{from{transform:translateX(-720px)}to{transform:translateX(1120px)}}
+@keyframes chase{0%,25%{transform:translateX(-1240px)}58%,100%{transform:translateX(620px)}}
