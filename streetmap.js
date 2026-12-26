@@ -64,7 +64,7 @@
       let id = 0;
       const sides = () => (pins.forEach(p => { const e = p.getElement(), x = map.project(p.getLngLat()).x; e.classList.remove('up', 'down'); e.classList.toggle('left', x + e.firstChild.offsetWidth + 34 > map.getContainer().clientWidth); }), clear());
       // two labels on top of each other: the later one moves above its dot, or below it
-      const clear = () => { const put = []; pins.forEach(p => { const e = p.getElement(), box = () => e.firstChild.getBoundingClientRect(), hit = () => { const a = box(); return put.some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom); }; for (const c of ['up', 'down']) { if (!hit()) break; e.classList.remove('up', 'down'); e.classList.add(c); } put.push(box()); }); };
+      const clear = () => { const put = []; pins.forEach(p => { const e = p.getElement(), box = () => e.firstChild.getBoundingClientRect(), dots = pins.filter(o => o !== p).map(o => o.getElement().getBoundingClientRect()), hit = () => { const a = box(); return [...put, ...dots].some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom); }; for (const c of ['up', 'down']) { if (!hit()) break; e.classList.remove('up', 'down'); e.classList.add(c); } put.push(box()); }); };
       map.on('moveend', sides);
       onReady({
         speak(l) { ['roadname', 'poi', 'area', 'city'].forEach(k => map.setLayoutProperty(k, 'text-field', ['get', l])); },

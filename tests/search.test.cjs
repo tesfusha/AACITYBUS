@@ -1,7 +1,7 @@
 // node tests/search.test.cjs
 const assert = require('assert'), B = require('../data.js'), X = require('../search.js')(B, require('../paths.js'));
 const at = n => { const r = X.findPlaces(n, 1)[0]; assert(r !== undefined, 'not found: ' + n); return r; }, nm = i => B.places[i][0];
-const same = { '4 Kilo': ['arat kilo', '4 kilo', 'አራት ኪሎ'], 'Tor Hailoch': ['torhayloch', 'Tor Hayloch', 'ጦር ሃይሎች', 'ጦር ኃይሎች'], 'Jemo 1': ['jemmo 1', 'ጀሞ 1'], 'Kality': ['kaliti', 'ቃሊቲ'],
+const same = { '4 Kilo': ['arat kilo', '4 kilo', '4 ኪሎ', 'አራት ኪሎ'], 'Tor Hailoch': ['torhayloch', 'Tor Hayloch', 'ጦር ሃይሎች', 'ጦር ኃይሎች'], 'Jemo 1': ['jemmo 1', 'ጀሞ 1'], 'Kality': ['kaliti', 'ቃሊቲ'],
   'Megenagna': ['megenagna', 'megenaga', 'መገናኛ'], 'Shiro Meda': ['shero meda', 'shiromeda', 'ሽሮ ሜዳ'], 'Autobis Tera': ['autobus tera', 'አውቶቡስ ተራ'], 'Coca Cola': ['cocacola', 'coka kola'], 'Piassa': ['piasa', 'piazza', 'ፒያሳ'], 'Mexico': ['mexico', 'ሜክሲኮ'], 'Bole': ['bole', 'ቦሌ'] };
 for (const [k, v] of Object.entries(same)) for (const q of v) { const f = X.findPlaces(q, 3).map(nm); assert.equal(f[0], k, q + ' gave ' + f); }
 // every ride offered must exist: on before off, on the right places, and legs must join up

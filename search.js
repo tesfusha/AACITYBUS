@@ -50,7 +50,7 @@
   const HOMO = { 'ሐ': 'ሀ', 'ኀ': 'ሀ', 'ሠ': 'ሰ', 'ዐ': 'አ', 'ፀ': 'ጸ' };
   function fold(t) {
     let o = '';
-    for (const c of t.toLowerCase().normalize('NFD')) {
+    for (const c of t.toLowerCase().replace(/(\d) ?ኪሎ/g, '$1 kilo').normalize('NFD')) { // people write 4 ኪሎ
       const n = c.codePointAt(0);
       if (n >= 0x1200 && n < 0x1360) {
         const base = String.fromCodePoint(n & ~7);

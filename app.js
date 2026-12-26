@@ -6,13 +6,13 @@
   const T = {
     am: {
       brand: 'አዲስ አውቶቡስ', home: 'መነሻ', trip: 'ጉዞ', lines: 'መስመሮች', saved: 'የኔ', help: 'እገዛ',
-      hero: 'አዲስ አበባን በአውቶቡስ', lead: (l, s) => `${l} መስመሮችና ${s} ፌርማታዎች፣ በአንድ ቦታ። የት እንደምትሳፈር፣ የት እንደምትቀይርና የት እንደምትወርድ ታያለህ።`, byTrip: 'ከየት ወዴት', byNum: 'በመስመር ቁጥር', numIn: 'የመስመር ቁጥር', numEg: 'ለምሳሌ 105', numHint: 'የአውቶቡሱ ፊት ላይ ያለውን ቁጥር ጻፍ።', numNone: q => `ቁጥር ${q} የለም። ከታች ያሉትን ተመልከት።`, numAll: 'ሁሉንም መስመሮች እይ', find: 'አውቶቡሱን አሳየኝ', pick: 'መነሻህንና መድረሻህን ምረጥ።',
+      hero: 'አዲስ አበባን በአውቶቡስ', lead: (l, s) => `${l} መስመሮችና ${s} ፌርማታዎች፣ በአንድ ቦታ። የት እንደምትሳፈር፣ የት እንደምትቀይርና የት እንደምትወርድ ታያለህ።`, byTrip: 'ከየት ወዴት', byNum: 'በቁጥር', byAsk: 'ጠይቅ', askEg: 'ቦሌ መሄድ እፈልጋለሁ', askQ: 'ወዴት መሄድ ትፈልጋለህ?', askHint: 'እንደምታወራው ጻፍ፣ መንገዱን እናሳይሃለን።', numIn: 'የመስመር ቁጥር', numEg: 'ለምሳሌ 105', numHint: 'የአውቶቡሱ ፊት ላይ ያለውን ቁጥር ጻፍ።', numNone: q => `ቁጥር ${q} የለም። ከታች ያሉትን ተመልከት።`, numAll: 'ሁሉንም መስመሮች እይ', find: 'አውቶቡሱን አሳየኝ', pick: 'መነሻህንና መድረሻህን ምረጥ።',
       homeP: 'ቤት', workP: 'ሥራ', addHome: 'ቤትህን ጨምር', addWork: 'ሥራ ቦታህን ጨምር', hi: n => `ሰላም ${n}፣ ዛሬ ወዴት?`,
       rideH: 'ወደ የት እንሂድ?', kmN: n => n + ' ኪ.ሜ ያህል', atH: 'የት ነህ ያለኸው?', board: 'ከዚህ የሚነሱና የሚያልፉ መስመሮች', bNo: 'መስመር', bTo: 'መድረሻ', bVia: 'በዚህ በኩል', allAt: (n, p) => `በ${p} የሚያልፉትን ${n} መስመሮች ሁሉ እይ`,
       netH: 'መላው ከተማ፣ በአንድ ካርታ', netP: 'እያንዳንዱ መስመር ከፌርማታ ወደ ፌርማታ። ቦታ ንካና መስመሮቹን እይ።', nStops: 'ፌርማታዎች', nPlaces: 'ቦታዎች',
       tryH: 'እነዚህን ጉዞዎች ሞክር', ownH: 'በምን ትሄዳለህ?', ownA: 'ቀይና ቢጫ። ከተማዋን ለረጅም ዓመታት ያገለገለው አውቶቡስ።', ownS: 'ሰማያዊ። በዋና ዋና መንገዶችና ወደ አዳዲስ ሰፈሮች።', ownR: 'ሁለት መስመር፦ ከአያት ጦር ኃይሎች፣ ከቃሊቲ አትክልት ተራ።', see: n => `${n} መስመሮችን እይ`,
       askH: 'በራስህ አነጋገር ጠይቅ', askP: 'የመስመር ቁጥር፣ የቦታ ስም ወይም ሙሉ ጉዞ ጻፍ። መልሱ ከመስመሮቹ ዝርዝር ነው የሚመጣው።', askIn: 'ቁጥር፣ ቦታ ወይም ጉዞ', send: 'ጠይቅ', faqH: 'ብዙ ጊዜ የሚጠየቁ',
-      ex: ['ከመገናኛ ወደ ፒያሳ', '78 ቁጥር', 'ወደ ቦሌ የሚሄድ'], a0: 'ሰላም! የመስመር ቁጥር፣ የቦታ ስም ወይም "ከ… ወደ…" ብለህ ጻፍልኝ።', aLine: n => n > 1 ? `በዚህ ቁጥር ${n} መስመሮች አሉ፦` : 'ይኸውና መስመሩ፦', aPlace: (p, n) => `በ${p} ${n} መስመሮች ያልፋሉ፦`, aTrip: (a, b) => `ከ${a} ወደ ${b}፦`, aNone: 'ይህን አላገኘሁትም። የመስመር ቁጥር ወይም የሰፈር ስም ብቻ ጽፈህ ሞክር።', open: 'ሙሉውን እይ',
+      ex: ['ቦሌ መሄድ እፈልጋለሁ', 'ከመገናኛ ወደ ፒያሳ', '78 ቁጥር'], a0: 'ሰላም! ወዴት መሄድ ትፈልጋለህ? ለምሳሌ "ቦሌ መሄድ እፈልጋለሁ" ብለህ ጻፍ።', aTo: p => `ወደ ${p}። ከየት ነው የምትነሳው?`, aFrom: p => `ከ${p}። ወዴት ነው የምትሄደው?`, hereC: 'ካለሁበት', goTo: (p, n) => `ወደ ${p} የሚሄዱ ${n} መስመሮች አሉ፦`, aLine: n => n > 1 ? `በዚህ ቁጥር ${n} መስመሮች አሉ፦` : 'ይኸውና መስመሩ፦', aPlace: (p, n) => `በ${p} ${n} መስመሮች ያልፋሉ፦`, aTrip: (a, b) => `ከ${a} ወደ ${b}፦`, aNone: 'ይህን አላገኘሁትም። የመስመር ቁጥር ወይም የሰፈር ስም ብቻ ጽፈህ ሞክር።', open: 'ሙሉውን እይ',
       faq: [['ያለ ኢንተርኔት ይሠራል?', 'አዎ። አንድ ጊዜ በኢንተርኔት ከከፈትከው በኋላ ስልክህ ላይ ይቀመጣል።'], ['አውቶቡሱ መቼ እንደሚመጣ ይነግረኛል?', 'አይ። የትኛውን መስመር እንደምትይዝና የት እንደምትወርድ ብቻ ነው የሚነግርህ። የመድረሻ ሰዓት የሚያሳይ መረጃ የለንም።'], ['መስመሩ ተቀይሮ ከሆነስ?', 'ሊሆን ይችላል። ከመሳፈርህ በፊት ሾፌሩን ጠይቅ።'], ['ስሜንና ቦታዎቼን ማን ያያል?', 'አንተ ብቻ። ስምህ፣ ቤትህ፣ ሥራህና ጉዞዎችህ ከስልክህ አይወጡም።'], ['እንዴት ነው የምጠቀመው?', 'ከየት ወዴት እንደምትሄድ ጻፍ። ቁጥሩን፣ የምትቀይርበትንና የምትወርድበትን ታያለህ።']],
       meH: 'የኔ ገጽ', meP: 'ቤትህንና ሥራ ቦታህን አንዴ አስቀምጥ፣ ከዚያ በአንድ ንክኪ መንገዱን ታያለህ።', name: 'ስም (ግዴታ አይደለም)', favH: 'ያስቀመጥካቸው መስመሮች', favNone: 'መስመር ስትከፍት ኮከቡን ንካ፣ እዚህ ይቀመጣል።', recNone: 'የፈለግካቸው ጉዞዎች እዚህ ይቀመጣሉ።', clear: 'ሁሉንም ሰርዝ', fav: 'አስቀምጥ', faved: 'ተቀምጧል', goWork: 'ከቤት ወደ ሥራ', goHome: 'ከሥራ ወደ ቤት', footP: 'የአዲስ አበባን አውቶቡስና ቀላል ባቡር መስመሮች በአማርኛና በእንግሊዝኛ።', unoff: 'ይህ የአንበሳ፣ የሸገር ወይም የቀላል ባቡር ይፋዊ አፕ አይደለም።', other: 'English', ask: 'የትኛው አውቶቡስ ይወስደኛል?',
       from: 'ከየት?', to: 'ወዴት?', here: 'ካለሁበት ጀምር', swap: 'ቦታ ቀያይር', none: 'በዚህ ስም ቦታ አላገኘሁም። አቅራቢያ ያለ ሰፈር ሞክር።',
@@ -20,21 +20,21 @@
       locating: 'ያለህበትን እየፈለግኩ ነው…', locFail: 'ያለህበትን ማወቅ አልተቻለም። የቦታውን ስም ጻፍ።', locFar: 'አቅራቢያህ ፌርማታ የለም። የቦታውን ስም ጻፍ።', locOk: (n, m) => `ቅርብ ፌርማታ፦ ${n}፣ ${m} ያህል`,
       direct: 'ሳይቀይር ይወስዳል', change: n => n === 1 ? 'አንድ ጊዜ መቀየር' : n + ' ጊዜ መቀየር', sum: (s, k) => `${s} ፌርማታ፣ ${k} ኪ.ሜ ያህል`,
       noTrip: 'በእነዚህ ሁለት ቦታዎች መካከል እስከ ሦስት አውቶቡስ ድረስ መንገድ አላገኘሁም። አቅራቢያ ያለ ሌላ ቦታ ሞክር።', same: 'መነሻና መድረሻው አንድ ቦታ ነው።',
-      any: 'ከእነዚህ በማንኛውም መሄድ ትችላለህ፦', towards: n => 'ወደ ' + n, more: n => n + ' ተጨማሪ መስመሮች', less: 'ቀንስ', rideN: n => n === 1 ? 'በሚቀጥለው ፌርማታ ውረድ' : `በ${n}ኛው ፌርማታ ውረድ`, showStops: 'በመንገድ ያሉ ፌርማታዎች', hideStops: 'ፌርማታዎቹን ደብቅ',
-      walk: (m, n) => n ? `ወደ ${n} ${m} ያህል በእግር` : `${m} ያህል በእግር`, changeHere: 'እዚህ ቀይር', arrive: 'ደርሰሃል',
+      any: 'ከእነዚህ በማንኛውም መሄድ ትችላለህ፦', towards: n => 'ወደ ' + n, more: n => n + ' ተጨማሪ መስመሮች', less: 'ቀንስ', showStops: 'በመንገድ ያሉ ፌርማታዎች', hideStops: 'ፌርማታዎቹን ደብቅ',
+      walk: (m, n) => n ? `ወደ ${n} ${m} ያህል በእግር` : `${m} ያህል በእግር`, changeHere: 'እዚህ አውቶቡስ ቀይር', changeP: 'ውረድና ሌላውን ያዝ', getOn: 'እዚህ ተሳፈር', offAt: (p, n) => n === 1 ? `በሚቀጥለው ፌርማታ ውረድ፦ ${p}` : `${p} ላይ ውረድ፣ ${n}ኛው ፌርማታ ነው`, offP: p => `${p} ላይ ውረድ`, onP: p => `${p} ላይ ተሳፈር`, mapCh: p => `${p}፦ ቀይር`, then: 'ከዚያ', arrive: 'ደርሰሃል', okFav: 'ተቀምጧል። "የኔ" ውስጥ ታገኘዋለህ።', okUnfav: 'ከተቀመጡት ወጥቷል።', okSwap: 'መነሻና መድረሻ ተቀያይረዋል።', okHome: 'ቤትህ ተቀምጧል።', okWork: 'ሥራ ቦታህ ተቀምጧል።', okGone: 'ተሰርዟል።',
       mine: 'የቅርብ ጉዞዎች', remove: 'አስወግድ', note: `<p>መስመር ሊቀየር ይችላል፤ ከመሳፈርህ በፊት ሾፌሩን ጠይቅ።</p>`,
       private: 'የምትጽፋቸው ቦታዎች ከስልክህ አይወጡም።', findLine: 'ቁጥር ወይም ቦታ', all: 'ሁሉም', A: 'አንበሳ', Sx: 'ሸገር', R: 'ቀላል ባቡር', noLine: 'በዚህ ቁጥር ወይም ቦታ መስመር የለም።', stopsN: n => n + ' ፌርማታ',
-      back: 'ወደ መስመሮች', fromHere: 'ከዚህ ተነሳ', toHere: 'ወደዚህ ሂድ', stopsAt: 'እዚህ የሚቆሙ መስመሮች', m: 'ሜትር', km: 'ኪ.ሜ', ew: 'ባቡር', sn: 'ባቡር', atP: n => n + ' ላይ መቀየር'
+      back: 'ወደ መስመሮች', fromHere: 'ከዚህ ተነሳ', toHere: 'ወደዚህ ሂድ', stopsAt: 'እዚህ የሚቆሙ መስመሮች', m: 'ሜትር', km: 'ኪ.ሜ', ew: 'ባቡር', sn: 'ባቡር', atP: n => n + ' ላይ አውቶቡስ መቀየር'
     },
     en: {
       brand: 'Addis Bus', home: 'Home', trip: 'Trip', lines: 'Lines', saved: 'Mine', help: 'Help',
-      hero: 'Addis Ababa, by bus', lead: (l, s) => `${l} lines and ${s} stops in one place. See where to get on, where to change and where to get off.`, byTrip: 'From and to', byNum: 'Line number', numIn: 'Line number', numEg: 'For example 105', numHint: 'Type the number on the front of the bus.', numNone: q => `There is no line ${q}. Close ones:`, numAll: 'See all lines', find: 'Show me the bus', pick: 'Choose where you start and where you are going.',
+      hero: 'Addis Ababa, by bus', lead: (l, s) => `${l} lines and ${s} stops in one place. See where to get on, where to change and where to get off.`, byTrip: 'From and to', byNum: 'Line number', byAsk: 'Ask', askEg: 'I want to go to Bole', askQ: 'Where do you want to go?', askHint: 'Write it the way you would say it.', numIn: 'Line number', numEg: 'For example 105', numHint: 'Type the number on the front of the bus.', numNone: q => `There is no line ${q}. Close ones:`, numAll: 'See all lines', find: 'Show me the bus', pick: 'Choose where you start and where you are going.',
       homeP: 'Home', workP: 'Work', addHome: 'Add your home', addWork: 'Add your work', hi: n => `Hello ${n}, where to today?`,
       rideH: 'Ways across the city', kmN: n => 'about ' + n + ' km', atH: 'Where are you now?', board: 'Lines that start or pass here', bNo: 'Line', bTo: 'Going to', bVia: 'By way of', allAt: (n, p) => `See all ${n} lines at ${p}`,
       netH: 'The whole city on one map', netP: 'Every line, drawn from stop to stop. Tap a place to see its lines.', nStops: 'stops', nPlaces: 'places',
       tryH: 'Try one of these trips', ownH: 'What will you ride?', ownA: 'Red and yellow. The bus that has carried the city for generations.', ownS: 'Blue. On the main roads and out to the new neighbourhoods.', ownR: 'Two lines: Ayat to Tor Hailoch, and Kality to Atikilt Tera.', see: n => `See ${n} lines`,
       askH: 'Ask in your own words', askP: 'Type a line number, a place or a whole trip. The answer comes from the list of lines.', askIn: 'Line, place or trip', send: 'Ask', faqH: 'Common questions',
-      ex: ['From Megenagna to Piassa', 'Line 78', 'Which bus goes to Bole?'], a0: 'Hello! Type a line number, a place, or “from … to …”.', aLine: n => n > 1 ? `${n} lines have this number:` : 'Here is the line:', aPlace: (p, n) => `${n} ${n === 1 ? 'line stops' : 'lines stop'} at ${p}:`, aTrip: (a, b) => `From ${a} to ${b}:`, aNone: 'That is not in the list. Try only a line number or a neighbourhood.', open: 'See it all',
+      ex: ['I want to go to Bole', 'From Megenagna to Piassa', 'Line 78'], a0: 'Hello! Where do you want to go? For example, type “I want to go to Bole”.', aTo: p => `To ${p}. Where do you start?`, aFrom: p => `From ${p}. Where are you going?`, hereC: 'Where I am now', goTo: (p, n) => `${n} ${n === 1 ? 'line goes' : 'lines go'} to ${p}:`, aLine: n => n > 1 ? `${n} lines have this number:` : 'Here is the line:', aPlace: (p, n) => `${n} ${n === 1 ? 'line stops' : 'lines stop'} at ${p}:`, aTrip: (a, b) => `From ${a} to ${b}:`, aNone: 'That is not in the list. Try only a line number or a neighbourhood.', open: 'See it all',
       faq: [['Does it work without internet?', 'Yes. Open it once with internet and it stays on your phone.'], ['Does it tell me when the bus will come?', 'No. It tells you which line to take and where to get off. There is no arrival data to show.'], ['What if a line has changed?', 'That can happen. Ask the driver before you get on.'], ['Who sees my name and places?', 'Only you. Your name, home, work and trips never leave your phone.'], ['How do I use it?', 'Type where you are and where you are going. You see the line number, where to change and where to get off.']],
       meH: 'My page', meP: 'Save your home and work once, then see the way with one tap.', name: 'Name (optional)', favH: 'Saved lines', favNone: 'Open a line and tap the star to keep it here.', recNone: 'Trips you look up are kept here.', clear: 'Clear all', fav: 'Save', faved: 'Saved', goWork: 'Home to work', goHome: 'Work to home', footP: 'The bus and light rail lines of Addis Ababa, in Amharic and English.', unoff: 'This is not the official app of Anbessa, Sheger or the light rail.', other: 'አማርኛ', ask: 'Which bus gets me there?',
       from: 'From', to: 'To', here: 'Start from where I am', swap: 'Swap places', none: 'No place with that name. Try a neighbourhood close by.',
@@ -42,11 +42,11 @@
       locating: 'Finding where you are…', locFail: 'Your location is not available. Type a place instead.', locFar: 'There is no stop near you. Type a place instead.', locOk: (n, m) => `Closest stop: ${n}, about ${m} away`,
       direct: 'No change', change: n => n === 1 ? '1 change' : n + ' changes', sum: (s, k) => `${s} ${s === 1 ? 'stop' : 'stops'}, about ${k} km`,
       noTrip: 'No way found between these two places with up to three buses. Try another place close by.', same: 'You start and end at the same place.',
-      any: 'Take any of these:', towards: n => 'towards ' + n, more: n => n + (n === 1 ? ' more line' : ' more lines'), less: 'Show fewer', rideN: n => n === 1 ? 'Get off at the next stop' : `Get off at stop ${n}`, showStops: 'Show stops on the way', hideStops: 'Hide stops',
-      walk: (m, n) => n ? `Walk about ${m} to ${n}` : `Walk about ${m}`, changeHere: 'Change here', arrive: 'You are there',
+      any: 'Take any of these:', towards: n => 'towards ' + n, more: n => n + (n === 1 ? ' more line' : ' more lines'), less: 'Show fewer', showStops: 'Show stops on the way', hideStops: 'Hide stops',
+      walk: (m, n) => n ? `Walk about ${m} to ${n}` : `Walk about ${m}`, changeHere: 'Change bus here', changeP: 'Get off and take the other one', getOn: 'Get on here', offAt: (p, n) => n === 1 ? `Get off at the next stop, ${p}` : `Get off at ${p}, stop ${n}`, offP: p => `Get off at ${p}`, onP: p => `Get on at ${p}`, mapCh: p => `${p}: change`, then: 'Then', arrive: 'You are there', okFav: 'Saved. Find it under Mine.', okUnfav: 'Taken off your list.', okSwap: 'Start and end swapped.', okHome: 'Home saved.', okWork: 'Work saved.', okGone: 'Removed.',
       mine: 'Recent trips', remove: 'Remove', note: `<p>Lines can change, so ask the driver before you get on.</p>`,
       private: 'What you type stays on your phone.', findLine: 'Number or place', all: 'All', A: 'Anbessa', Sx: 'Sheger', R: 'Light rail', noLine: 'No line with that number or place.', stopsN: n => n + ' stops',
-      back: 'All lines', fromHere: 'Start here', toHere: 'Go here', stopsAt: 'Lines that stop here', m: 'm', km: 'km', ew: 'E–W', sn: 'S–N', atP: n => 'Change at ' + n
+      back: 'All lines', fromHere: 'Start here', toHere: 'Go here', stopsAt: 'Lines that stop here', m: 'm', km: 'km', ew: 'E–W', sn: 'S–N', atP: n => 'Change bus at ' + n
     }
   };
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('bus.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('bus.' + k, JSON.stringify(v)); } catch (e) {} } };
@@ -71,6 +71,16 @@
   const credit = '<a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
   const note = () => `<div class="note">${t.note}<p>${t.private}</p></div>`;
 
+  // ---------------------------------------------------------------- every touch shows: a ring where it landed, a word on what happened
+  addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('a,button,summary,[role=option]'); if (!b) return;
+    const q = b.getBoundingClientRect(), d = document.createElement('i'); d.className = 'tap';
+    d.style.left = (e.detail && e.clientX ? e.clientX : q.left + q.width / 2) + 'px'; d.style.top = (e.detail && e.clientY ? e.clientY : q.top + q.height / 2) + 'px';
+    document.body.append(d); setTimeout(() => d.remove(), 520);
+  }, true);
+  const toastBox = $('#toast'); let toastT = 0;
+  function toast(m) { toastBox.textContent = m; toastBox.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastBox.classList.remove('on'), 2600); }
+
   // ---------------------------------------------------------------- trip page
   function tripPage() {
     const view = $('#view');
@@ -78,7 +88,7 @@
       ${field('from', from, ICON.here, t.here)}${field('to', to, ICON.swap, t.swap)}</div><p class="said" role="status">${esc(said)}</p></section><div id="slot"></div><section class="pad" id="out"></section>`;
     wire($('.from'), i => { from = i; said = ''; go(); }); wire($('.to'), i => { to = i; go(); });
     $('.from .in').onclick = () => locate();
-    $('.to .in').onclick = () => { [from, to] = [to, from]; said = ''; go(); turn(); };
+    $('.to .in').onclick = () => { [from, to] = [to, from]; said = ''; go(); turn(); toast(t.okSwap); };
     seat(); results();
   }
   // on a phone the map sits inside the page, on a wide screen beside it
@@ -110,8 +120,9 @@
     list.onclick = e => { const li = e.target.closest('[data-i]'); if (li) pick(+li.dataset.i); };
     input.onblur = () => { if (!list.hidden) { input.value = old; close(); } };
   }
-  function locate(done) {
-    const say = m => { said = m; const p = $('.said'); if (p) p.textContent = m; };
+  function locate(done, tell) {
+    const busy = on => $$('.from .in,[data-here]').forEach(b => b.classList.toggle('busy', on));
+    const say = m => { busy(m === t.locating); if (tell) return tell(m); said = m; const p = $('.said'); if (p) p.textContent = m; };
     if (!navigator.geolocation) return say(t.locFail);
     say(t.locating);
     navigator.geolocation.getCurrentPosition(g => {
@@ -133,7 +144,7 @@
     if (from === null || to === null) {
       const mine = recent.filter(r => byId[r[0]] !== undefined && byId[r[1]] !== undefined);
       out.innerHTML = (mine.length ? `<h2 class="head">${t.mine}</h2><ul class="mine">${mine.map((r, k) => `<li><a href="#/trip/${r[0]}/${r[1]}">${tripName(byId[r[0]], byId[r[1]])}</a><button type="button" data-k="${k}" aria-label="${t.remove}">${ICON.x}</button></li>`).join('')}</ul>` : '');
-      $$('.mine button', out).forEach(b => { b.onclick = () => { const r = mine[b.dataset.k]; recent = recent.filter(x => x !== r); store.set('trips', recent); results(); }; });
+      $$('.mine button', out).forEach(b => { b.onclick = () => { const r = mine[b.dataset.k]; recent = recent.filter(x => x !== r); store.set('trips', recent); results(); toast(t.okGone); }; });
       return Map.city(from);
     }
     if (from === to) { out.innerHTML = `<p>${t.same}</p>`; return Map.city(from); }
@@ -154,18 +165,21 @@
     const rides = f.legs.filter(l => !l.walk), stops = rides.reduce((a, l) => a + l.options[0].stops, 0), on = k === openTrip;
     return `<article class="trip${on ? ' open' : ''}"><button type="button" aria-expanded="${on}"><span class="buses">${rides.map(l => plate(L[l.options[0].line])).join('<i></i>')}</span><span class="sum"><b>${f.changes === 1 ? esc(t.atP(name(f.at[0]))) : f.changes ? t.change(f.changes) : t.direct}</b>${lang === 'am' ? '፣ ' : ', '}${t.sum(stops, Math.max(1, Math.round(f.km)))}</span></button>${on ? steps(f) : ''}</article>`;
   }
+  // where one bus is left for another: both numbers and what to do, in a yellow box
+  const some = l => l.options.slice(0, 2).map(o => plate(L[o.line])).join('') + (l.options.length > 2 ? '<em>…</em>' : '');
+  const changeBox = (a, b) => `<div class="chg">${icon('sort-alt')}<div><b>${t.changeHere}</b><span>${t.changeP}</span></div><p>${some(a)}${icon('arrow-left')}${some(b)}</p></div>`;
   function steps(f) {
-    let h = '';
+    let h = ''; const ride = n => f.legs.slice(0, n).reverse().find(l => !l.walk);
     f.legs.forEach((l, n) => {
-      const last = f.legs[n - 1], again = last && last.walk && S[last.from][2] === S[last.to][2];
+      const last = f.legs[n - 1], next = f.legs[n + 1], again = last && last.walk && S[last.from][2] === S[last.to][2];
       if (l.walk) {
         const same = S[l.from][2] === S[l.to][2];
-        h += `<div class="leg walk"><i class="dot"></i><h3>${esc(spot(l.from))}</h3><p class="onfoot">${icon('walking')}${t.walk(dist(l.km), same ? '' : esc(spot(l.to)))}</p></div>`; return;
+        h += `<div class="leg walk"><i class="dot"></i><h3>${esc(spot(l.from))}</h3>${ride(n) && next ? changeBox(ride(n), next) : ''}<p class="onfoot">${icon('walking')}${t.walk(dist(l.km), same ? '' : esc(spot(l.to)))}</p></div>`; return;
       }
       const o = l.options, D = X.dirs[o[0].d], mid = D.stops.slice(o[0].on + 1, o[0].off);
-      h += `<div class="leg c-${L[o[0].line][1]}">${again ? '' : `<i class="dot"></i><h3>${esc(spot(l.from))}</h3>`}${last && !last.walk ? `<p>${t.changeHere}</p>` : ''}${o.length > 1 ? `<p>${t.any}</p>` : ''}
+      h += `<div class="leg c-${L[o[0].line][1]}">${again ? '' : `<i class="dot"></i><h3>${esc(spot(l.from))}</h3>`}${last && !last.walk ? changeBox(last, l) : ''}<p>${o.length > 1 ? t.any : t.getOn}</p>
         <div class="take">${o.map((x, i) => { const d = X.dirs[x.d].stops; return `<a href="${lineUrl(x.line)}"${i > 2 ? ' hidden' : ''}>${plate(L[x.line])}<span>${esc(t.towards(spot(d[d.length - 1])))}</span></a>`; }).join('')}</div>${o.length > 3 ? `<button class="link" type="button" data-flip="take" data-more="${t.more(o.length - 3)}" data-less="${t.less}">${t.more(o.length - 3)}</button>` : ''}
-        ${o.length > 1 ? '' : `<p>${t.rideN(o[0].stops)}</p>`}${mid.length && o.length === 1 ? `<button class="link" type="button" data-flip="mid" data-more="${t.showStops}" data-less="${t.hideStops}" aria-expanded="false">${t.showStops}</button><ol class="mid" hidden>${mid.map(s => `<li>${esc(spot(s))}</li>`).join('')}</ol>` : ''}</div>`;
+        <p class="off">${esc(o.length > 1 ? t.offP(spot(l.to)) : t.offAt(spot(l.to), o[0].stops))}</p>${mid.length && o.length === 1 ? `<button class="link" type="button" data-flip="mid" data-more="${t.showStops}" data-less="${t.hideStops}" aria-expanded="false">${t.showStops}</button><ol class="mid" hidden>${mid.map(s => `<li>${esc(spot(s))}</li>`).join('')}</ol>` : ''}</div>`;
     });
     return `<div class="steps">${h}<div class="leg end"><i class="dot"></i><h3>${esc(name(to))}</h3><p>${t.arrive}</p></div></div>`;
   }
@@ -211,7 +225,7 @@
   // ---------------------------------------------------------------- saved lines
   const key = i => L[i][1] + L[i][0], keyed = {}; L.forEach((l, i) => { keyed[key(i)] = i; });
   const star = i => `<button type="button" class="star" data-star="${key(i)}" aria-pressed="${favs.includes(key(i))}">${icon('star-line')}${icon('star')}<span>${favs.includes(key(i)) ? t.faved : t.fav}</span></button>`;
-  function wireStar() { $$('[data-star]').forEach(b => { b.onclick = () => { const k = b.dataset.star; favs = favs.includes(k) ? favs.filter(x => x !== k) : [k, ...favs]; store.set('fav', favs); const on = favs.includes(k); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? t.faved : t.fav; }; }); }
+  function wireStar() { $$('[data-star]').forEach(b => { b.onclick = () => { const k = b.dataset.star; favs = favs.includes(k) ? favs.filter(x => x !== k) : [k, ...favs]; store.set('fav', favs); const on = favs.includes(k); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? t.faved : t.fav; toast(on ? t.okFav : t.okUnfav); }; }); }
 
   // ---------------------------------------------------------------- home page
   const named = n => P.findIndex(p => p[0] === n && p[3] === Math.max(...P.filter(q => q[0] === n).map(q => q[3])));
@@ -219,7 +233,7 @@
   const TRY = [['Jemo 1', 'CMC'], ['Bole', 'Merkato'], ['Ayat', 'Mexico'], ['Bole Arabsa', 'Piassa'], ['Shiro Meda', 'Kality'], ['Alem Bank', 'Megenagna']].map(p => p.map(named)).filter(p => p[0] >= 0 && p[1] >= 0);
   const nOf = k => L.filter(l => l[1] === k).length, big = n => n.toLocaleString('en-US');
   let planMode = 'trip';
-  function mode(m) { planMode = m; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('.bynum').hidden = m !== 'num'; $('.bytrip').hidden = m === 'num'; if (m === 'num') hits(); }
+  function mode(m) { planMode = m; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); $('.bynum').hidden = m !== 'num'; $('.bytrip').hidden = m !== 'trip'; $('.byask').hidden = m !== 'ask'; if (m === 'num') hits(); }
   // exact number first, then those that begin with it; if none, the nearest numbers
   function byNumber(q) {
     q = q.toLowerCase().replace(/^(sh|ab)\s*(?=\d)/, '').replace(/[^a-z0-9-]/g, ''); if (!q) return { list: [], none: false };
@@ -247,7 +261,7 @@
     from = to = null; said = '';
     const h = new Date().getHours(), night = h >= 19 || h < 6, H = saved('home'), W = saved('work');
     $('#view').innerHTML = `<section class="hero${night ? ' night' : ''}">${Scene.city(...(lang === 'am' ? ['መገናኛ', 'ጀሞ'] : ['MEGENAGNA', 'JEMO']))}<div class="wrap"><div class="say"><h1>${me.name ? esc(t.hi(me.name)) : t.hero}</h1><p>${t.lead(L.length, big(S.length))}</p></div>
-      <div class="plan"><div class="seg" role="group"><button type="button" data-mode="trip">${t.byTrip}</button><button type="button" data-mode="num">${t.byNum}</button></div><form class="bynum" hidden><div class="numbox"><label for="num">${t.numIn}</label><input id="num" type="text" inputmode="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${t.numEg}"></div><div id="hits" aria-live="polite"></div></form><form class="bytrip"><div class="fields">${field('from', null, ICON.here, t.here)}${field('to', null, ICON.swap, t.swap)}</div><div class="quick">${H === null ? `<a href="#/saved">${homeIcon}${t.addHome}</a>` : `<button type="button" data-to="${H}">${homeIcon}${t.homeP}</button>`}${W === null ? `<a href="#/saved">${workIcon}${t.addWork}</a>` : `<button type="button" data-to="${W}">${workIcon}${t.workP}</button>`}</div><button class="btn wide" type="submit">${t.find}</button><p class="said" role="status"></p></form></div></div></section>
+      <div class="plan"><div class="seg" role="group"><button type="button" data-mode="trip">${t.byTrip}</button><button type="button" data-mode="num">${t.byNum}</button><button type="button" data-mode="ask">${t.byAsk}</button></div><form class="byask" hidden><div class="numbox"><label for="ask0">${t.askQ}</label><input id="ask0" type="text" autocomplete="off" enterkeyhint="search" placeholder="${t.askEg}"></div><p class="small">${t.askHint}</p><div class="exs">${t.ex.slice(0, 2).map(e => `<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div><button class="btn" type="submit">${t.find}</button></form><form class="bynum" hidden><div class="numbox"><label for="num">${t.numIn}</label><input id="num" type="text" inputmode="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${t.numEg}"></div><div id="hits" aria-live="polite"></div></form><form class="bytrip"><div class="fields">${field('from', null, ICON.here, t.here)}${field('to', null, ICON.swap, t.swap)}</div><div class="quick">${H === null ? `<a href="#/saved">${homeIcon}${t.addHome}</a>` : `<button type="button" data-to="${H}">${homeIcon}${t.homeP}</button>`}${W === null ? `<a href="#/saved">${workIcon}${t.addWork}</a>` : `<button type="button" data-to="${W}">${workIcon}${t.workP}</button>`}</div><button class="btn wide" type="submit">${t.find}</button><p class="said" role="status"></p></form></div></div></section>
       <section class="rides"><div class="wrap ridehead"><h2>${t.rideH}</h2><div class="pills">${['', 'A', 'S', 'R'].map(k => `<button type="button" data-ride="${k}" aria-pressed="${k === ''}">${k ? `<i class="d-${k}"></i>` : ''}${k === '' ? t.all : k === 'S' ? t.Sx : t[k]}</button>`).join('')}</div></div><div class="deck" id="deck" tabindex="0" role="group" aria-label="${t.rideH}"></div></section>
       <section class="wrap boardband"><div class="crossing">${Scene.crossing()}<h2>${t.atH}</h2>${HUBS.map((i, k) => `<button type="button" data-hub="${k}" style="--x:${PIN[k][0]};--y:${PIN[k][1]}">${icon('marker')}<span>${esc(name(i))}</span></button>`).join('')}</div><div class="boardside"><h2>${t.board}</h2><div id="board"></div></div></section>
       <section class="wrap tries"><h2>${t.tryH}</h2><div class="trygrid">${TRY.map(([a, z]) => { const f = X.trips(a, z)[0]; if (!f) return ''; const rides = f.legs.filter(l => !l.walk); return `<a href="#/trip/${idOf(a)}/${idOf(z)}"><b>${esc(name(a))}</b><span class="track">${rides.map(l => `<i class="c-${L[l.options[0].line][1]}">${plate(L[l.options[0].line])}</i>`).join('')}</span><b>${esc(name(z))}</b><small>${f.changes ? esc(t.atP(name(f.at[0]))) : t.direct}</small></a>`; }).join('')}</div></section>
@@ -256,13 +270,13 @@
     const set = (k, i) => { if (k === 'from') from = i; else to = i; $('#f-' + k).value = name(i); $('.' + k + ' .list').hidden = true; if (from !== null && to !== null) go(); else $('#f-' + (k === 'from' ? 'to' : 'from')).focus(); };
     wire($('.from'), i => set('from', i)); wire($('.to'), i => set('to', i));
     $('.from .in').onclick = () => locate(i => set('from', i));
-    $('.to .in').onclick = () => { [from, to] = [to, from]; $('#f-from').value = from === null ? '' : name(from); $('#f-to').value = to === null ? '' : name(to); $('.to .in').classList.toggle('turned'); };
+    $('.to .in').onclick = () => { [from, to] = [to, from]; $('#f-from').value = from === null ? '' : name(from); $('#f-to').value = to === null ? '' : name(to); $('.to .in').classList.toggle('turned'); if (from !== null || to !== null) toast(t.okSwap); };
     $$('[data-to]').forEach(b => { b.onclick = () => set('to', +b.dataset.to); });
     $('.bytrip').onsubmit = e => { e.preventDefault(); if (from !== null && to !== null) go(); else { $('.plan .said').textContent = t.pick; $('#f-' + (from === null ? 'from' : 'to')).focus(); } };
     $$('[data-hub]').forEach(b => { b.onclick = () => { hub = +b.dataset.hub; board(); }; });
     $$('[data-ride]').forEach(b => { b.onclick = () => deck(b.dataset.ride); });
-    $('.askform').onsubmit = e => { e.preventDefault(); toAsk($('#ask1').value); }; $$('.exs button').forEach(b => { b.onclick = () => toAsk(b.dataset.ex); });
-    $$('[data-mode]').forEach(b => { b.onclick = () => { mode(b.dataset.mode); $(b.dataset.mode === 'num' ? '#num' : '#f-from').focus(); }; });
+    $('.askform').onsubmit = e => { e.preventDefault(); toAsk($('#ask1').value); }; $('.byask').onsubmit = e => { e.preventDefault(); if ($('#ask0').value.trim()) toAsk($('#ask0').value); else $('#ask0').focus(); }; $$('.exs button').forEach(b => { b.onclick = () => toAsk(b.dataset.ex); });
+    $$('[data-mode]').forEach(b => { b.onclick = () => { mode(b.dataset.mode); $({ num: '#num', ask: '#ask0', trip: '#f-from' }[b.dataset.mode]).focus(); }; });
     $('#num').oninput = hits; $('.bynum').onsubmit = e => { e.preventDefault(); const a = $('#hits a'); if (a && $('#num').value.trim()) location.hash = a.getAttribute('href'); };
     if (window.IntersectionObserver) new IntersectionObserver((e, o) => { const h = $('.hero'); if (!h) return o.disconnect(); h.classList.toggle('rest', !e[e.length - 1].isIntersecting); }).observe($('.hero'));
     mode(planMode); deck(''); board(); netMap();
@@ -297,40 +311,69 @@
       ${from !== null && to !== null ? `<div class="two"><a class="btn" href="#/trip/${idOf(from)}/${idOf(to)}">${t.goWork}</a><a class="btn line" href="#/trip/${idOf(to)}/${idOf(from)}">${t.goHome}</a></div>` : ''}<p class="small">${t.private}</p></div>
       <div><div class="head"><h2>${t.mine}</h2>${mine.length ? `<button type="button" class="link" id="clr">${t.clear}</button>` : ''}</div>${mine.length ? `<ul class="mine">${mine.map(r => `<li><a href="#/trip/${r[0]}/${r[1]}">${tripName(byId[r[0]], byId[r[1]])}</a></li>`).join('')}</ul>` : `<p class="empty">${t.recNone}</p>`}
       <div class="head" style="margin-top:32px"><h2>${t.favH}</h2></div>${fl.length ? `<div class="rows">${fl.map(row).join('')}</div>` : `<p class="empty">${t.favNone}</p>`}</div></div></section>`;
-    const keep = (k, v) => { if (v === null) delete me[k]; else me[k] = v; store.set('me', me); savedPage(); };
+    const keep = (k, v) => { if (v === null) delete me[k]; else me[k] = v; store.set('me', me); savedPage(); toast(v === null ? t.okGone : k === 'home' ? t.okHome : t.okWork); };
     wire($('.from'), i => keep('home', idOf(i))); wire($('.to'), i => keep('work', idOf(i)));
     $('.from .in').onclick = () => keep('home', null); $('.to .in').onclick = () => keep('work', null);
     $('#nm').oninput = e => { const v = e.target.value.trim(); if (v) me.name = v; else delete me.name; store.set('me', me); };
-    if ($('#clr')) $('#clr').onclick = () => { recent = []; store.set('trips', recent); savedPage(); };
+    if ($('#clr')) $('#clr').onclick = () => { recent = []; store.set('trips', recent); savedPage(); toast(t.okGone); };
   }
 
   // ---------------------------------------------------------------- ask: answers come from the list of lines, on the phone
   let talk = [], pending = '';
   function toAsk(q) { if (!q.trim()) return; pending = q; if (location.hash === '#/help') route(); else location.hash = '#/help'; }
-  const STOP = /^(the|a|an|how|do|does|i|to|get|go|goes|going|which|what|bus|buses|line|route|number|no|from|at|in|for|me|is|there|can|take|please|where|ቁጥር|አውቶቡስ|ባስ|የሚሄድ|የሚሄደው|የትኛው|ነው|መስመር|እንዴት|ልሂድ|መሄድ|እፈልጋለሁ|ይሄዳል|ወደ|ከ|አለ)$/i;
-  function placeIn(text) {
-    const w = text.replace(/[?!.,፣።፤"“”]/g, ' ').split(/\s+/).filter(x => x && !STOP.test(x));
+  const STOP = /^(the|a|an|how|do|does|i|im|i'm|am|to|get|go|goes|going|want|wanna|need|like|would|reach|which|what|bus|buses|line|route|number|no|from|at|in|for|me|my|is|there|can|could|take|please|where|now|ቁጥር|አውቶቡስ|ባስ|የሚሄድ|የሚሄደው|የሚሄዱ|የትኛው|ነው|ነኝ|ያለሁት|መስመር|እንዴት|ልሂድ|መሄድ|ለመሄድ|መድረስ|እፈልጋለሁ|እፈልጋለው|ፈልጌ|ፈልጌነበር|ነበር|ይሄዳል|እሄዳለሁ|ምን|ልያዝ|እይዛለሁ|እባክህ|እባክሽ|አሁን|እኔ|ወደ|ከ|ድረስ|አለ)$/i;
+  const words = text => text.replace(/[?!.,፣።፤"“”]/g, ' ').split(/\s+/).filter(x => x && !STOP.test(x));
+  // the longest run of words that is a place, and the words that are left
+  function seek(w) {
     for (let n = Math.min(4, w.length); n > 0; n--) for (let i = 0; i + n <= w.length; i++) {
       const part = w.slice(i, i + n).join(' '), forms = [part, part.replace(/^(ከ|ለ|በ|ወደ)/, '')].filter(x => x.length > 1);
-      for (const f of forms) { const p = X.findPlaces(f, 1)[0]; if (p === undefined) continue; const q = X.fold(f).replace(/ /g, ''), ok = [P[p][0], P[p][1], ...P[p][4]].filter(Boolean).some(z => { const m = X.fold(z).replace(/ /g, ''); return m.startsWith(q) || (q.length > 3 && m.length > 3 && X.bones(q) === X.bones(m) && X.bones(q).length > 1); }); if (ok) return p; }
+      for (const f of forms) { const p = X.findPlaces(f, 1)[0]; if (p === undefined) continue; const q = X.fold(f).replace(/ /g, ''), ok = [P[p][0], P[p][1], ...P[p][4]].filter(Boolean).some(z => { const m = X.fold(z).replace(/ /g, ''); return m.startsWith(q) || (q.length > 3 && m.length > 3 && X.bones(q) === X.bones(m) && X.bones(q).length > 1); }); if (ok) return { p, used: w.slice(i, i + n), rest: [...w.slice(0, i), ...w.slice(i + n)] }; }
     }
     return null;
   }
-  function answer(q) {
-    const s = q.trim(), am = s.match(/^\s*ከ\s*(.+?)\s+(?:ወደ|እስከ)\s*(.+)$/), en = s.match(/(?:from\s+)?(.+?)\s+(?:to|>|→|-)\s+(.+)$/i), pair = am || (/\bfrom\b|>|→| - /i.test(s) || !/\b(how|which|what|goes?|get)\b/i.test(s) ? en : null);
-    if (pair) { const a = placeIn(pair[1].replace(/^.*\bfrom\s+/i, '')), b = placeIn(pair[2]); if (a !== null && b !== null && a !== b) { const f = X.trips(a, b)[0]; if (f) return { text: t.aTrip(name(a), name(b)), html: tripMini(f, a, b) }; } }
-    const num = (s.match(/\b([a-d]?\d{1,3}[a-z]{0,3})\b/i) || [])[1];
-    if (num) { const hit = order.filter(i => L[i][0].toLowerCase() === num.toLowerCase()); if (hit.length) return { text: t.aLine(hit.length), html: `<div class="rows">${hit.map(row).join('')}</div>` }; }
-    const p = placeIn(s); if (p !== null) { const l = order.filter(i => at[p].has(i)); return { text: t.aPlace(name(p), l.length), html: `<div class="rows">${l.slice(0, 5).map(row).join('')}</div>${l.length > 5 ? `<a class="link" href="#/place/${idOf(p)}">${esc(t.allAt(l.length, name(p)))}</a>` : ''}` }; }
-    return { text: t.aNone, html: '' };
+  const placeIn = text => { const f = seek(words(text)); return f ? f.p : null; };
+  function pairIn(s) {
+    const am = s.match(/^\s*ከ\s*(.+?)\s+(?:ወደ|እስከ)\s*(.+)$/), back = s.match(/^(.*)\bfrom\s+(.+)$/i), en = s.match(/(?:from\s+)?(.+?)\s+(?:to|>|→|-)\s+(.+)$/i);
+    const tries = [am && [am[1], am[2]], en && (/\bfrom\b|>|→| - /i.test(s) || !/\b(how|which|what|goes?|going|get|want|need|take)\b/i.test(s)) && [en[1].replace(/^.*\bfrom\s+/i, ''), en[2]], back && back[1].trim() && [back[2], back[1]]];
+    for (const x of tries) if (x) { const a = placeIn(x[0]), b = placeIn(x[1]); if (a !== null && b !== null && a !== b) return [a, b]; }
+    // "ከመገናኛ ቦሌ" and "ቦሌ ከመገናኛ": the word that begins with ከ is the start
+    const w = words(s), k = w.findIndex(x => /^ከ./.test(x)); if (k < 0) return null;
+    const a = seek(w.slice(k)); if (!a || !/^ከ/.test(a.used[0])) return null; const b = seek([...w.slice(0, k), ...a.rest]); return b && b.p !== a.p ? [a.p, b.p] : null;
   }
-  function tripMini(f, a, b) { const r = f.legs.filter(l => !l.walk); return `<ol class="mini">${r.map(l => `<li>${plate(L[l.options[0].line])}<span>${esc(spot(l.from))} – ${esc(spot(l.to))}</span></li>`).join('')}</ol><a class="link" href="#/trip/${idOf(a)}/${idOf(b)}">${t.open}</a>`; }
+  // m: { q: what was typed, i: a place that was tapped }, ctx: the half of a trip that is already known
+  function answer(m, ctx) {
+    const s = m.q.trim(), pair = m.i === undefined ? pairIn(s) : null; if (pair) return tripAnswer(...pair);
+    const found = m.i === undefined ? seek(words(s)) : { p: m.i, used: [] }, num = m.i === undefined ? (s.match(/\b([a-d]?\d{1,3}[a-z]{0,3})\b/i) || [])[1] : '';
+    if (num && !(found && found.used.length > 1 && found.used.includes(num))) { const hit = order.filter(i => L[i][0].toLowerCase() === num.toLowerCase()); if (hit.length) return { text: t.aLine(hit.length), html: `<div class="rows">${hit.map(row).join('')}</div>` }; }
+    if (!found) return { text: t.aNone, html: '', wait: ctx };
+    const p = found.p, starts = /\bfrom\b|(^|\s)ከ/i.test(s), goes = /\b(to|go|going|reach)\b|ወደ|መሄድ|ልሂድ|የሚሄድ|እሄዳለሁ|መድረስ/i.test(s);
+    if (ctx && ctx.to !== undefined && (starts || !goes)) return tripAnswer(p, ctx.to);
+    if (ctx && ctx.from !== undefined && !starts) return tripAnswer(ctx.from, p);
+    const all = order.filter(i => at[p].has(i)), more = all.length > 3 ? `<a class="link" href="#/place/${idOf(p)}">${esc(t.allAt(all.length, name(p)))}</a>` : '';
+    return { text: starts && !goes ? t.aFrom(name(p)) : t.aTo(name(p)), wait: starts && !goes ? { from: p } : { to: p }, p, html: starts && !goes ? '' : `<p class="small">${esc(t.goTo(name(p), all.length))}</p><div class="rows">${all.slice(0, 3).map(row).join('')}</div>${more}` };
+  }
+  function tripAnswer(a, b) { if (a === b) return { text: t.same, html: '' }; const f = X.trips(a, b)[0]; return f ? { text: t.aTrip(name(a), name(b)), html: tripMini(f, a, b) } : { text: t.noTrip, html: '' }; }
+  function tripMini(f, a, b) {
+    const foot = l => S[l.from][2] === S[l.to][2] ? '' : `<span>${t.walk(dist(l.km), esc(spot(l.to)))}</span>`, r = f.legs, end = r.length - 1;
+    return `<ol class="mini">${r.map((l, k) => l.walk
+      ? (k && k < end ? `<li class="chg">${icon('sort-alt')}<div><b>${t.changeHere}</b>${foot(l)}</div></li>` : foot(l) && `<li class="afoot">${icon('walking')}${foot(l)}</li>`)
+      : `${k && !r[k - 1].walk ? `<li class="chg">${icon('sort-alt')}<div><b>${t.changeHere}</b></div></li>` : ''}<li>${plate(L[l.options[0].line])}<span>${esc(t.onP(spot(l.from)))}<br><b>${esc(t.offP(spot(l.to)))}</b></span></li>`).join('')}</ol><a class="btn" href="#/trip/${idOf(a)}/${idOf(b)}">${t.open}</a>`;
+  }
   function helpPage() {
     $('#view').innerHTML = `<section class="wrap page helpcols"><div class="chat"><h1>${t.askH}</h1><div class="talk" role="log" aria-live="polite"></div><form class="askform"><input id="ask1" type="text" autocomplete="off" aria-label="${t.askH}" placeholder="${t.askIn}"><button class="btn" type="submit">${t.send}</button></form><div class="exs">${t.ex.map(e => `<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div></div>
       <div class="faq"><h2>${t.faqH}</h2>${t.faq.map((q, i) => `<details${i ? '' : ' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></section>`;
-    const box = $('.talk'), draw = () => { box.innerHTML = `<div class="it"><p>${t.a0}</p></div>` + talk.map(q => { const a = answer(q); return `<div class="you"><p>${esc(q)}</p></div><div class="it"><p>${esc(a.text)}</p>${a.html}</div>`; }).join(''); const last = $$('.you', box).pop(); if (last) box.scrollTop = last.offsetTop - box.offsetTop - 8; };
-    const say = q => { if (!q.trim()) return; talk = [...talk, q.trim()].slice(-12); draw(); };
-    $('.askform').onsubmit = e => { e.preventDefault(); say($('#ask1').value); $('#ask1').value = ''; }; $$('.exs button').forEach(b => { b.onclick = () => say(b.dataset.ex); });
+    const box = $('.talk');
+    // the other half of the trip can be tapped: where I am, home, work and the big stations
+    const chips = w => { const other = w.to === undefined ? w.from : w.to; return `<div class="exs pickp">${w.to === undefined ? '' : `<button type="button" data-here>${ICON.here}${t.hereC}</button>`}${[['home', homeIcon, t.homeP], ['work', workIcon, t.workP]].map(([k, ic, n]) => saved(k) === null || saved(k) === other ? '' : `<button type="button" data-pl="${saved(k)}">${ic}${n}</button>`).join('')}${HUBS.filter(i => i !== other).slice(0, 5).map(i => `<button type="button" data-pl="${i}">${esc(name(i))}</button>`).join('')}</div>`; };
+    const draw = () => {
+      let ctx = null;
+      box.innerHTML = `<div class="it"><p>${t.a0}</p></div>` + talk.map((m, k) => { const a = answer(m, ctx); ctx = a.wait || null; return `<div class="you"><p>${esc(m.i === undefined ? m.q : name(m.i))}</p></div><div class="it"><p>${esc(a.text)}</p>${ctx && k === talk.length - 1 ? chips(ctx) + '<p class="small" id="loc" role="status"></p>' : ''}${a.html}</div>`; }).join('');
+      $$('[data-pl]', box).forEach(b => { b.onclick = () => say('', +b.dataset.pl); });
+      if ($('[data-here]', box)) $('[data-here]', box).onclick = () => locate(i => say('', i), m => { if ($('#loc')) $('#loc').textContent = m; });
+      const last = $$('.you', box).pop(); if (last) box.scrollTop = last.offsetTop - box.offsetTop - 8;
+    };
+    const say = (q, i) => { if (i === undefined && !q.trim()) return; talk = [...talk, i === undefined ? { q: q.trim() } : { q: '', i }].slice(-12); draw(); };
+    $('.askform').onsubmit = e => { e.preventDefault(); say($('#ask1').value); $('#ask1').value = ''; }; $$('.chat>.exs button').forEach(b => { b.onclick = () => say(b.dataset.ex); });
     if (pending) { const q = pending; pending = ''; say(q); } else draw();
   }
 
@@ -391,7 +434,7 @@
         const parts = f.legs.map(l => l.walk ? { w: [xy(l.from), xy(l.to)] } : { p: street(X.dirs[l.options[0].d].stops.slice(l.options[0].on, l.options[0].off + 1)), c: COL[L[l.options[0].line][1]], a: l.options[0] });
         const rides = parts.filter(q => q.p), pts = parts.flatMap(q => q.p || q.w), marks = [];
         const first = f.legs[0], end = f.legs[f.legs.length - 1];
-        marks.push([xy(first.from), name(from)]); rides.slice(1).forEach((r, i) => marks.push([r.p[0], name(f.at[i])])); marks.push([xy(end.to), name(to)]);
+        marks.push([xy(first.from), name(from)]); rides.slice(1).forEach((r, i) => marks.push([r.p[0], t.mapCh(name(f.at[i]))])); marks.push([xy(end.to), name(to)]);
         marks[0][0] = parts[0].p ? parts[0].p[0] : marks[0][0]; const z = parts[parts.length - 1]; if (z.p) marks[marks.length - 1][0] = z.p[z.p.length - 1];
         paint = (px, w, h) => {
           over.innerHTML = parts.map(q => q.p ? path(q.p.map(px), q.c) : (a => `<path class="foot" d="M${a[0]}L${a[1]}"/>`)(q.w.map(px))).join('') + marks.map((m, i) => ring(px(m[0]), i === marks.length - 1)).join('');
@@ -425,7 +468,7 @@
       trip(f) {
         let all = []; const rides = f.legs.filter(l => !l.walk);
         f.legs.forEach(l => { if (l.walk) { const w = [spotAt(l.from), spotAt(l.to)]; G.walk(w); all.push(...w); return; } const o = l.options[0], st = X.dirs[o.d].stops.slice(o.on, o.off + 1), w = road(st); G.way(w, COLOR[L[o.line][1]]); st.slice(1, -1).forEach(s => G.mark(spotAt(s), 'stop', spot(s))); all.push(...w); });
-        G.mark(spotAt(f.legs[0].from), 'start', name(from)); rides.slice(1).forEach((l, i) => G.mark(spotAt(l.from), 'start', name(f.at[i]))); G.mark(spotAt(f.legs[f.legs.length - 1].to), 'end', name(to)); G.fit(all);
+        G.mark(spotAt(f.legs[0].from), 'start', name(from)); rides.slice(1).forEach((l, i) => G.mark(spotAt(l.from), 'start change', t.mapCh(name(f.at[i])))); G.mark(spotAt(f.legs[f.legs.length - 1].to), 'end', name(to)); G.fit(all);
       },
       line(l, st) { const w = road(st), n = st.length; G.way(w, COLOR[l[1]]); st.slice(1, -1).forEach(s => G.mark(spotAt(s), 'stop', spot(s), () => { location.hash = '#/place/' + idOf(S[s][2]); })); G.mark(spotAt(st[0]), 'start', spot(st[0])); G.mark(spotAt(st[n - 1]), 'end', spot(st[n - 1])); G.fit(w); },
       place(i) { [...at[i]].forEach(k => G.thin(road(L[k][2][0]), COLOR[L[k][1]])); const s = X.stopsOf[i]; s.forEach(x => G.mark(spotAt(x), 'stop', '')); G.mark(spotAt(s[0]), 'end', name(i)); const c = spotAt(s[0]); G.fit([[c[0] + .02, c[1] - .02], [c[0] - .02, c[1] + .02]]); }
@@ -433,7 +476,7 @@
     const show = () => { if (!last) return; if (G) { G.speak(lang); G.clear(); onStreets[last[0]](...last[1]); } else Drawn[last[0]](...last[1]); };
     const call = k => (...a) => {
       last = [k, a]; show();
-      if (!asked) { asked = true; streetMap(mapBox, lang, !wide.matches, g => { G = g; mapBox.classList.add('real'); mapBox.removeAttribute('aria-hidden'); show(); }, () => { G = null; mapBox.classList.remove('real'); const e = $('.street', mapBox); if (e) e.remove(); show(); }); }
+      if (!asked) { asked = true; mapBox.classList.add('loading'); streetMap(mapBox, lang, !wide.matches, g => { G = g; mapBox.classList.remove('loading'); mapBox.classList.add('real'); mapBox.removeAttribute('aria-hidden'); show(); }, () => { G = null; mapBox.classList.remove('real', 'loading'); const e = $('.street', mapBox); if (e) e.remove(); show(); }); }
     };
     return { city: call('city'), trip: call('trip'), line: call('line'), place: call('place') };
   })();
