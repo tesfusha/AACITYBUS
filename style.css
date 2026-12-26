@@ -401,3 +401,6 @@ body:not(.split) #map{display:none}
 .train{animation:pass 26s .4s linear infinite}
 @media(max-width:899px){.shift{transform:translateX(-205px)}}
 @media(prefers-reduced-motion:reduce){.taxi{display:none}}
+.brand img{display:block;height:38px;width:auto}.flogo{height:46px;width:auto;margin-bottom:12px}
+@media(max-width:899px){.brand img{height:35px}}
+@media(max-width:379px){.brand img{height:30px}}

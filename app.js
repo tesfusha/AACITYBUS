@@ -412,10 +412,10 @@
   const NI = { '': ic('M4 11l8-7 8 7v9h-5v-6H9v6H4z'), trip: ic('M6 3a3 3 0 0 1 1 5.8V13h10V9.8a3 3 0 1 1 2 0V15H7v.2A3 3 0 1 1 5 15.200V8.800A3 3 0 0 1 6 3z'), lines: ic('M5 4h14v12a2 2 0 0 1-1 1.700V20h-3v-2H9v2H6v-2.300A2 2 0 0 1 5 16zM7 6v5h10V6zM8 13v2h2v-2zM14 13v2h2v-2z'), saved: ic('M12 3l2.700 5.800 6.300.800-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.800z'), help: ic('M4 4h16v12h-8l-5 4v-4H4zM8 8v2h8V8zM8 11.500v1.500h5v-1.500z') };
   function route() {
     const [page, a, b] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-    document.documentElement.lang = lang; t = T[lang]; document.title = t.brand; $('#brand').textContent = t.brand; $('#lang').textContent = t.other; $('#lang').lang = lang === 'am' ? 'en' : 'am';
+    document.documentElement.lang = lang; t = T[lang]; document.title = t.brand; $('#logo').src = `logo-${lang}.svg`; $('#logo').alt = t.brand; $('#lang').textContent = t.other; $('#lang').lang = lang === 'am' ? 'en' : 'am';
     const NAV = [['', t.home], ['trip', t.trip], ['lines', t.lines], ['saved', t.saved], ['help', t.help]], cur = page === 'line' || page === 'place' ? 'lines' : page || '';
     $('#nav').innerHTML = NAV.map(n => `<a href="#/${n[0]}"${cur === n[0] ? ' class="on" aria-current="page"' : ''}>${NI[n[0]]}<span>${n[1]}</span></a>`).join('');
-    $('#foot').innerHTML = `<div class="wrap"><div><b>${t.brand}</b><p>${t.footP}</p></div><nav>${NAV.map(n => `<a href="#/${n[0]}">${n[1]}</a>`).join('')}</nav><div>${note()}<p>${t.unoff} ${credit}</p></div></div>`;
+    $('#foot').innerHTML = `<div class="wrap"><div><img src="logo-${lang}.svg" alt="${t.brand}" class="flogo"><p>${t.footP}</p></div><nav>${NAV.map(n => `<a href="#/${n[0]}">${n[1]}</a>`).join('')}</nav><div>${note()}<p>${t.unoff} ${credit}</p></div></div>`;
     const li = page === 'line' ? L.findIndex(l => l[1] + l[0] === a) : -1, pi = page === 'place' ? byId[a] : undefined;
     const split = page === 'trip' || page === 'lines' || li >= 0 || pi !== undefined; document.body.classList.toggle('split', split); if (!split) $('main').append(mapBox);
     if (page === 'saved') savedPage(); else if (page === 'help') helpPage(); else if (!split) homePage(); else if (page === 'lines') linesPage(); else if (li >= 0) linePage(li); else if (pi !== undefined) placePage(pi);

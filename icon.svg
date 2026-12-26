@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#B5121B" d="M0 0h512v512H0z"/><path fill="#fff" d="M116 96h280a34 34 0 0 1 34 34v250H82V130a34 34 0 0 1 34-34z"/><path fill="#FFC629" d="M82 296h348v36H82z"/><path fill="#1B1F24" d="M112 136h288v130H112z"/><path fill="#1B1F24" d="M108 380h64v44h-64zM340 380h64v44h-64z"/><circle cx="128" cy="356" r="13" fill="#B5121B"/><circle cx="384" cy="356" r="13" fill="#B5121B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 32 32"><title>Addis Bus</title><rect width="32" height="32" fill="#FFFFFF"/><g fill="#D21A24">
+<rect x="8" y="22" width="4" height="5" rx="1.6"/><rect x="20" y="22" width="4" height="5" rx="1.6"/>
+<path d="M6 21V10Q6 6 10 5.5Q16 4.5 22 5.5Q26 6 26 10V21Q26 25 22 25H10Q6 25 6 21Z"/>
+<rect x="12" y="7" width="8" height="1.6" rx=".8" fill="#FFFFFF"/>
+<rect x="8" y="10" width="16" height="7.6" rx="1.65" fill="#FFFFFF"/>
+<g fill="#FFC629"><rect x="10" y="20.25" width="12" height="1.5"/><circle cx="10" cy="21" r="2"/><circle cx="22" cy="21" r="2"/></g></g></svg>
