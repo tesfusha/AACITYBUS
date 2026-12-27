@@ -46,3 +46,9 @@ Anbessa and Sheger merged into City Bus in 2023. Sheger's old lines are left out
 Build: Java 17 or newer, Gradle 8.14 and the Android SDK 36, then in `android/`: `gradle assembleRelease` (APK) or `gradle bundleRelease` (for Google Play). Raise `versionCode` in `android/app/build.gradle` each time. `sh android/test/check.sh` checks that the app and the page follow the same rule.
 
 The signing key is **not** here. `ADDISBUS_KEY` must point to its `key.properties`. Whoever loses the key cannot update an installed app.
+
+## Accounts
+
+A phone number and a password, no SMS check, so that home, work, saved lines and trips come along to a new phone. `account.js` is the phone's side, `server/worker.js` the server (a Cloudflare Worker with a D1 database, which makes its own tables). The password stays on the phone; only a slow hash of it is sent.
+
+**It is off until the server runs.** To turn it on: deploy `server/` (in Cloudflare: Workers, import this repository, root directory `server`), put its address in `API` at the top of `account.js`, add `android.permission.INTERNET` to the manifest, and build again. Test: `cd server && npx wrangler dev --port 8787`, then `python3 tests/account.py`.

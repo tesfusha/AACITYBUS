@@ -9,10 +9,11 @@
 /* tabs */
 .app #nav{height:58px;padding:0;border-radius:0;box-shadow:0 -1px 0 #ECEDEE}.app #nav a{font-size:11.5px;gap:1px}.app #nav .ic{width:20px;height:20px;padding:4px 14px}
 /* home: the question and the city, nothing below */
-.app .rides,.app .boardband,.app .net,.app .askband,.app .hero .seg,.app .say p{display:none}
+.app .rides,.app .boardband,.app .net,.app .askband,.app .say p{display:none}
 .app .hero>.wrap{min-height:calc(100vh - 110px);padding:18px 16px 0}.app .say h1{font-size:21px;margin:0 0 12px}
 .app .plan{padding:14px;border-radius:20px;box-shadow:0 6px 22px #15181c1f}
 .app .btn{min-height:46px}.app .quick>*{min-height:36px}
+.app .hero .seg{grid-template-columns:1fr 1fr;margin-bottom:12px}.app .hero .seg button{min-height:36px}.app .hero [data-mode=ask]{display:none}.app .numbox input{height:52px;font-size:22px}
 /* pages */
 .app body{padding-bottom:58px}.app main{padding-bottom:0}.app.app .watching main{padding-bottom:84px}
 .app .page{padding:14px 16px 24px;min-height:0}.app .page>h1,.app .page>.lead{display:none}.app .page .card{padding:0;box-shadow:none;border-radius:0}
