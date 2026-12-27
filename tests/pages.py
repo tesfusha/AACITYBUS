@@ -29,7 +29,7 @@ try:
         for q in ['I want to go to 4 kilo', '4 ኪሎ መሄድ እፈልጋለሁ', 'ወደ 4 ኪሎ']: r = ask(q); assert 'ከየት ነው' in r and 'ኪሎ' in r, (q, r)
         r = ask('78 ቁጥር'); assert '78' in r and 'ጀሞ 2' in r and 'ሰሚት' not in r, r; assert 'ወዴት ነው' in ask('ከመገናኛ'); assert 'አላገኘሁትም' in ask('ሰላም ነህ')
         go(''); pg.click('#snd'); pg.wait_for_selector('#snd:not(.busy)', timeout=20000); assert pg.get_attribute('#snd', 'aria-pressed') == 'true'; pg.click('#snd'); assert pg.get_attribute('#snd', 'aria-pressed') == 'false'
-        go('line/A78'); pg.click('.star'); assert pg.locator('#toast.on').count() == 1 and pg.locator('.tap').count() == 1
+        go('line/A78'); pg.click('.star'); assert pg.locator('#toast.on').count() == 1 and pg.locator('.wave').count() == 0
         go('', 'am'); assert 'ሰላም' in pg.inner_text('h1')
         # "tell me when to get off": the phone rides along the trip
         c = pg.context.browser.new_context(viewport={'width': 390, 'height': 780}, service_workers='block', permissions=['geolocation'], geolocation={'latitude': 8.9, 'longitude': 38.7}); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)))
@@ -42,10 +42,15 @@ try:
             c.set_geolocation({'latitude': q['lat'], 'longitude': q['lon']}); pg.wait_for_selector('#watch:not(.soon)', timeout=8000)
         assert 'You are at' in pg.inner_text('#watch'); pg.click('#watch button'); assert pg.locator('#watch').is_hidden() and pg.get_attribute('.bell', 'aria-pressed') == 'false'
         go('trip'); c.clear_permissions()
+        # corrections: the e-mail holds the line, the kind and the words
+        c = pg.context.browser.new_context(viewport={'width': 360, 'height': 720}, service_workers='block'); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)))
+        go('line/A78'); pg.evaluate("window.sent='';HTMLAnchorElement.prototype.click=function(){sent=this.href}"); pg.click('.fixl'); pg.wait_for_timeout(200); assert pg.input_value('#fw') == '78' and fits(); pg.click('#fix .btn'); assert pg.inner_text('.fixsay') and not pg.evaluate('sent')
+        pg.click('.kinds button >> nth=1'); pg.fill('#ft', 'Stops at A & B? 100%'); pg.dispatch_event('#fix .btn', 'pointerdown', {'clientX': 90, 'clientY': 500}); assert pg.locator('.wave').count() >= 1
+        pg.click('#fix .btn'); import urllib.parse as up; q = up.parse_qs(up.urlsplit(pg.evaluate('sent')).query); assert '78' in q['subject'][0] and 'Stops at A & B? 100%' in q['body'][0] and 'Where it stops' in q['body'][0] and pg.locator('#fixdone').is_visible() and fits()
         # inside the Android app: no touch rings, four tabs, a back button, a home page that does not scroll
         c = pg.context.browser.new_context(viewport={'width': 360, 'height': 720}, service_workers='block'); c.add_init_script("window.AddisApp={watch:()=>'',stop(){},state:()=>''}"); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)))
         go('', 'am'); assert pg.locator('#nav a').count() == 5 and pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1')
         pg.click('#nav a >> nth=1'); assert pg.inner_text('#title') == 'ተርሚናል'; pg.fill('#q', 'legehar'); pg.click('.rows a >> nth=0'); pg.wait_for_timeout(200); assert pg.inner_text('#title') == 'ለገሀር' and fits() and pg.locator('.rows a').count() >= 10; pg.click('.tabs3 button >> nth=1'); assert 'ከ' in pg.inner_text('.rows a >> nth=0'); pg.click('#goback')
-        pg.click('#nav a >> nth=2'); assert pg.locator('.tap').count() == 0 and pg.inner_text('#title') == 'መስመሮች'; pg.click('.rows a >> nth=0'); pg.wait_for_timeout(200); assert fits(); pg.click('#goback'); pg.wait_for_timeout(200); assert pg.url.endswith('#/lines')
+        pg.click('#nav a >> nth=2'); assert pg.locator('.wave').count() == 0 and pg.inner_text('#title') == 'መስመሮች'; pg.click('.rows a >> nth=0'); pg.wait_for_timeout(200); assert fits(); pg.click('#goback'); pg.wait_for_timeout(200); assert pg.url.endswith('#/lines')
     assert not err, err; print('all pages work')
 finally: sv.kill()

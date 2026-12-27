@@ -499,8 +499,6 @@ body:not(.split) #map{display:none}
 a,button,summary,[role=option]{-webkit-tap-highlight-color:transparent}
 a:active,button:active,summary:active,[role=option]:active{scale:.965}
 .rows a:active,.stops a:active,.mine a:active,.trip>button:active,.field li:active,.faq summary:active{background:#FFEFB8}
-.tap{position:fixed;z-index:99;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;background:#FFC91F66;box-shadow:0 0 0 3px var(--yellow),0 0 0 4.5px #15181C;animation:tap .5s ease-out both}
-@keyframes tap{from{transform:scale(.25);opacity:1}to{transform:scale(1.25);opacity:0}}
 #toast{position:fixed;width:max-content;z-index:98;left:50%;bottom:28px;max-width:calc(100vw - 32px);padding:13px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:650;font-size:calc(15.5px*var(--f));line-height:1.35;box-shadow:0 0 0 2px var(--yellow),0 10px 30px #15181C40;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,14px);transition:opacity .18s,transform .18s,visibility .18s}
 #toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media(max-width:899px){#toast{bottom:calc(92px + env(safe-area-inset-bottom))}}
@@ -648,3 +646,13 @@ a:active,button:active,summary:active,[role=option]:active{scale:.965}
 
 /* terminals */
 .terms .tn{display:grid;place-items:center;height:38px;border-radius:11px;background:#F2F3F4;font-size:calc(18px*var(--f));font-weight:800}.tp{color:var(--soft);margin:2px 0 14px}.tabs3{margin-top:14px}.tabs3 button b{margin-left:3px;font-weight:800}
+
+/* a touch: a soft wave inside the main buttons, a small spring in the tab that was chosen, nothing anywhere else */
+.btn,.bell,.ridecard{position:relative;overflow:hidden}.wave{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;animation:wave .55s cubic-bezier(.2,.7,.3,1) both}@keyframes wave{from{transform:scale(0);opacity:.28}to{transform:scale(1);opacity:0}}
+#nav.moved a.on .ic{animation:spring .38s cubic-bezier(.3,1.6,.5,1)}@keyframes spring{from{transform:scale(.72)}to{transform:none}}.app #nav.moved a.on .ic{animation:none}
+/* corrections */
+.fixl{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin:16px 0;padding:12px 16px;border-radius:18px;background:#FFF3C9;line-height:1.35}.fixl .ic{width:20px;height:20px;fill:currentColor}.fixl b{display:block;font-weight:700}.fixl small{display:block;font-size:calc(14px*var(--f));color:#4A4636}
+.fixpage{max-width:620px;padding-top:30px;padding-bottom:40px}.fixpage h1{font-size:calc(30px*var(--f));font-weight:800}.fixpage>p{color:var(--soft);margin:4px 0 20px}.fixpage h2,.fixpage label>span{display:block;margin:0 0 7px;font-size:calc(16px*var(--f));font-weight:700}
+.fixpage form{display:grid;gap:18px}.kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds button{min-height:42px;padding:0 15px;border-radius:999px;background:#fff;font-size:calc(15px*var(--f));font-weight:600}.kinds button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fixpage input,.fixpage textarea{width:100%;padding:13px 15px;border:0;border-radius:15px;background:#fff;font:inherit;font-weight:500;resize:vertical}.fixsay{color:#B3261E;font-weight:650}.fixsay:empty{display:none}
+#fixdone{margin-top:18px;padding:16px;border-radius:18px;background:#fff}#fixdone[hidden]{display:none}#fixdone p{margin:4px 0 10px;color:var(--soft)}#fixdone .ml{color:var(--ink);font-weight:650;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}#fixdone button{min-height:42px;padding:0 18px;border-radius:999px;background:#F2F3F4;font-weight:650}
