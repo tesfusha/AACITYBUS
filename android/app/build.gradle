@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' version '8.13.2' }
+
+// key.properties and the .jks file hold the signing key. They are never put in git; without them only a debug build can be made.
+def key = new Properties(), keyFile = new File(System.getenv('ADDISBUS_KEY') ?: "${rootDir}/key.properties")
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
+android {
+  namespace 'et.lalosolutions.addisbus'
+  compileSdk 36
+  defaultConfig { applicationId 'et.lalosolutions.addisbus'; minSdk 24; targetSdk 36; versionCode 1; versionName '1.0' }
+  signingConfigs { if (keyFile.exists()) release { storeFile new File(keyFile.parentFile, key.file); storePassword key.password; keyAlias key.alias; keyPassword key.password } }
+  buildTypes { release { minifyEnabled false; if (keyFile.exists()) signingConfig signingConfigs.release } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  sourceSets.main.assets.srcDirs = ["${layout.buildDirectory.get().asFile}/web"]
+}
+
+// the app shows the same files as the web page
+tasks.register('web', Sync) {
+  from("${rootDir}/..") { include '*.html', '*.css', '*.js', '*.svg', 'icon-*.png', 'fonts/**', 'map/**'; exclude 'sw.js' }
+  into "${layout.buildDirectory.get().asFile}/web"
+}
+preBuild.dependsOn 'web'

@@ -23,7 +23,7 @@
     return (known[k] = out);
   }
   const lengths = {};
-  const length = (a, b) => lengths[a + '_' + b] ??= (w => { let d = 0; for (let i = 1; i < w.length; i++) d += km(w[i - 1], w[i]); return d; })(way(a, b));
+  const length = (a, b) => lengths[a + '_' + b] !== undefined ? lengths[a + '_' + b] : lengths[a + '_' + b] = (w => { let d = 0; for (let i = 1; i < w.length; i++) d += km(w[i - 1], w[i]); return d; })(way(a, b));
 
   // every line in one direction: stops, and distance from its first stop
   const dirs = [];
@@ -37,7 +37,7 @@
 
   // stops within a short walk, found through a coarse grid
   const cell = {}, ck = (a, b) => Math.floor(a / .0045) + ',' + Math.floor(b / .0045);
-  S.forEach((s, i) => (cell[ck(s[0], s[1])] ||= []).push(i));
+  S.forEach((s, i) => { const k = ck(s[0], s[1]); (cell[k] = cell[k] || []).push(i); });
   const near = S.map((s, i) => {
     const out = [];
     for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++)
@@ -193,7 +193,7 @@
       const keep = out.filter(f => f.nth < 3 || f === direct).sort((a, b) => a.nth - b.nth); out.length = 0; out.push(...keep);
     }
     // what each is best at, said only where it sets one apart
-    if (out.length > 1) [['few', f => f.changes], ['near', f => f.walk], ['short', f => f.km]].forEach(([k, v]) => { const b = Math.min(...out.map(v)), w = out.filter(f => v(f) <= b + { few: 0, near: .15, short: 1 }[k]); if (w.length === 1) (w[0].best ||= []).push(k); });
+    if (out.length > 1) [['few', f => f.changes], ['near', f => f.walk], ['short', f => f.km]].forEach(([k, v]) => { const b = Math.min(...out.map(v)), w = out.filter(f => v(f) <= b + { few: 0, near: .15, short: 1 }[k]); if (w.length === 1) (w[0].best = w[0].best || []).push(k); });
     return out;
   }
   return { way, P, S, L, dirs, stopsOf, km, fold, bones, findPlaces, nearestPlace, trips, linesFor };

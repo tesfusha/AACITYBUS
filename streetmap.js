@@ -48,7 +48,7 @@
   }
   root.streetMap = async function (box, lang, narrow, onReady, onFail) {
     try {
-      if (!root.DecompressionStream || (navigator.connection || {}).saveData) throw 0;
+      if (!root.DecompressionStream || !Object.hasOwn || (navigator.connection || {}).saveData) throw 0;
       const [bytes] = await Promise.all([fetch(here('map/addis.bin')).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }), root.maplibregl || add('script', { src: here('map/maplibre-gl.js') })]);
       const u = new Uint8Array(bytes), n = new DataView(bytes).getUint32(0, true); pack = { bytes: u, base: 4 + n, list: JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + n))) };
       const M = root.maplibregl; M.addProtocol('addis', async q => ({ data: await piece(q.url.slice(8).split('?')[0]) }));

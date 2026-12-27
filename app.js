@@ -21,7 +21,7 @@
       direct: 'ሳይቀይር ይወስዳል', change: n => n === 1 ? 'አንድ ጊዜ መቀየር' : n + ' ጊዜ መቀየር', sum: (s, k) => `${s} ፌርማታ፣ ${k} ኪ.ሜ ያህል`,
       noTrip: 'በእነዚህ ሁለት ቦታዎች መካከል እስከ ሦስት አውቶቡስ ድረስ መንገድ አላገኘሁም። አቅራቢያ ያለ ሌላ ቦታ ሞክር።', same: 'መነሻና መድረሻው አንድ ቦታ ነው።',
       any: 'ከእነዚህ በማንኛውም መሄድ ትችላለህ፦', towards: n => 'ወደ ' + n, more: n => n + ' ተጨማሪ መስመሮች', less: 'ቀንስ', showStops: 'በመንገድ ያሉ ፌርማታዎች', hideStops: 'ፌርማታዎቹን ደብቅ',
-      walk: (m, n) => n ? `ወደ ${n} ${m} ያህል በእግር` : `${m} ያህል በእግር`, changeHere: { bb: 'እዚህ አውቶቡስ ቀይር', br: 'እዚህ ወደ ባቡር ቀይር', rb: 'እዚህ ወደ አውቶቡስ ቀይር', rr: 'እዚህ ባቡር ቀይር' }, changeP: 'ውረድና ሌላውን ያዝ', getOn: 'እዚህ ተሳፈር', offAt: (p, n) => n === 1 ? `በሚቀጥለው ፌርማታ ውረድ፦ ${p}` : `${p} ላይ ውረድ፣ ${n}ኛው ፌርማታ ነው`, offP: p => `${p} ላይ ውረድ`, onP: p => `${p} ላይ ተሳፈር`, mapCh: p => `${p}፦ ቀይር`, then: 'ከዚያ', arrive: 'ደርሰሃል', ways: n => n + ' አማራጮች አሉ', waysP: 'አንዱን ንካና ዝርዝሩን እይ።', mode: { rail: 'በባቡር ብቻ', bus: 'በአውቶቡስ ብቻ', both: 'አውቶቡስና ባቡር' }, best: { few: 'ትንሽ መቀየር', near: 'ትንሽ በእግር', short: 'አጭሩ መንገድ' }, afoot: d => `${d} በእግር`, station: n => `${n} የባቡር ጣቢያ`, others: n => n === 1 ? 'ሌላ አንድ አማራጭም አለ' : `ሌሎች ${n} አማራጮችም አሉ`, okFav: 'ተቀምጧል። "የኔ" ውስጥ ታገኘዋለህ።', okUnfav: 'ከተቀመጡት ወጥቷል።', okSwap: 'መነሻና መድረሻ ተቀያይረዋል።', okHome: 'ቤትህ ተቀምጧል።', okWork: 'ሥራ ቦታህ ተቀምጧል።', okGone: 'ተሰርዟል።', sndOn: 'የከተማውን ድምፅ ክፈት', sndOff: 'ድምፁን ዝጋ', okSnd: 'የከተማው ድምፅ በርቷል።',
+      walk: (m, n) => n ? `ወደ ${n} ${m} ያህል በእግር` : `${m} ያህል በእግር`, changeHere: { bb: 'እዚህ አውቶቡስ ቀይር', br: 'እዚህ ወደ ባቡር ቀይር', rb: 'እዚህ ወደ አውቶቡስ ቀይር', rr: 'እዚህ ባቡር ቀይር' }, changeP: 'ውረድና ሌላውን ያዝ', getOn: 'እዚህ ተሳፈር', offAt: (p, n) => n === 1 ? `በሚቀጥለው ፌርማታ ውረድ፦ ${p}` : `${p} ላይ ውረድ፣ ${n}ኛው ፌርማታ ነው`, offP: p => `${p} ላይ ውረድ`, onP: p => `${p} ላይ ተሳፈር`, mapCh: p => `${p}፦ ቀይር`, then: 'ከዚያ', arrive: 'ደርሰሃል', al: 'ስደርስ አንቃኝ', alOn: 'እየተከታተልኩህ ነው', alP: 'ከመውረድህ አንድ ፌርማታ በፊት ስልክህ ይንቀጠቀጣል።', alSoon: n => `ቀጣዩ ላይ ውረድ፦ ${n}`, alLeft: (n, d) => `${n} ${d} ይቀራል`, alWait: 'ያለህበትን እየፈለግኩ ነው', alStop: 'አቁም', alDone: n => `ደርሰሃል፦ ${n}`, alEnd: 'ጉዞህ እዚያ ያበቃል', alOpen: 'ይህ ገጽ ክፍት ይሁን', alDenied: 'ያለህበትን ለማወቅ ፈቃድ ያስፈልጋል።', alOff: 'የስልክህን ሎኬሽን ክፈትና እንደገና ሞክር።', m: 'ሜትር', km: 'ኪ.ሜ', ways: n => n + ' አማራጮች አሉ', waysP: 'አንዱን ንካና ዝርዝሩን እይ።', mode: { rail: 'በባቡር ብቻ', bus: 'በአውቶቡስ ብቻ', both: 'አውቶቡስና ባቡር' }, best: { few: 'ትንሽ መቀየር', near: 'ትንሽ በእግር', short: 'አጭሩ መንገድ' }, afoot: d => `${d} በእግር`, station: n => `${n} የባቡር ጣቢያ`, others: n => n === 1 ? 'ሌላ አንድ አማራጭም አለ' : `ሌሎች ${n} አማራጮችም አሉ`, okFav: 'ተቀምጧል። "የኔ" ውስጥ ታገኘዋለህ።', okUnfav: 'ከተቀመጡት ወጥቷል።', okSwap: 'መነሻና መድረሻ ተቀያይረዋል።', okHome: 'ቤትህ ተቀምጧል።', okWork: 'ሥራ ቦታህ ተቀምጧል።', okGone: 'ተሰርዟል።', sndOn: 'የከተማውን ድምፅ ክፈት', sndOff: 'ድምፁን ዝጋ', okSnd: 'የከተማው ድምፅ በርቷል።',
       mine: 'የቅርብ ጉዞዎች', remove: 'አስወግድ',
       private: 'የምትጽፋቸው ቦታዎች ከስልክህ አይወጡም።', findLine: 'ቁጥር ወይም ቦታ', all: 'ሁሉም', C: 'ሲቲ ባስ', two: 'አንበሳ ወይም ሸገር ቢጻፍበትም ሁለቱም ሲቲ ባስ ናቸው። የሚያስፈልግህ ቁጥሩ ብቻ ነው።', G: 'ግሪን አዲስ', soon: 'በቅርቡ', soonP: 'መስመሮቹን እየሰበሰብን ነው።', gWas: 'የድሮው ቬሎሲቲ። በኤሌክትሪክ የሚሄዱ አውቶቡሶች።', R: 'ቀላል ባቡር', noLine: 'በዚህ ቁጥር ወይም ቦታ መስመር የለም።', stopsN: n => n + ' ፌርማታ',
       back: 'ወደ መስመሮች', fromHere: 'ከዚህ ተነሳ', toHere: 'ወደዚህ ሂድ', stopsAt: 'እዚህ የሚቆሙ መስመሮች', m: 'ሜትር', km: 'ኪ.ሜ', ew: 'ባቡር', sn: 'ባቡር', atP: (n, k) => n + { bb: ' ላይ አውቶቡስ መቀየር', br: ' ላይ ወደ ባቡር መቀየር', rb: ' ላይ ወደ አውቶቡስ መቀየር', rr: ' ላይ ባቡር መቀየር' }[k]
@@ -43,7 +43,7 @@
       direct: 'No change', change: n => n === 1 ? '1 change' : n + ' changes', sum: (s, k) => `${s} ${s === 1 ? 'stop' : 'stops'}, about ${k} km`,
       noTrip: 'No way found between these two places with up to three buses. Try another place close by.', same: 'You start and end at the same place.',
       any: 'Take any of these:', towards: n => 'towards ' + n, more: n => n + (n === 1 ? ' more line' : ' more lines'), less: 'Show fewer', showStops: 'Show stops on the way', hideStops: 'Hide stops',
-      walk: (m, n) => n ? `Walk about ${m} to ${n}` : `Walk about ${m}`, changeHere: { bb: 'Change bus here', br: 'Change to the train here', rb: 'Change to a bus here', rr: 'Change trains here' }, changeP: 'Get off and take the other one', getOn: 'Get on here', offAt: (p, n) => n === 1 ? `Get off at the next stop, ${p}` : `Get off at ${p}, stop ${n}`, offP: p => `Get off at ${p}`, onP: p => `Get on at ${p}`, mapCh: p => `${p}: change`, then: 'Then', arrive: 'You are there', ways: n => n + ' ways to go', waysP: 'Tap one to see it step by step.', mode: { rail: 'Train only', bus: 'Bus only', both: 'Bus and train' }, best: { few: 'Fewest changes', near: 'Least walking', short: 'Shortest' }, afoot: d => `${d} on foot`, station: n => `${n} station`, others: n => n === 1 ? 'There is one more way' : `There are ${n} more ways`, okFav: 'Saved. Find it under Mine.', okUnfav: 'Taken off your list.', okSwap: 'Start and end swapped.', okHome: 'Home saved.', okWork: 'Work saved.', okGone: 'Removed.', sndOn: 'Turn on street sound', sndOff: 'Turn off sound', okSnd: 'Street sound is on.',
+      walk: (m, n) => n ? `Walk about ${m} to ${n}` : `Walk about ${m}`, changeHere: { bb: 'Change bus here', br: 'Change to the train here', rb: 'Change to a bus here', rr: 'Change trains here' }, changeP: 'Get off and take the other one', getOn: 'Get on here', offAt: (p, n) => n === 1 ? `Get off at the next stop, ${p}` : `Get off at ${p}, stop ${n}`, offP: p => `Get off at ${p}`, onP: p => `Get on at ${p}`, mapCh: p => `${p}: change`, then: 'Then', arrive: 'You are there', al: 'Tell me when to get off', alOn: 'Watching your ride', alP: 'Your phone will shake one stop before you get off.', alSoon: n => `Get off at the next stop: ${n}`, alLeft: (n, d) => `${d} to ${n}`, alWait: 'Finding where you are', alStop: 'Stop', alDone: n => `You are at ${n}`, alEnd: 'Your trip ends there', alOpen: 'Keep this page open', alDenied: 'Location permission is needed for this.', alOff: 'Turn on Location on your phone and try again.', m: 'm', km: 'km', ways: n => n + ' ways to go', waysP: 'Tap one to see it step by step.', mode: { rail: 'Train only', bus: 'Bus only', both: 'Bus and train' }, best: { few: 'Fewest changes', near: 'Least walking', short: 'Shortest' }, afoot: d => `${d} on foot`, station: n => `${n} station`, others: n => n === 1 ? 'There is one more way' : `There are ${n} more ways`, okFav: 'Saved. Find it under Mine.', okUnfav: 'Taken off your list.', okSwap: 'Start and end swapped.', okHome: 'Home saved.', okWork: 'Work saved.', okGone: 'Removed.', sndOn: 'Turn on street sound', sndOff: 'Turn off sound', okSnd: 'Street sound is on.',
       mine: 'Recent trips', remove: 'Remove',
       private: 'What you type stays on your phone.', findLine: 'Number or place', all: 'All', C: 'City Bus', two: 'Whether Anbessa or Sheger is painted on it, it is a City Bus. The number is all you need.', G: 'Green Addis', soon: 'Coming soon', soonP: 'We are collecting its lines.', gWas: 'Formerly Velocity. Electric buses.', R: 'Light rail', noLine: 'No line with that number or place.', stopsN: n => n + ' stops',
       back: 'All lines', fromHere: 'Start here', toHere: 'Go here', stopsAt: 'Lines that stop here', m: 'm', km: 'km', ew: 'E–W', sn: 'S–N', atP: (n, k) => ({ bb: 'Change bus at ', br: 'Change to the train at ', rb: 'Change to a bus at ', rr: 'Change trains at ' })[k] + n
@@ -157,7 +157,8 @@
       out.innerHTML = (list.length > 1 ? `<div class="ways"><h2>${t.ways(list.length)}</h2><p>${t.waysP}</p></div>` : '') + list.map((f, k) => tripCard(f, k)).join('');
       $$('.trip>button', out).forEach((b, k) => { b.onclick = () => { openTrip = k; draw(); }; });
       $$('[data-flip]', out).forEach(b => { b.onclick = () => { const e = b.dataset.flip === 'take' ? b.previousElementSibling : b.nextElementSibling, on = e.classList.toggle('all') ; if (b.dataset.flip === 'take') $$('a', e).forEach((a, i) => { a.hidden = !on && i >= 3; }); else e.hidden = !on; b.textContent = on ? b.dataset.less : b.dataset.more; b.setAttribute('aria-expanded', on); }; });
-      Map.trip(list[openTrip]);
+      Map.trip(list[openTrip]); bells();
+      $$('.bell', out).forEach(b => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') Alarm.stop(); else Alarm.start(Object.assign(alarmJob(list[openTrip]), { k: openTrip })); }; });
     };
     draw();
   }
@@ -171,8 +172,26 @@
   // where one bus is left for another: both numbers and what to do, in a yellow box
   const some = l => l.options.slice(0, 2).map(o => plate(L[o.line])).join('') + (l.options.length > 2 ? '<em>…</em>' : '');
   const changeBox = (a, b) => `<div class="chg">${icon('sort-alt')}<div><b>${t.changeHere[isR(a) + isR(b)]}</b><span>${t.changeP}</span></div><p>${some(a)}${icon('arrow-left')}${some(b)}</p></div>`;
+  // ---- "tell me when to get off": the ends of the rides of one trip, in the words of the chosen language
+  function alarmJob(f) {
+    const r = f.legs.filter(l => !l.walk), points = r.map((l, k) => { const o = l.options[0], st = X.dirs[o.d].stops, a = S[st[o.off]], b = S[st[o.off - 1]]; return { name: spot(st[o.off]), lat: a[0], lon: a[1], gap: +X.km(a, b).toFixed(3), one: o.off - o.on === 1, soon: t.alSoon(spot(st[o.off])), then: r[k + 1] ? t.changeHere[isR(l) + isR(r[k + 1])].replace(/^እዚህ /, 'ከዚያ ').replace(/ here$/, ' there') : t.alEnd }; });
+    return { title: `${name(from)} – ${name(to)}`, hash: location.hash, lang, points, say: { on: t.alOn, wait: t.alWait, stop: t.alStop, left: t.alLeft('{n}', '{d}'), done: t.alDone('{n}'), m: t.m, km: t.km } };
+  }
+  const watchBar = $('#watch');
+  Alarm.tell = s => {
+    document.body.classList.toggle('watching', !!s && !s.fail);
+    if (s && s.fail) { watchBar.hidden = true; watchBar.innerHTML = ''; toast(s.fail === 'off' ? t.alOff : s.fail === 'denied' ? t.alDenied : t.locFail); return bells(); }
+    if (!s) { watchBar.hidden = true; watchBar.innerHTML = ''; return bells(); }
+    const P0 = s.job.points, p = P0[Math.min(s.i || 0, P0.length - 1)];
+    const head = s.done ? t.alDone(P0[P0.length - 1].name) : s.soon ? t.alSoon(p.name) : s.km === undefined ? t.alWait : t.alLeft(p.name, dist(s.km)), sub = s.done ? '' : s.soon ? p.then : Alarm.native ? t.alP : t.alOpen;
+    watchBar.className = s.soon ? 'soon' : s.done ? 'done' : ''; watchBar.hidden = false;
+    watchBar.innerHTML = `${icon('bell')}<div><b>${esc(head)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div><button type="button">${s.done ? ICON.x : t.alStop}</button>`;
+    $('button', watchBar).setAttribute('aria-label', t.alStop); $('button', watchBar).onclick = () => Alarm.stop(); bells();
+  };
+  // the button in the open trip follows what is going on
+  function bells() { $$('.bell').forEach(b => { const on = !!Alarm.on && Alarm.on.hash === location.hash && +b.dataset.k === openTrip && Alarm.on.k === openTrip; b.setAttribute('aria-pressed', on); $('b', b).textContent = on ? t.alOn : t.al; }); }
   function steps(f) {
-    let h = ''; const ride = n => f.legs.slice(0, n).reverse().find(l => !l.walk);
+    let h = `<button type="button" class="bell" data-k="${openTrip}" aria-pressed="false">${icon('bell')}<span><b>${t.al}</b><small>${t.alP}</small></span></button>`; const ride = n => f.legs.slice(0, n).reverse().find(l => !l.walk);
     f.legs.forEach((l, n) => {
       const last = f.legs[n - 1], next = f.legs[n + 1], again = last && last.walk && S[last.from][2] === S[last.to][2];
       if (l.walk) {
@@ -525,6 +544,6 @@
     const now = page + '|' + (page === 'line' || page === 'place' ? a : ''); if (now !== lastPage && !(page === 'help' && talk.length)) scrollTo(0, 0); lastPage = now;
   }
   $('#lang').onclick = () => { lang = lang === 'am' ? 'en' : 'am'; store.set('lang', lang); said = ''; route(); };
-  addEventListener('hashchange', route); route();
-  if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+  addEventListener('hashchange', route); route(); Alarm.resume();
+  if (!window.AddisApp && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

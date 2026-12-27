@@ -1,5 +1,6 @@
 """Presses through the pages on a small phone. Needs Playwright and Chrome. python3 tests/pages.py"""
-import pathlib, subprocess, time
+import os, pathlib, subprocess, time
+SHOT = os.environ.get('SHOT')
 from playwright.sync_api import sync_playwright
 sv = subprocess.Popen(['python3', '-m', 'http.server', '4622', '-d', str(pathlib.Path(__file__).parent.parent)], stdout=-3, stderr=-3); time.sleep(1)
 U = 'http://localhost:4622/'; err = []
@@ -30,5 +31,16 @@ try:
         go(''); pg.click('#snd'); pg.wait_for_selector('#snd:not(.busy)', timeout=20000); assert pg.get_attribute('#snd', 'aria-pressed') == 'true'; pg.click('#snd'); assert pg.get_attribute('#snd', 'aria-pressed') == 'false'
         go('line/A78'); pg.click('.star'); assert pg.locator('#toast.on').count() == 1 and pg.locator('.tap').count() == 1
         go('', 'am'); assert 'ሰላም' in pg.inner_text('h1')
+        # "tell me when to get off": the phone rides along the trip
+        c = pg.context.browser.new_context(viewport={'width': 390, 'height': 780}, service_workers='block', permissions=['geolocation'], geolocation={'latitude': 8.9, 'longitude': 38.7}); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)))
+        go('help'); pg.fill('#ask1', 'from kality to cmc'); pg.keyboard.press('Enter'); pg.locator('.talk .it .btn').last.click(); pg.wait_for_timeout(300)
+        pg.evaluate("window.buzz=0;Navigator.prototype.vibrate=x=>{buzz+=x.length>3;return true};0"); pg.click('.trip.open .bell'); pg.wait_for_selector('#watch:not([hidden])'); assert pg.get_attribute('.bell', 'aria-pressed') == 'true'
+        pts = pg.evaluate('Alarm.on.points'); assert len(pts) >= 2; pg.wait_for_function("document.querySelector('#watch b').textContent.includes('km')")
+        for i, q in enumerate(pts):
+            c.set_geolocation({'latitude': q['lat'] + q['gap'] * .6 / 111.32, 'longitude': q['lon']}); pg.wait_for_selector('#watch.soon', timeout=8000); assert q['name'] in pg.inner_text('#watch b') and pg.evaluate('buzz') == i + 1
+            if i == 0 and SHOT: pg.screenshot(path=SHOT + '/soon.png')
+            c.set_geolocation({'latitude': q['lat'], 'longitude': q['lon']}); pg.wait_for_selector('#watch:not(.soon)', timeout=8000)
+        assert 'You are at' in pg.inner_text('#watch'); pg.click('#watch button'); assert pg.locator('#watch').is_hidden() and pg.get_attribute('.bell', 'aria-pressed') == 'false'
+        go('trip'); c.clear_permissions()
     assert not err, err; print('all pages work')
 finally: sv.kill()

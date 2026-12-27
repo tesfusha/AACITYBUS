@@ -11,6 +11,8 @@ It is a plain web page: no server, no accounts, no keys, nothing to install. Aft
 - `paths.js`: the streets between stops, made by `tools/build_paths.py`
 - `streetmap.js`, `map/`: the street map
 - `icons.js`: the icons
+- `alarm.js`: "Tell me when to get off", from the phone's own position
+- `android/`: the Android app
 - `sw.js`: keeps the app on the phone
 
 **Try it:** open `index.html`. **Put it online:** any static host, no build command, this folder as the output.
@@ -31,3 +33,15 @@ A newer map: `python3 tools/build_map.py 20261225` with a recent day, then raise
 `sound.js` plays the street on the home page after a tap on the speaker; `street.js` is the recording, made by `tools/build_street.py` from free recordings: Moodist (CC0 and Pixabay Content License) and "Call to Prayer - Marrakech" by brightonmatt2, Freesound (CC0).
 
 Anbessa and Sheger merged into City Bus in 2023. Sheger's old lines are left out (`OLD_SHEGER` in `tools/build_data.py` brings them back; then run `build_paths.py` too).
+
+## Tell me when to get off
+
+`alarm.js` holds the rule (`GetOff`): the phone sits in the bus, so its position is the bus's. It speaks about one stop before each place to get off. `node tests/alarm.test.cjs` rides 600 trips. In a browser the page must stay open; in the Android app it also works while the phone is locked. The position never leaves the phone.
+
+## The Android app
+
+`android/` shows these same files inside an app, without internet, and follows the ride in `RideService.java`. The code uses only syntax that Chrome 80 knows, because many phones have an old web view.
+
+Build: Java 17 or newer, Gradle 8.14 and the Android SDK 36, then in `android/`: `gradle assembleRelease` (APK) or `gradle bundleRelease` (for Google Play). Raise `versionCode` in `android/app/build.gradle` each time. `sh android/test/check.sh` checks that the app and the page follow the same rule.
+
+The signing key is **not** here. `ADDISBUS_KEY` must point to its `key.properties`. Whoever loses the key cannot update an installed app.
