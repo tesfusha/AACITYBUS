@@ -1,0 +1,36 @@
+/* The Android app: smaller letters, flat lists, one thing on each screen. Every rule begins with .app, so the web page is not touched. */
+.app{--f:.875;--ground:#fff;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.app body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.app input{user-select:text;-webkit-user-select:text}
+/* title bar */
+.app .bar{height:52px;gap:4px;padding:0 12px 0 16px}.app .brand img{height:28px}.app .inner .top,.app .titled .top{box-shadow:0 1px 0 #ECEDEE}
+.app #title{display:none;margin-right:auto;font-size:17px;font-weight:750;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.app .titled #title{display:block}.app .titled .brand{display:none}
+.app #goback{display:none;width:44px;height:44px;margin-left:-12px;place-items:center}.app .inner #goback{display:grid}.app #goback .ic{width:19px;height:19px;fill:currentColor}
+.app #lang{min-height:36px;padding:0 12px;background:none;font-size:13.5px;color:var(--soft)}.app .inner #lang{display:none}
+/* tabs */
+.app #nav{height:58px;padding:0;border-radius:0;box-shadow:0 -1px 0 #ECEDEE}.app #nav a{font-size:11.5px;gap:1px}.app #nav .ic{width:20px;height:20px;padding:4px 14px}
+/* home: the question and the city, nothing below */
+.app .rides,.app .boardband,.app .net,.app .askband,.app .hero .seg,.app .say p{display:none}
+.app .hero>.wrap{min-height:calc(100vh - 110px);padding:18px 16px 0}.app .say h1{font-size:21px;margin:0 0 12px}
+.app .plan{padding:14px;border-radius:20px;box-shadow:0 6px 22px #15181c1f}
+.app .btn{min-height:46px}.app .quick>*{min-height:36px}
+/* pages */
+.app body{padding-bottom:58px}.app main{padding-bottom:0}.app.app .watching main{padding-bottom:84px}
+.app .page{padding:14px 16px 24px;min-height:0}.app .page>h1,.app .page>.lead{display:none}.app .page .card{padding:0;box-shadow:none;border-radius:0}
+.app .field input,.app .nm input{background:#F2F3F4}.app .head{margin-top:22px}.app .head h2,.app h2.head{font-size:16px}
+/* trip */
+.app .ask{background:#fff;color:var(--ink);padding:10px 16px 12px;border-radius:0;margin:0}.app .ask h1{display:none}.app .ask .fields{--line:#D5D8DB;--go:var(--ink)}.app .ask .field:before{background:#fff}.app .ask .said{color:var(--soft)}
+.app .split #map,.app .split #map.real{height:250px}.app .split #map .street{bottom:0}.app .maplibregl-ctrl-group{display:none}
+.app .split #slot+.pad{margin-top:0;border-radius:0;padding:14px 16px 20px}
+.app .trip{box-shadow:0 0 0 1px #E4E6E8;border-radius:16px}.app .trip.open{box-shadow:0 0 0 1.5px var(--ink)}
+.app .bell{padding:11px 14px;border-radius:14px;margin-bottom:16px}
+/* lines */
+.app .pad{padding:12px 16px 20px}.app .find input{height:46px;background:#F2F3F4;box-shadow:none;border:0;border-radius:14px}.app .two2{display:none}
+.app .rows a,.app .mine li{margin:0;padding:9px 0;min-height:54px;border-radius:0;background:none;box-shadow:0 1px 0 #ECEDEE}.app .rows a{grid-template-columns:54px 1fr}.app .rows .plate{height:32px;border-radius:9px;font-size:16px}
+.app .who button{min-height:36px;background:#F2F3F4}.app .who button[aria-pressed=true]{background:var(--ink)}
+.app .rows a:active,.app .stops a:active,.app .mine a:active,.app .trip>button:active,.app .field li:active{background:#F2F3F4}
+.app .line-top{background:#fff;padding:12px 16px}.app .line-top .back,.app .line-top .ride{display:none}.app .line-head{margin:0;padding-right:48px}.app .line-head .plate{height:46px;min-width:62px;font-size:23px;border-radius:12px}.app .line-head h1{font-size:17px}.app .line-top .star{top:12px;right:10px;width:46px;padding:0;background:none}.app .line-top .star span{display:none}.app .dirs{border-radius:14px;padding:3px;margin-bottom:8px}.app .dirs button{border-radius:11px;padding:8px}.app .stops{padding:8px 4px}
+/* ask */
+.app .askbus{display:none}.app .askpage{padding-top:20px}.app .askhero h1{font-size:21px}.app .askhero>p{margin:4px 0 14px}.app .goto{gap:8px;margin-top:16px}.app .goto button{padding:11px 12px;border-radius:14px;background:#F2F3F4}.app .goto .ic{width:18px;height:18px}
+.app .ask2 input{height:52px;box-shadow:none;background:#F2F3F4;border:0}.app .ask2 button{width:40px;height:40px;top:6px;right:6px}.app .dock{bottom:58px;background:#fff}
+/* web views older than Chrome 84 know gap in grids only */
+.app .line-head{display:grid;grid-template-columns:auto 1fr}.app .quick>*{display:grid;grid-auto-flow:column}

@@ -11,6 +11,7 @@ It is a plain web page: no server, no accounts, no keys, nothing to install. Aft
 - `paths.js`: the streets between stops, made by `tools/build_paths.py`
 - `streetmap.js`, `map/`: the street map
 - `icons.js`: the icons
+- `phone.css`: the plainer look inside the Android app
 - `alarm.js`: "Tell me when to get off", from the phone's own position
 - `android/`: the Android app
 - `sw.js`: keeps the app on the phone

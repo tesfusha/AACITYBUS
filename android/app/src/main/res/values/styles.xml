@@ -1,7 +1,7 @@
 <resources>
-  <color name="yellow">#FFC91F</color><color name="ink">#15181C</color><color name="ground">#EEEFF0</color>
+  <color name="yellow">#FFC91F</color><color name="ink">#15181C</color><color name="ground">#FFFFFF</color>
   <style name="App" parent="android:Theme.Material.Light.NoActionBar">
     <item name="android:windowBackground">@color/ground</item><item name="android:colorPrimary">@color/ink</item><item name="android:colorAccent">@color/ink</item>
-    <item name="android:statusBarColor">@color/ink</item><item name="android:navigationBarColor">@color/ink</item>
+    <item name="android:statusBarColor">@color/ground</item><item name="android:windowLightStatusBar">true</item><item name="android:navigationBarColor">@color/ink</item>
   </style>
 </resources>
