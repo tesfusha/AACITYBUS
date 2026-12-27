@@ -4,7 +4,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 P = pathlib.Path(sys.argv[1])/'css'
-WANT = {'solid': ('sr', 'home route bus-alt star interrogation briefcase location-crosshairs sort-alt arrow-up-right cross-small marker walking search arrow-left comment-alt arrow-up refresh volume volume-mute train bell check-circle'.split()), 'regular': ('rr', ['star'])}
+WANT = {'solid': ('sr', 'home route bus-alt star interrogation briefcase location-crosshairs sort-alt arrow-up-right cross-small marker walking search arrow-left comment-alt arrow-up refresh volume volume-mute train bell check-circle person-shelter'.split()), 'regular': ('rr', ['star'])}
 out = {}
 for style, (pre, names) in WANT.items():
     font = TTFont(glob.glob(str(P/f'uicons-{style}-rounded-*.woff2'))[0]); css = (P/style/'rounded.css').read_text(); cmap = font.getBestCmap(); gs = font.getGlyphSet(); up = font['head'].unitsPerEm; asc = font['hhea'].ascent; desc = font['hhea'].descent

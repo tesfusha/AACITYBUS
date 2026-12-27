@@ -35,3 +35,4 @@
 .app .ask2 input{height:52px;box-shadow:none;background:#F2F3F4;border:0}.app .ask2 button{width:40px;height:40px;top:6px;right:6px}.app .dock{bottom:58px;background:#fff}
 /* web views older than Chrome 84 know gap in grids only */
 .app .line-head{display:grid;grid-template-columns:auto 1fr}.app .quick>*{display:grid;grid-auto-flow:column}
+.app .th,.app .tp{display:none}.app .tabs3{margin:0 0 6px}.app .terms .tn{height:34px;border-radius:9px;font-size:15px}

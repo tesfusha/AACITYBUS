@@ -44,7 +44,8 @@ try:
         go('trip'); c.clear_permissions()
         # inside the Android app: no touch rings, four tabs, a back button, a home page that does not scroll
         c = pg.context.browser.new_context(viewport={'width': 360, 'height': 720}, service_workers='block'); c.add_init_script("window.AddisApp={watch:()=>'',stop(){},state:()=>''}"); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)))
-        go('', 'am'); assert pg.locator('#nav a').count() == 4 and pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1')
-        pg.click('#nav a >> nth=1'); assert pg.locator('.tap').count() == 0 and pg.inner_text('#title') == 'መስመሮች'; pg.click('.rows a >> nth=0'); pg.wait_for_timeout(200); assert fits(); pg.click('#goback'); pg.wait_for_timeout(200); assert pg.url.endswith('#/lines')
+        go('', 'am'); assert pg.locator('#nav a').count() == 5 and pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1')
+        pg.click('#nav a >> nth=1'); assert pg.inner_text('#title') == 'ተርሚናል'; pg.fill('#q', 'legehar'); pg.click('.rows a >> nth=0'); pg.wait_for_timeout(200); assert pg.inner_text('#title') == 'ለገሀር' and fits() and pg.locator('.rows a').count() >= 10; pg.click('.tabs3 button >> nth=1'); assert 'ከ' in pg.inner_text('.rows a >> nth=0'); pg.click('#goback')
+        pg.click('#nav a >> nth=2'); assert pg.locator('.tap').count() == 0 and pg.inner_text('#title') == 'መስመሮች'; pg.click('.rows a >> nth=0'); pg.wait_for_timeout(200); assert fits(); pg.click('#goback'); pg.wait_for_timeout(200); assert pg.url.endswith('#/lines')
     assert not err, err; print('all pages work')
 finally: sv.kill()
