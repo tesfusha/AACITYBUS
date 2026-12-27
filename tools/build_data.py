@@ -7,6 +7,7 @@ if '--fetch' in sys.argv:
     q = '[out:json][timeout:180];(relation["type"="route"]["route"~"^(bus|light_rail)$"](8.75,38.55,9.25,39.10););out body;node(r);out body;'
     RAW.write_bytes(urllib.request.urlopen('https://overpass.kumi.systems/api/interpreter', urllib.parse.urlencode({'data': q}).encode(), timeout=240).read())
 j = json.loads(RAW.read_text()); N = {e['id']: e for e in j['elements'] if e['type'] == 'node'}
+import fixes; fixes.apply(j)   # what riders told us
 key = lambda s: re.sub(r'\s+', ' ', s).strip().lower()
 canon = {}; alias = C.defaultdict(set)
 for l in (H/'names.txt').read_text().splitlines():

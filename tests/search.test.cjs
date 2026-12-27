@@ -34,3 +34,7 @@ let ends = 0; for (const D of X.dirs) { const a = B.stops[D.stops[0]][2], z = B.
 console.log({ pairs, none, changes: dist, slowest_ms: slow, average_ms: Math.round((Date.now() - t0) / (pairs + ends)), line_ends_checked: ends });
 if (process.argv[2]) for (const [a, z] of [['Megenagna', 'Mexico'], ['Bole', 'Merkato'], ['Jemo 1', 'CMC'], ['Shiro Meda', 'Kality'], ['Ayat', 'Tor Hailoch'], ['Bole Arabsa', 'Piassa'], ['Alem Bank', 'Summit']]) {
   console.log('\n' + a + ' > ' + z); X.trips(at(a), at(z)).forEach(f => console.log('  ', Math.round(f.cost), f.km.toFixed(1) + 'km', f.legs.map(l => l.walk ? `walk ${Math.round(l.km * 1000)}m to ${nm(B.stops[l.to][2])}` : `[${l.options.map(o => B.lines[o.line][1] + B.lines[o.line][0]).join(' ')}] ${nm(B.stops[l.from][2])}>${nm(B.stops[l.to][2])} ${l.options[0].stops}st`).join(' | '))); }
+
+// the stops at Mexico as people know them: 78 stops past the square towards Jemo and at Buna ena Shay on the way back
+{ const NEAR = require('../near.js'), l = X.L.findIndex(x => x[0] === '78'); const at = to => { const d = X.dirs.find(d => d.line === l && X.P[X.S[d.stops[d.stops.length - 1]][2]][0] === to); return (NEAR.names[NEAR.stops[d.stops.find(s => X.P[X.S[s][2]][0] === 'Mexico')]] || [])[0]; };
+  require('assert').equal(at('Jemo 2'), 'Just past Mexico Square'); require('assert').equal(at('Megenagna'), 'At Buna ena Shay'); }

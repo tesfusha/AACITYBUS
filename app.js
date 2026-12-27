@@ -194,6 +194,9 @@
   };
   // the button in the open trip follows what is going on
   function bells() { $$('.bell').forEach(b => { const on = !!Alarm.on && Alarm.on.hash === location.hash && +b.dataset.k === openTrip && Alarm.on.k === openTrip; b.setAttribute('aria-pressed', on); $('b', b).textContent = on ? t.alOn : t.al; }); }
+  // the known place beside a stop ("near Wabe Shebelle Hotel"): one name like Mexico can be many stops
+  const beside = k => { const n = NEAR.names[NEAR.stops[k]]; return n ? n[lang === 'am' ? 1 : 0] : ''; };
+  const besideP = k => beside(k) ? `<p class="beside">${icon('marker')}${esc(beside(k))}</p>` : '';
   function steps(f) {
     let h = `<button type="button" class="bell" data-k="${openTrip}" aria-pressed="false">${icon('bell')}<span><b>${t.al}</b><small>${t.alP}</small></span></button>`; const ride = n => f.legs.slice(0, n).reverse().find(l => !l.walk);
     f.legs.forEach((l, n) => {
@@ -202,10 +205,10 @@
         const same = S[l.from][2] === S[l.to][2];
         h += `<div class="leg walk"><i class="dot"></i><h3>${esc(spot(l.from))}</h3>${ride(n) && next ? changeBox(ride(n), next) : ''}<p class="onfoot">${icon('walking')}${t.walk(dist(l.km), same ? '' : esc(next && L[next.options[0].line][1] === 'R' ? t.station(spot(l.to)) : spot(l.to)))}</p></div>`; return;
       }
-      const o = l.options, D = X.dirs[o[0].d], mid = D.stops.slice(o[0].on + 1, o[0].off);
-      h += `<div class="leg c-${L[o[0].line][1]}">${again ? '' : `<i class="dot"></i><h3>${esc(spot(l.from))}</h3>`}${last && !last.walk ? changeBox(last, l) : ''}<p>${o.length > 1 ? t.any : t.getOn}</p>
-        <div class="take">${o.map((x, i) => { const d = X.dirs[x.d].stops; return `<a href="${lineUrl(x.line)}"${i > 2 ? ' hidden' : ''}>${plate(L[x.line])}<span>${esc(t.towards(spot(d[d.length - 1])))}</span></a>`; }).join('')}</div>${o.length > 3 ? `<button class="link" type="button" data-flip="take" data-more="${t.more(o.length - 3)}" data-less="${t.less}">${t.more(o.length - 3)}</button>` : ''}
-        <p class="off">${esc(o.length > 1 ? t.offP(spot(l.to)) : t.offAt(spot(l.to), o[0].stops))}</p>${mid.length && o.length === 1 ? `<button class="link" type="button" data-flip="mid" data-more="${t.showStops}" data-less="${t.hideStops}" aria-expanded="false">${t.showStops}</button><ol class="mid" hidden>${mid.map(s => `<li>${esc(spot(s))}</li>`).join('')}</ol>` : ''}</div>`;
+      const o = l.options, D = X.dirs[o[0].d], board = o.map(x => X.dirs[x.d].stops[x.on]), oneStop = board.every(b => beside(b) === beside(board[0])), mid = D.stops.slice(o[0].on + 1, o[0].off);
+      h += `<div class="leg c-${L[o[0].line][1]}">${again ? '' : `<i class="dot"></i><h3>${esc(spot(l.from))}</h3>`}${last && !last.walk ? changeBox(last, l) : ''}${oneStop ? besideP(board[0]) : ''}<p>${o.length > 1 ? t.any : t.getOn}</p>
+        <div class="take">${o.map((x, i) => { const d = X.dirs[x.d].stops; return `<a href="${lineUrl(x.line)}"${i > 2 ? ' hidden' : ''}>${plate(L[x.line])}<span>${esc(t.towards(spot(d[d.length - 1])))}${oneStop || !beside(board[i]) ? '' : `<small>${esc(beside(board[i]))}</small>`}</span></a>`; }).join('')}</div>${o.length > 3 ? `<button class="link" type="button" data-flip="take" data-more="${t.more(o.length - 3)}" data-less="${t.less}">${t.more(o.length - 3)}</button>` : ''}
+        <p class="off">${esc(o.length > 1 ? t.offP(spot(l.to)) : t.offAt(spot(l.to), o[0].stops))}</p>${o.length === 1 ? besideP(X.dirs[o[0].d].stops[o[0].off]) : ''}${mid.length && o.length === 1 ? `<button class="link" type="button" data-flip="mid" data-more="${t.showStops}" data-less="${t.hideStops}" aria-expanded="false">${t.showStops}</button><ol class="mid" hidden>${mid.map(s => `<li>${esc(spot(s))}</li>`).join('')}</ol>` : ''}</div>`;
     });
     return `<div class="steps">${h}<div class="leg end"><i class="dot"></i><h3>${esc(name(to))}</h3><p>${t.arrive}</p></div></div>`;
   }
@@ -236,7 +239,7 @@
       const s = l[2][d];
       $('#view').innerHTML = `<section class="line-top o-${l[1]}"><a class="link back" href="#/lines">${icon('arrow-left')}${t.back}</a>${star(i)}<div class="line-head">${plate(l)}<div><h1>${esc(ends(i)[0])} – ${esc(ends(i)[1])}</h1><p>${owner(l)}</p></div></div><div class="ride">${Scene.pic(l[1], esc(l[0]), l[0])}</div></section><div id="slot"></div><section class="pad">
         <div class="dirs">${l[2].map((x, k) => `<button type="button" aria-pressed="${k === d}">${esc(t.towards(spot(x[x.length - 1])))}</button>`).join('')}</div>
-        <ol class="stops c-${l[1]}">${s.map(x => `<li><a href="#/place/${idOf(S[x][2])}">${esc(spot(x))}</a></li>`).join('')}</ol></section>`;
+        <ol class="stops c-${l[1]}">${s.map(x => `<li><a href="#/place/${idOf(S[x][2])}">${esc(spot(x))}${beside(x) ? `<small>${esc(beside(x))}</small>` : ''}</a></li>`).join('')}</ol></section>`;
       $$('.dirs button').forEach((b, k) => { b.onclick = () => { d = k; draw(); }; });
       wireStar(); seat(); Map.line(l, s);
     };

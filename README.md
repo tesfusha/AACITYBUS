@@ -12,6 +12,7 @@ It is a plain web page: no server, no accounts, no keys, nothing to install. Aft
 - `streetmap.js`, `map/`: the street map
 - `icons.js`: the icons
 - `phone.css`: the plainer look inside the Android app
+- `near.js`: the known place beside each stop, from `tools/near.txt` and `tools/pick_near.cjs`; `tools/fixes.py` holds what riders corrected
 - `alarm.js`: "Tell me when to get off", from the phone's own position
 - `android/`: the Android app
 - `sw.js`: keeps the app on the phone

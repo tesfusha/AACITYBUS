@@ -1,0 +1,150 @@
+# name on the map | English | Amharic.  A place that is not here is not used. Banks are recognised by their name (pick_near.cjs).
+Africa Development Bank|African Development Bank|የአፍሪካ ልማት ባንክ
+ህዳሴ ህንፃ|Hidase Building|ህዳሴ ሕንፃ
+Big Mak Cafe|Big Mak Cafe|ቢግ ማክ ካፌ
+Africa Coffee |Africa Coffee|አፍሪካ ቡና
+La Madelene|La Madeleine Cafe|ላ ማደሌን ካፌ
+Mexico Cafe & Pastry|Mexico Cafe|ሜክሲኮ ካፌ
+Quality Cafe|Quality Cafe|ኳሊቲ ካፌ
+Tsion Cafe|Tsion Cafe|ጽዮን ካፌ
+ሳሪስ ሊና ካፌ እና ሬስቶራንት|Lina Cafe|ሊና ካፌ
+አብረሃም ካፌ|Abraham Cafe|አብርሃም ካፌ
+Agona Serawit Cinema|Agona Cinema|አጎና ሲኒማ
+Alem Cinema|Alem Cinema|ዓለም ሲኒማ
+Ambassador|Ambassador Cinema|አምባሳደር ሲኒማ
+Ethiopia Cinema|Ethiopia Cinema|ኢትዮጵያ ሲኒማ
+Sebastopol Lafto|Sebastopol Cinema|ሴባስቶፖል ሲኒማ
+National Theatre|National Theatre|ብሔራዊ ቴአትር
+AAU College of Commercial|College of Commerce|ኮሜርስ ኮሌጅ
+Admas University|Admas University|አድማስ ዩኒቨርሲቲ
+Africa Beza University College|Africa Beza College|አፍሪካ ቤዛ ኮሌጅ
+Ethiopian Civil Service College|Civil Service University|ሲቪል ሰርቪስ ዩኒቨርሲቲ
+Tegbareed  College|Tegbare-id College|ተግባረ ዕድ ኮሌጅ
+ሲልከን ቫሊ ኮሌጅ|Silicon Valley College|ሲልከን ቫሊ ኮሌጅ
+Yared Music School|Yared Music School|ያሬድ ሙዚቃ ትምህርት ቤት
+Addis Ababa Education bureau|Education Bureau|ትምህርት ቢሮ
+መብራት ሃይል ክበብ|Mebrat Hail Club|መብራት ኃይል ክበብ
+ሜቄዶንያ የአረጋውያን ማዕከል|Mekedonia Home|መቄዶንያ የአረጋውያን ማዕከል
+Kobil|Kobil fuel station|ኮቢል ማደያ
+NOC|NOC fuel station|ኖክ ማደያ
+Noc|NOC fuel station|ኖክ ማደያ
+ሲዳማ አዋሽ ኖክ|NOC fuel station|ኖክ ማደያ
+ኖክ ማደያ|NOC fuel station|ኖክ ማደያ
+Oilibya|OLA (Oilibya) fuel station|ኦላ (ኦይል ሊቢያ) ማደያ
+Oilibya - Sedestegna|OLA (Oilibya) fuel station|ኦላ (ኦይል ሊቢያ) ማደያ
+Ola (Gotera)|OLA (Oilibya) fuel station|ኦላ (ኦይል ሊቢያ) ማደያ
+ኦሊቢያ|OLA (Oilibya) fuel station|ኦላ (ኦይል ሊቢያ) ማደያ
+Total|Total fuel station|ቶታል ማደያ
+Total Giorgis Area|Total fuel station|ቶታል ማደያ
+Yetebaberut|Yetebaberut fuel station|የተባበሩት ማደያ
+Yetebaberut Beherawi Petroleum|Yetebaberut fuel station|የተባበሩት ማደያ
+Yetebaberut Gas Station|Yetebaberut fuel station|የተባበሩት ማደያ
+Yetebaberut Gas station|Yetebaberut fuel station|የተባበሩት ማደያ
+ባሮ|Baro fuel station|ባሮ ማደያ
+ዳሎል ነዳጅ ማደያ|Dalol fuel station|ዳሎል ማደያ
+Amin General Hospital|Amin Hospital|አሚን ሆስፒታል
+Bethezata Hospital|Bethzatha Hospital|ቤተዛታ ሆስፒታል
+Brass MCH hospital|Brass Hospital|ብራስ ሆስፒታል
+Dejazmach Balcha Abanefso Hospital|Balcha Hospital|ባልቻ ሆስፒታል
+General Jagama Kello Memorial Health Station|Jagama Kello Health Centre|ጃገማ ኬሎ ጤና ጣቢያ
+Hayat Hospital|Hayat Hospital|ሐያት ሆስፒታል
+Leghar General Hospital|Legehar Hospital|ለገሀር ሆስፒታል
+St.Paul Hospital|St. Paul Hospital|ጳውሎስ ሆስፒታል
+ለሚ ኩራ ወረዳ 13 ጤና ጣቢያ|Woreda 13 Health Centre|ወረዳ 13 ጤና ጣቢያ
+ቅ/ጴጥሮስ ሆስፒታል (የመንግስት)|St. Peter Hospital|ጴጥሮስ ሆስፒታል
+አዲስ ከተማ ጤና ጣቢያ|Addis Ketema Health Centre|አዲስ ከተማ ጤና ጣቢያ
+አፍራን የመጀመሪያ ደረጃ ሆስፒታል|Afran Hospital|አፍራን ሆስፒታል
+የኢትዮጲያ ህብረተሰብ ጤና ኢንስቲትዮት|Public Health Institute|የሕብረተሰብ ጤና ኢንስቲትዩት
+Abinet Hotel|Abinet Hotel|አብነት ሆቴል
+Adey Hotel|Adey Hotel|አደይ ሆቴል
+Assab Hotel|Assab Hotel|አሰብ ሆቴል
+Denver Hotel|Denver Hotel|ዴንቨር ሆቴል
+Di Napoli Hotel|Di Napoli Hotel|ዲ ናፖሊ ሆቴል
+DoubleTree by Hilton Addis Ababa Airport|DoubleTree by Hilton|ደብል ትሪ ሂልተን ሆቴል
+Edna Addis Hotel|Edna Addis Hotel|ኤድና አዲስ ሆቴል
+Finfine Adarash Hotel|Finfine Hotel|ፍንፍኔ ሆቴል
+Foyat Hotel|Foyat Hotel|ፎያት ሆቴል
+Gibe Hotel|Gibe Hotel|ጊቤ ሆቴል
+Global Hotel|Global Hotel|ግሎባል ሆቴል
+Gojab Hotel|Gojeb Hotel|ጎጀብ ሆቴል
+Hyatt Regency Addis Ababa|Hyatt Regency Hotel|ሐያት ሪጀንሲ ሆቴል
+Kegnew Shaleka Hotel|Kagnew Shaleka Hotel|ቃኘው ሻለቃ ሆቴል
+Kings Hotel - Kaliti|Kings Hotel|ኪንግስ ሆቴል
+M.W. Hotel|MW Hotel|ኤም ደብሊው ሆቴል
+Mearab Hotel|Mearab Hotel|ምዕራብ ሆቴል
+Metro Hotel|Metro Hotel|ሜትሮ ሆቴል
+Molla Appartment Hotel|Molla Hotel|ሞላ ሆቴል
+Negat Hotel|Negat Hotel|ንጋት ሆቴል
+Nexus Hotel|Nexus Hotel|ኔክሰስ ሆቴል
+Panorama Hotel|Panorama Hotel|ፓኖራማ ሆቴል
+Radisson Blu|Radisson Blu Hotel|ራዲሰን ብሉ ሆቴል
+Refenti Hotel|Refenti Hotel|ረፈንቲ ሆቴል
+SAMARA Hotel|Samara Hotel|ሰመራ ሆቴል
+Sarem International Hotel |Sarem Hotel|ሳሬም ሆቴል
+Sarendem Hotel|Sarendem Hotel|ሳረንደም ሆቴል
+Stayeasy Hotel|Stay Easy Hotel|ስቴይ ኢዚ ሆቴል
+Ugbaad Hotel|Ugbaad Hotel|ኡግባድ ሆቴል
+Wabe Shebelle Hotel|Wabe Shebelle Hotel|ዋቢ ሸበሌ ሆቴል
+Wassamar Hotel|Wassamar Hotel|ዋሳማር ሆቴል
+Yetsion Hotel|Yetsion Hotel|የጽዮን ሆቴል
+Yordanos Hotel|Yordanos Hotel|ዮርዳኖስ ሆቴል
+top ten hotel|Top Ten Hotel|ቶፕ ቴን ሆቴል
+ሜርሲ ሆቴል|Mercy Hotel|ሜርሲ ሆቴል
+ምስራቅ ሆቴል|Misrak Hotel|ምሥራቅ ሆቴል
+ስካይላይት ሆቴል|Skylight Hotel|ስካይላይት ሆቴል
+ናታን ሆቴል|Natan Hotel|ናታን ሆቴል
+አርሴማ ሆቴል|Arsema Hotel|አርሴማ ሆቴል
+አቤም ሆቴል|Abem Hotel|አቤም ሆቴል
+የኋንስ ሆቴል|Yohannes Hotel|ዮሐንስ ሆቴል
+Ambassador Mall|Ambassador Mall|አምባሳደር ሞል
+Century Mall|Century Mall|ሴንቸሪ ሞል
+Edna Mall|Edna Mall|ኤድና ሞል
+Kurtu commercial center|Kurtu Commercial Centre|ኩርቱ የገበያ ማዕከል
+አዲሱ ገበያ|Addisu Gebeya market|አዲሱ ገበያ
+Archaeology Museum|National Museum|ብሔራዊ ሙዚየም
+የኢትዮጵያ ብሔራዊ ሙዚየም|National Museum|ብሔራዊ ሙዚየም
+የቀይ ሽብር ሰማዕታት መታሰቢያ ሙዚየም|Red Terror Museum|የቀይ ሽብር ሰማዕታት ሙዚየም
+የዓድዋ ድል መታሰብያ ሙዝየም|Adwa Museum|ዓድዋ ድል መታሰቢያ
+አዲስ አበባ ፓርክ|Addis Ababa Park|አዲስ አበባ ፓርክ
+Genet Maryam Church|Genete Mariam Church|ገነተ ማርያም ቤተ ክርስቲያን
+Kera Mosque|Kera Mosque|ቄራ መስጊድ
+Sedetegnaw Medanialem Church|Medhanialem Church|መድኃኔዓለም ቤተ ክርስቲያን
+St. Michael Church (Addisu)|St. Michael Church|አዲሱ ሚካኤል ቤተ ክርስቲያን
+St.Estifanos|St. Estifanos Church|እስጢፋኖስ ቤተ ክርስቲያን
+St.Mickael Church|St. Michael Church|ሚካኤል ቤተ ክርስቲያን
+Urael Ethiopian Orthodox Church|St. Urael Church|ዑራኤል ቤተ ክርስቲያን
+ህያው ቃል ቤተክርስቲያን|Hiyaw Kal Church|ሕያው ቃል ቤተ ክርስቲያን
+ሳባ መስጅድ|Saba Mosque|ሳባ መስጊድ
+ቀጠና ሁለት ሙሉ ወንጌል ቤተ ክርስቲያን|Mulu Wongel Church|ሙሉ ወንጌል ቤተ ክርስቲያን
+በኢትዮጵያ ሙሉ ወንጌል አማኞች ቤተክርስቲያን የሰሜን አካባቢ አጥቢያ ቤተክርስቲያን|Mulu Wongel Church|ሙሉ ወንጌል ቤተ ክርስቲያን
+ቢላል መስጂድ|Bilal Mosque|ቢላል መስጊድ
+አባጅፋር መስጊድ|Aba Jifar Mosque|አባ ጅፋር መስጊድ
+አንቢያእ መስጅድ|Anbiya Mosque|አንቢያእ መስጊድ
+አንቢያእ መስጅድ (ጎሮ)|Anbiya Mosque|አንቢያእ መስጊድ
+ደብረ ነጎድጓድ ቅዱስ ዩሐንስ ቤተ ክርስቲያን በ፲፱፻፲፭ ዓ.ም ተመሠረተ|St. Yohannes Church|ዮሐንስ ቤተ ክርስቲያን
+ደብረ አሚን ተክለሃይማኖት ቤተ ክርስቲያን በ፲፰፻፺፰ ዓ.ም ተመሠረተ|Teklehaimanot Church|ተክለሃይማኖት ቤተ ክርስቲያን
+ጊዮርጊስ ኦርቶዶክስ ቤተ ክርስትያን ሰሚት|St. George Church|ጊዮርጊስ ቤተ ክርስቲያን
+ፍልውሃ 7ተኛ ቀን አድቬንቲስት ቤተክርስቲያን|Adventist Church|አድቬንቲስት ቤተ ክርስቲያን
+Akaki Kality Police|Akaki Kality Police|አቃቂ ቃሊቲ ፖሊስ
+Akaki kality Sub City Police|Akaki Kality Police|አቃቂ ቃሊቲ ፖሊስ
+Kera Area Police|Kera Police|ቄራ ፖሊስ ጣቢያ
+Lideta Sub City Community police station|Lideta Police|ልደታ ፖሊስ ጣቢያ
+Yeka Sub City Community Police Service Station|Yeka Police|የካ ፖሊስ ጣቢያ
+Yeka Sub City Police|Yeka Police|የካ ፖሊስ ጣቢያ
+Aweliya Primary School|Aweliya School|አወሊያ ትምህርት ቤት
+Behere-Ethiopia Public School|Behere Ethiopia School|ብሔረ ኢትዮጵያ ትምህርት ቤት
+Bitweded Beshah Public Primary School|Bitweded Beshah School|ቢትወደድ በሻህ ትምህርት ቤት
+Kolfe Secondary school|Kolfe School|ኮልፌ ትምህርት ቤት
+Meserete Ediget Primary School|Meserete Edget School|መሠረተ ዕድገት ትምህርት ቤት
+New Era Public Shool|New Era School|ኒው ኢራ ትምህርት ቤት
+St. Joseph School|St. Joseph School|ቅዱስ ዮሴፍ ትምህርት ቤት
+ተስፋ ብርሃን 2ኛ ደረጃ ት/ቤት|Tesfa Birhan School|ተስፋ ብርሃን ትምህርት ቤት
+አል አፍያ ትምሕርት ቤት|Al Afia School|አል አፍያ ትምህርት ቤት
+ኩዊንስ ኮሌጅ|Queens College|ኩዊንስ ኮሌጅ
+Friendship Supermarket|Friendship Supermarket|ፍሬንድሺፕ ሱፐርማርኬት
+Safeway Supermarket|Safeway Supermarket|ሴፍዌይ ሱፐርማርኬት
+Shoa Hypermarket|Shoa Supermarket|ሸዋ ሱፐርማርኬት
+Shoa Shopping Center|Shoa Supermarket|ሸዋ ሱፐርማርኬት
+Shoa Supermarket|Shoa Supermarket|ሸዋ ሱፐርማርኬት
+ሃይሚ ሱፐርማርኬት|Haimi Supermarket|ሃይሚ ሱፐርማርኬት
+ኩዊንስ ሱፐርማርኬት|Queens Supermarket|ኩዊንስ ሱፐርማርኬት

@@ -4,7 +4,7 @@ H = pathlib.Path(__file__).parent; RAW = H/'ways.json'
 if '--fetch' in sys.argv:
     q = '[out:json][timeout:240];relation["type"="route"]["route"~"^(bus|light_rail)$"](8.75,38.55,9.25,39.10);way(r);out body geom qt;'
     RAW.write_bytes(urllib.request.urlopen('https://overpass.kumi.systems/api/interpreter', urllib.parse.urlencode({'data': q}).encode(), timeout=280).read())
-osm = json.loads((H/'osm.json').read_text()); N = {e['id']: (e['lat'], e['lon']) for e in osm['elements'] if e['type'] == 'node'}
+osm = json.loads((H/'osm.json').read_text()); sys.path.insert(0, str(H)); import fixes; fixes.apply(osm); N = {e['id']: (e['lat'], e['lon']) for e in osm['elements'] if e['type'] == 'node'}
 W = {w['id']: [(p['lat'], p['lon']) for p in w['geometry']] for w in json.loads(RAW.read_text())['elements'] if w['type'] == 'way'}
 K = math.cos(math.radians(9))*111320
 xy = lambda p: (p[1]*K, p[0]*111320)
