@@ -15,7 +15,7 @@ const rail=[...new Set(dirs.filter(d=>L[d.line][1]==='R').flatMap(d=>d.stops))];
 const names=[],at={},s={}; let n=0;
 for(const x of new Set(dirs.filter(d=>L[d.line][1]!=='R').flatMap(d=>d.stops))){
   const k=KNOWN.find(k=>X.km(S[x],k)<.005), here=plain(P[S[x][2]][0]);
-  const b=k?null:E.map(e=>({e,d:X.km(S[x],e.at)*1000})).filter(q=>q.d<=(RANK[q.e.k]>4?50:100)&&!(here&&plain(q.e.n[0])===here)).sort((a,b)=>RANK[a.e.k]*30+a.d-RANK[b.e.k]*30-b.d)[0];
+  const b=k?null:E.map(e=>({e,d:X.km(S[x],e.at)*1000})).filter(q=>q.d<=(RANK[q.e.k]>4?50:100)&&!(here&&plain(q.e.n[0])===here)&&q.e.n[1]!==P[S[x][2]][1]).sort((a,b)=>RANK[a.e.k]*30+a.d-RANK[b.e.k]*30-b.d)[0];
   const r=rail.map(r=>[X.km(S[x],S[r]),r]).sort((a,b)=>a[0]-b[0])[0], st=r[0]<.06&&P[S[r[1]][2]];
   const w=k?[k[2],k[3]]:st?[`Near ${st[0]} train station`,`${st[1]||st[0]} ባቡር ጣቢያ አጠገብ`]:b?['Near '+b.e.n[0],b.e.n[1]+' አጠገብ']:null; if(!w)continue;
   if(at[w[0]]===undefined){at[w[0]]=names.length;names.push(w);} s[x]=at[w[0]]; n++;

@@ -7,7 +7,7 @@ if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
 android {
   namespace 'et.lalosolutions.addisbus'
   compileSdk 36
-  defaultConfig { applicationId 'et.lalosolutions.addisbus'; minSdk 24; targetSdk 36; versionCode 7; versionName '1.6' }
+  defaultConfig { applicationId 'et.lalosolutions.addisbus'; minSdk 24; targetSdk 36; versionCode 8; versionName '1.7' }
   signingConfigs { if (keyFile.exists()) release { storeFile new File(keyFile.parentFile, key.file); storePassword key.password; keyAlias key.alias; keyPassword key.password } }
   buildTypes { release { minifyEnabled false; if (keyFile.exists()) signingConfig signingConfigs.release } }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

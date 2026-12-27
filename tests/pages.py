@@ -47,6 +47,11 @@ try:
         go('line/A78'); pg.evaluate("window.sent='';HTMLAnchorElement.prototype.click=function(){sent=this.href}"); pg.click('.fixl'); pg.wait_for_timeout(200); assert pg.input_value('#fw') == '78' and fits(); pg.click('#fix .btn'); assert pg.inner_text('.fixsay') and not pg.evaluate('sent')
         pg.click('.kinds button >> nth=1'); pg.fill('#ft', 'Stops at A & B? 100%'); pg.dispatch_event('#fix .btn', 'pointerdown', {'clientX': 90, 'clientY': 500}); assert pg.locator('.wave').count() >= 1
         pg.click('#fix .btn'); import urllib.parse as up; q = up.parse_qs(up.urlsplit(pg.evaluate('sent')).query); assert '78' in q['subject'][0] and 'Stops at A & B? 100%' in q['body'][0] and 'Where it stops' in q['body'][0] and pg.locator('#fixdone').is_visible() and fits()
+        # at a terminal every number is written once in each list
+        for q in ['Mexico', 'Megenagna', 'Autobis Tera', 'Piassa', '4 Kilo']:
+            go('terminal/' + str(pg.evaluate("n=>BUS.places.filter(p=>p[0]===n).sort((a,b)=>b[3]-a[3])[0][5]", q)))
+            for k in ['leave', 'come', 'pass']:
+                pg.click(f'[data-k={k}]'); n = pg.eval_on_selector_all('#rows .plate', 'e=>e.map(x=>x.textContent.trim())'); hrefs = pg.eval_on_selector_all('#rows a', 'e=>e.map(x=>x.hash)'); assert len(hrefs) == len(set(hrefs)) == int(pg.inner_text(f'[data-k={k}] b') or 0), (q, k, n); assert fits()
         # inside the Android app: no touch rings, four tabs, a back button, a home page that does not scroll
         c = pg.context.browser.new_context(viewport={'width': 360, 'height': 720}, service_workers='block'); c.add_init_script("window.AddisApp={watch:()=>'',stop(){},state:()=>''}"); pg = c.new_page(); pg.on('pageerror', lambda e: err.append(str(e)))
         go('', 'am'); assert pg.locator('#nav a').count() == 5 and pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1')
